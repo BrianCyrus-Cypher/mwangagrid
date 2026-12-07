@@ -26,8 +26,9 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
   const { user, isAuthenticated, loading, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { itemCount } = useCart();
-  const [, navigate] = useLocation();
+  const [location, navigate] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isActive = (path: string) => location === path;
   const currentReturnTo = `${window.location.pathname}${window.location.search}`;
 
   return (
@@ -44,28 +45,28 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-1 min-w-0">
+          <div className="hidden md:flex items-center gap-1 rounded-2xl border border-border/60 bg-card/60 p-1 shadow-sm min-w-0">
             <button
               onClick={() => navigate("/products")}
-              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
+              className={`relative px-3 py-2 text-sm font-medium rounded-xl transition-all duration-300 ${isActive("/products") ? "bg-primary/10 text-primary shadow-sm" : "text-foreground/70 hover:text-foreground hover:bg-primary/10"}`}
             >
               Products
             </button>
             <button
               onClick={() => navigate("/services")}
-              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
+              className={`relative px-3 py-2 text-sm font-medium rounded-xl transition-all duration-300 ${isActive("/services") ? "bg-primary/10 text-primary shadow-sm" : "text-foreground/70 hover:text-foreground hover:bg-primary/10"}`}
             >
               Services
             </button>
             <button
               onClick={() => navigate("/quotation")}
-              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
+              className={`relative px-3 py-2 text-sm font-medium rounded-xl transition-all duration-300 ${isActive("/quotation") ? "bg-primary/10 text-primary shadow-sm" : "text-foreground/70 hover:text-foreground hover:bg-primary/10"}`}
             >
               Get Quote
             </button>
             <button
               onClick={() => navigate("/contact")}
-              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
+              className={`relative px-3 py-2 text-sm font-medium rounded-xl transition-all duration-300 ${isActive("/contact") ? "bg-primary/10 text-primary shadow-sm" : "text-foreground/70 hover:text-foreground hover:bg-primary/10"}`}
             >
               Contact
             </button>
@@ -81,6 +82,12 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
 
           {/* Right Side */}
           <div className="flex items-center gap-2 sm:gap-4 shrink-0 min-w-0">
+            <button
+              onClick={() => navigate("/products")}
+              className="hidden sm:inline-flex items-center rounded-xl bg-gradient-to-r from-[#2878F0] via-[#5367F5] to-[#865CE8] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition hover:brightness-110"
+            >
+              Shop now
+            </button>
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}

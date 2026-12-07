@@ -13,7 +13,7 @@ export function getProductImage(product: {
 }) {
   const categoryImage = CATEGORY_IMAGES[product.category || ""];
   const remoteImage = product.imageUrl || product.image;
-  return categoryImage || remoteImage || "/mwanga-services.webp";
+  return remoteImage || categoryImage || "/mwanga-services.webp";
 }
 
 export function isStorefrontProduct(product: {
