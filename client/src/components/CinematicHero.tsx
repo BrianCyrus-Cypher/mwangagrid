@@ -112,7 +112,7 @@ export default function CinematicHero() {
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <Button
               size="lg"
-              className="text-lg px-8 h-14 bg-gradient-to-r from-[#2878F0] via-[#5367F5] to-[#865CE8] text-white shadow-[0_12px_30px_rgba(56,99,235,0.35)] hover:brightness-110 transition-all hover:scale-[1.03] font-bold"
+              className="text-lg px-8 h-14 bg-gradient-to-r from-[#2878F0] via-[#3578E5] to-[#3D8BFF] text-white shadow-[0_12px_30px_rgba(56,99,235,0.35)] hover:brightness-110 transition-all hover:scale-[1.03] font-bold"
               onClick={() => navigate(current.link)}
             >
               {current.cta} <ArrowRight className="ml-2 w-5 h-5" />

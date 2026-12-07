@@ -283,7 +283,7 @@ export default function Home() {
                     </div>
                     <Button
                       size="sm"
-                      className="mt-3 w-full bg-gradient-to-r from-[#2878F0] via-[#5367F5] to-[#865CE8] text-white shadow-md shadow-blue-500/20 hover:brightness-110"
+                      className="mt-3 w-full bg-gradient-to-r from-[#2878F0] via-[#3578E5] to-[#3D8BFF] text-white shadow-md shadow-blue-500/20 hover:brightness-110"
                       onClick={e => {
                         e.stopPropagation();
                         addItem({

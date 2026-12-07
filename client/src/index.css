@@ -50,7 +50,7 @@
 :root {
   --primary: oklch(0.67 0.16 55); /* Warm Mwanga amber */
   --primary-foreground: oklch(0.99 0 0);
-  --accent: oklch(0.67 0.17 135); /* Renewable lime */
+  --accent: oklch(0.68 0.14 215); /* Renewable lime */
   --accent-foreground: oklch(0.99 0 0);
   --gold: oklch(0.78 0.16 82); /* Solar gold */
   --gold-foreground: oklch(0.99 0 0);
@@ -94,7 +94,7 @@
 .dark {
   --primary: oklch(0.72 0.16 55); /* Warm Mwanga amber */
   --primary-foreground: oklch(0.13 0.04 260);
-  --accent: oklch(0.72 0.18 135); /* Renewable lime */
+  --accent: oklch(0.74 0.14 215); /* Renewable lime */
   --accent-foreground: oklch(0.13 0.04 260);
   --gold: oklch(0.82 0.16 82); /* Solar gold */
   --gold-foreground: oklch(0.13 0.04 260);

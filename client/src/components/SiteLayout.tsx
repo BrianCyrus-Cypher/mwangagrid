@@ -84,7 +84,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
           <div className="flex items-center gap-2 sm:gap-4 shrink-0 min-w-0">
             <button
               onClick={() => navigate("/products")}
-              className="hidden sm:inline-flex items-center rounded-xl bg-gradient-to-r from-[#2878F0] via-[#5367F5] to-[#865CE8] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition hover:brightness-110"
+              className="hidden sm:inline-flex items-center rounded-xl bg-gradient-to-r from-[#2878F0] via-[#3578E5] to-[#3D8BFF] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition hover:brightness-110"
             >
               Shop now
             </button>

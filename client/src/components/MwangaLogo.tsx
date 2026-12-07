@@ -24,14 +24,6 @@ export function MwangaLogo({
 
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <img
-        src="/mwanga-logo-mark.png"
-        alt="Mwanga Grid"
-        width={s.icon}
-        height={s.icon}
-        className="h-auto w-auto flex-shrink-0 object-contain drop-shadow-sm"
-      />
-
       {showWordmark && (
         <div className="flex flex-col leading-none">
           <span
