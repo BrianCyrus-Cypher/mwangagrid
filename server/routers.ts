@@ -970,10 +970,18 @@ export const appRouter = router({
           const fb = FALLBACK_SERVICES.find(
             (f: any) =>
               f.name === svc.name ||
-              (f.category || "").toLowerCase() === (svc.serviceType || "").toLowerCase()
+              (f.category || "").toLowerCase() ===
+                (svc.serviceType || "").toLowerCase()
           );
           if (fb?.packages) {
-            result.push({ ...svc, packages: fb.packages.map((p: any, i: number) => ({ id: -(i + 1), serviceId: svc.id, ...p })) });
+            result.push({
+              ...svc,
+              packages: fb.packages.map((p: any, i: number) => ({
+                id: -(i + 1),
+                serviceId: svc.id,
+                ...p,
+              })),
+            });
             continue;
           }
         }
@@ -1694,7 +1702,7 @@ export const appRouter = router({
         let items = await getAllProducts();
         if (items.length === 0)
           items = await seedProductsIfEmpty(FALLBACK_PRODUCTS);
-        return items;
+        return items.length > 0 ? items : FALLBACK_PRODUCTS;
       }),
       create: protectedProcedure
         .input(
@@ -1792,7 +1800,7 @@ export const appRouter = router({
         let items: any = await getAllServices();
         if (items.length === 0)
           items = await seedServicesIfEmpty(FALLBACK_SERVICES);
-        return items;
+        return items.length > 0 ? items : FALLBACK_SERVICES;
       }),
       create: protectedProcedure
         .input(

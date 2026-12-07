@@ -24,6 +24,13 @@ import {
 import { useLocation } from "wouter";
 import { useState, useMemo } from "react";
 
+const SERVICE_IMAGES: Record<string, string> = {
+  solar: "/mwanga-hero-solar.webp",
+  security: "/mwanga-hero-security.webp",
+  networking: "/mwanga-hero-networking.webp",
+  support: "/mwanga-services.webp",
+};
+
 const CATEGORY_ICONS: Record<string, typeof Wifi> = {
   security: Camera,
   networking: Network,
@@ -162,6 +169,34 @@ export default function Services() {
 
             return (
               <section key={item.id} className="mb-16">
+                <div className="relative mb-8 min-h-40 overflow-hidden rounded-2xl border border-border/70 shadow-sm">
+                  <img
+                    src={
+                      SERVICE_IMAGES[
+                        hasDb
+                          ? item.serviceType
+                          : item.id === 1
+                            ? "security"
+                            : item.id === 2
+                              ? "networking"
+                              : item.id === 3
+                                ? "solar"
+                                : "support"
+                      ] || "/mwanga-services.webp"
+                    }
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover opacity-35"
+                    loading="lazy"
+                    aria-hidden="true"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#071122]/95 via-[#071122]/65 to-transparent" />
+                  <div className="relative flex min-h-40 items-end p-5 md:p-7">
+                    <p className="max-w-xl text-sm text-white/75">
+                      Trusted installation, clear package pricing, and practical
+                      support for Kenyan homes and businesses.
+                    </p>
+                  </div>
+                </div>
                 <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                   <div>
                     <div className="mb-3 flex items-center gap-3">
