@@ -325,7 +325,7 @@ export default function Products() {
                 }}
                 className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
                   active
-                    ? "bg-gradient-to-r from-[#2878F0] via-[#5367F5] to-[#865CE8] text-white border-transparent shadow-md shadow-blue-500/25"
+                    ? "bg-gradient-to-r from-[#2878F0] via-[#5367F5] to-[#3D8BFF] text-white border-transparent shadow-md shadow-blue-500/25"
                     : "bg-background text-foreground/70 border-border hover:border-accent hover:text-accent"
                 }`}
               >
