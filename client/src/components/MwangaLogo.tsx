@@ -24,62 +24,13 @@ export function MwangaLogo({
 
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <svg
-        viewBox="0 0 200 200"
+      <img
+        src="/mwanga-logo-mark.png"
+        alt="Mwanga Grid"
         width={s.icon}
         height={s.icon}
-        xmlns="http://www.w3.org/2000/svg"
-        className="drop-shadow-sm flex-shrink-0"
-        role="img"
-        aria-label="Mwanga Grid"
-      >
-        <defs>
-          <linearGradient id="mwangaMark" x1="18" y1="18" x2="182" y2="182">
-            <stop stopColor="#2878F0" />
-            <stop offset="0.58" stopColor="#5367F5" />
-            <stop offset="1" stopColor="#865CE8" />
-          </linearGradient>
-          <linearGradient id="mwangaSun" x1="55" y1="45" x2="145" y2="145">
-            <stop stopColor="#FFD166" />
-            <stop offset="1" stopColor="#F2A940" />
-          </linearGradient>
-        </defs>
-        <rect
-          x="10"
-          y="10"
-          width="180"
-          height="180"
-          rx="52"
-          fill="#071122"
-          stroke="url(#mwangaMark)"
-          strokeWidth="9"
-        />
-        <circle cx="100" cy="92" r="34" fill="url(#mwangaSun)" />
-        <g stroke="#FFE8A3" strokeWidth="8" strokeLinecap="round">
-          <path d="M100 31v18M100 135v18M39 92h18M143 92h18" />
-          <path d="m57 49 13 13M130 122l13 13M143 49l-13 13M70 122l-13 13" />
-        </g>
-        <g
-          stroke="#86C440"
-          strokeWidth="6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M100 92v48M100 140 62 163M100 140l38 23" />
-        </g>
-        <g fill="#86C440" stroke="#071122" strokeWidth="4">
-          <circle cx="100" cy="92" r="9" />
-          <circle cx="62" cy="163" r="9" />
-          <circle cx="138" cy="163" r="9" />
-        </g>
-        <path
-          d="M48 177h104"
-          stroke="#fff"
-          strokeOpacity=".18"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-      </svg>
+        className="h-auto w-auto flex-shrink-0 object-contain drop-shadow-sm"
+      />
 
       {showWordmark && (
         <div className="flex flex-col leading-none">
