@@ -229,14 +229,14 @@ export default function Home() {
               View All <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 lg:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {featuredProductCards.map((product: any) =>
               productsLoading ? (
                 <ProductCardSkeleton key={product.id} />
               ) : (
                 <Card
                   key={product.id}
-                  className="overflow-hidden cursor-pointer group flex flex-col border-border/70 bg-card/90 shadow-[0_10px_28px_rgba(15,35,75,0.08)] card-hover"
+                  className="min-w-[82vw] snap-start overflow-hidden cursor-pointer group flex flex-col border-border/70 bg-card/90 shadow-[0_10px_28px_rgba(15,35,75,0.08)] card-hover"
                   onClick={() => navigate("/products")}
                 >
                   <div className="relative h-36 sm:h-48 bg-gradient-to-br from-[#EEF5FF] via-[#E6EEFF] to-[#F8F4FF] dark:from-[#101E3A] dark:via-[#172554] dark:to-[#24194A] overflow-hidden flex items-center justify-center">
@@ -322,7 +322,7 @@ export default function Home() {
               delivered across Kenya
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {(showServicesSkeleton
               ? Array.from({ length: 4 }, (_, index) => ({
                   id: `loading-${index}`,
@@ -359,7 +359,7 @@ export default function Home() {
               service.name ? (
                 <Card
                   key={service.id}
-                  className="group relative min-h-[250px] overflow-hidden bg-gradient-to-br from-[#10244A]/90 via-[#172A58]/85 to-[#28305F]/80 backdrop-blur-sm border-white/20 hover:bg-white/15 transition-all duration-300 cursor-pointer card-hover"
+                  className="min-w-[84vw] snap-start group relative min-h-[250px] md:min-w-0 overflow-hidden bg-gradient-to-br from-[#10244A]/90 via-[#172A58]/85 to-[#28305F]/80 backdrop-blur-sm border-white/20 hover:bg-white/15 transition-all duration-300 cursor-pointer card-hover"
                   onClick={() => navigate("/services")}
                 >
                   <img

@@ -10,6 +10,10 @@ import {
   Moon,
   Sun,
   Shield,
+  Home as HomeIcon,
+  Package,
+  Wrench,
+  UserRound,
 } from "lucide-react";
 import { useState } from "react";
 import { getLoginUrl } from "@/const";
@@ -32,7 +36,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
   const currentReturnTo = `${window.location.pathname}${window.location.search}`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-background pb-16 md:pb-0">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 border-b border-white/10 bg-background/85 dark:bg-[#0B1426]/90 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.08)] supports-[backdrop-filter]:bg-background/50 dark:supports-[backdrop-filter]:bg-[#0B1426]/45">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/[0.04] via-transparent to-accent/[0.03] pointer-events-none" />
@@ -263,6 +267,30 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
 
       {/* Main Content */}
       <main className="flex-1 min-h-[100dvh]">{children}</main>
+
+      <nav
+        className="fixed inset-x-0 bottom-0 z-[60] border-t border-border/70 bg-background/95 px-2 pb-[env(safe-area-inset-bottom)] pt-2 shadow-[0_-10px_30px_rgba(10,35,80,0.12)] backdrop-blur-xl md:hidden"
+        aria-label="Mobile navigation"
+      >
+        <div className="mx-auto grid max-w-md grid-cols-5 gap-1">
+          {[
+            ["/", "Home", HomeIcon],
+            ["/products", "Products", Package],
+            ["/services", "Services", Wrench],
+            ["/cart", "Cart", ShoppingCart],
+            ["/account", "Account", UserRound],
+          ].map(([path, label, Icon]: any) => (
+            <button
+              key={path}
+              onClick={() => navigate(path)}
+              className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition ${location === path ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              <Icon className="h-5 w-5" />
+              {label}
+            </button>
+          ))}
+        </div>
+      </nav>
 
       {/* Footer */}
       <footer className="border-t border-border/70 bg-[#060D1A] text-blue-50">
