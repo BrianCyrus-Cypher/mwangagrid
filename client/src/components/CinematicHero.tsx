@@ -6,27 +6,33 @@ import {
   AnimatePresence,
 } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { useLocation } from "wouter";
 
 const SLIDES = [
   {
-    headline: "Solar Power Solutions for a Brighter Kenya",
-    sub: "From portable generators to whole-home solar systems — we power your world reliably and affordably.",
-    cta: "Shop Solar",
+    eyebrow: "ENERGY / 01",
+    headline: "Power that stays with you.",
+    sub: "Smart solar systems for homes, businesses, and the way Kenya actually lives.",
+    cta: "Shop solar",
     link: "/products",
+    image: "/mwanga-hero-solar.jpg",
   },
   {
-    headline: "Professional CCTV & Security Systems",
-    sub: "High-definition cameras, 24/7 monitoring, and expert installation for homes and businesses across Kenya.",
-    cta: "View Cameras",
+    eyebrow: "SECURITY / 02",
+    headline: "See what matters, day or night.",
+    sub: "Professional CCTV systems and installation that keep your people, property, and peace of mind covered.",
+    cta: "Explore security",
     link: "/products",
+    image: "/mwanga-hero-security.jpg",
   },
   {
-    headline: "Enterprise-Grade Networking Equipment",
-    sub: "Wi-Fi 6 routers, managed switches, fiber optic cabling — everything you need for a fast, reliable network.",
-    cta: "Browse Products",
+    eyebrow: "CONNECTIVITY / 03",
+    headline: "A stronger signal for every room.",
+    sub: "Reliable Wi-Fi, structured cabling, and network hardware for homes and ambitious Kenyan teams.",
+    cta: "Browse networking",
     link: "/products",
+    image: "/mwanga-hero-networking.jpg",
   },
 ];
 
@@ -64,15 +70,21 @@ export default function CinematicHero() {
         style={{ scale, opacity, y }}
         className="absolute inset-0 z-0 flex items-center justify-center"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-[#060D1A] via-[#0B1426] via-40% to-[#182D4A]" />
-        <img
-          src="/logo.svg"
-          alt=""
-          width="800"
-          height="800"
-          className="w-full h-full object-contain opacity-[0.08] pointer-events-none select-none"
-          style={{ transform: "scale(2.5)" }}
-        />
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={current.image}
+            src={current.image}
+            alt=""
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 0.88, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.03 }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
+            className="absolute inset-0 h-full w-full object-cover"
+            aria-hidden="true"
+          />
+        </AnimatePresence>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050B16] via-[#071122]/75 to-[#071122]/20" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(242,169,64,0.22),transparent_32%)]" />
       </motion.div>
 
       {/* Gradient overlays */}
@@ -80,8 +92,8 @@ export default function CinematicHero() {
       <div className="absolute inset-0 z-[2] bg-gradient-to-t from-background/80 via-transparent to-transparent" />
 
       {/* Content */}
-      <div className="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center">
-        <div className="max-w-4xl min-h-[400px]">
+      <div className="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center lg:items-start lg:text-left">
+        <div className="max-w-5xl min-h-[400px] lg:pl-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={`slide-${slide}`}
@@ -91,16 +103,20 @@ export default function CinematicHero() {
               transition={{ duration: 0.6, ease: "easeOut" }}
               className="min-h-[300px]"
             >
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-white">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-white/75 backdrop-blur-sm">
+                <Sparkles className="h-3.5 w-3.5 text-[#F2A940]" />{" "}
+                {current.eyebrow}
+              </div>
+              <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-white max-w-4xl">
                 {current.headline}
               </h1>
-              <p className="text-lg md:text-2xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-lg md:text-2xl text-white/80 mb-10 max-w-2xl leading-relaxed lg:mx-0">
                 {current.sub}
               </p>
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <Button
               size="lg"
               className="text-lg px-8 h-14 bg-white text-blue-700 hover:bg-white/90 shadow-lg transition-all hover:scale-105 font-bold"
@@ -119,7 +135,7 @@ export default function CinematicHero() {
           </div>
 
           {/* Stats */}
-          <div className="flex gap-8 md:gap-16 justify-center mt-16">
+          <div className="flex gap-8 md:gap-16 justify-center lg:justify-start mt-16">
             <div>
               <p className="text-2xl md:text-3xl font-bold text-blue-400">
                 5000+
@@ -143,13 +159,14 @@ export default function CinematicHero() {
       </div>
 
       {/* Slide indicators */}
-      <div className="absolute bottom-32 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+      <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10 flex gap-2">
         {SLIDES.map((_, i) => (
           <button
             key={i}
             onClick={() => setSlide(i)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${
-              i === slide ? "w-8 bg-white" : "bg-white/40"
+            aria-label={`Show ${SLIDES[i].eyebrow}`}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              i === slide ? "w-10 bg-[#F2A940]" : "w-2 bg-white/40"
             }`}
           />
         ))}

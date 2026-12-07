@@ -22,6 +22,7 @@ import ProductModal from "@/components/ProductModal";
 import { useCart } from "@/contexts/CartContext";
 import { ProductCardSkeleton } from "@/components/ProductCardSkeleton";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
+import { getProductImage, isStorefrontProduct } from "@/lib/productImages";
 
 const CATEGORIES = [
   { value: "all", label: "All Products", icon: null },
@@ -58,11 +59,7 @@ function ProductCard({
   const catColor =
     CATEGORY_COLORS[product.category] || "bg-blue-100 text-blue-700";
   const images: string[] =
-    product.images?.length > 1
-      ? product.images
-      : product.imageUrl
-        ? [product.imageUrl]
-        : [];
+    product.images?.length > 1 ? product.images : [getProductImage(product)];
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startSlideshow = useCallback(() => {
     if (images.length < 2) return;
@@ -228,6 +225,7 @@ export default function Products() {
   const perPage = 10;
 
   const filteredProducts = (products || [])
+    .filter(isStorefrontProduct)
     .filter((p: any) => {
       const matchesSearch =
         p.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -260,7 +258,7 @@ export default function Products() {
       id: product.id,
       name: product.name,
       price: product.price,
-      image: product.imageUrl,
+      image: getProductImage(product),
       category: product.category,
     });
   };

@@ -25,6 +25,14 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
+import { getProductImage, isStorefrontProduct } from "@/lib/productImages";
+
+const SERVICE_IMAGES = [
+  "/mwanga-hero-security.jpg",
+  "/mwanga-hero-networking.jpg",
+  "/mwanga-hero-solar.jpg",
+  "/mwanga-services.jpg",
+];
 
 const CATEGORIES = [
   {
@@ -105,7 +113,7 @@ export default function Home() {
     trpc.services.featured.useQuery();
   const { addItem } = useCart();
 
-  const featuredProducts = products || [];
+  const featuredProducts = (products || []).filter(isStorefrontProduct);
   const showProductsSkeleton = useDelayedLoading(productsLoading, 1000);
   const showServicesSkeleton = useDelayedLoading(servicesLoading, 1000);
   const featuredProductCards = showProductsSkeleton
@@ -232,9 +240,9 @@ export default function Home() {
                   onClick={() => navigate("/products")}
                 >
                   <div className="relative h-36 sm:h-48 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-[#111D35] dark:to-[#182D4A] overflow-hidden flex items-center justify-center">
-                    {product.imageUrl ? (
+                    {getProductImage(product) ? (
                       <img
-                        src={product.imageUrl}
+                        src={getProductImage(product)}
                         alt={product.name}
                         loading="lazy"
                         className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 p-4"
@@ -282,7 +290,7 @@ export default function Home() {
                           id: product.id,
                           name: product.name,
                           price: product.price,
-                          image: product.imageUrl,
+                          image: getProductImage(product),
                           category: product.category,
                         });
                       }}
@@ -351,22 +359,31 @@ export default function Home() {
               service.name ? (
                 <Card
                   key={service.id}
-                  className="p-4 sm:p-8 bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/15 transition-all duration-300 cursor-pointer card-hover"
+                  className="group relative min-h-[250px] overflow-hidden bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/15 transition-all duration-300 cursor-pointer card-hover"
                   onClick={() => navigate("/services")}
                 >
-                  <h3 className="text-base sm:text-xl font-heading font-bold text-white mb-2 sm:mb-3">
-                    {service.name}
-                  </h3>
-                  <p className="text-xs sm:text-base text-white/70 mb-3 sm:mb-5 leading-relaxed">
-                    {service.description}
-                  </p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="border-white/30 text-white hover:bg-white/10"
-                  >
-                    Learn More <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
+                  <img
+                    src={SERVICE_IMAGES[service.id % SERVICE_IMAGES.length]}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover opacity-35 transition duration-700 group-hover:scale-105 group-hover:opacity-50"
+                    aria-hidden="true"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071122] via-[#071122]/75 to-[#071122]/20" />
+                  <div className="relative flex h-full flex-col justify-end p-4 sm:p-8">
+                    <h3 className="text-base sm:text-xl font-heading font-bold text-white mb-2 sm:mb-3">
+                      {service.name}
+                    </h3>
+                    <p className="text-xs sm:text-base text-white/70 mb-3 sm:mb-5 leading-relaxed">
+                      {service.description}
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="border-white/30 text-white hover:bg-white/10"
+                    >
+                      Learn More <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  </div>
                 </Card>
               ) : (
                 <Card

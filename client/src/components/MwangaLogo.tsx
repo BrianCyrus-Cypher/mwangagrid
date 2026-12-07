@@ -33,17 +33,17 @@ export function MwangaLogo({
       >
         <defs>
           <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="var(--primary)" />
-            <stop offset="100%" stopColor="var(--accent)" />
+            <stop offset="0%" stopColor="#F2A940" />
+            <stop offset="100%" stopColor="#86C440" />
           </linearGradient>
         </defs>
 
         {/* 1. Security: The Hexagonal Shield */}
-        <path 
-          d="M100 20 L170 60 L170 140 L100 180 L30 140 L30 60 Z" 
-          fill="url(#shieldGrad)" 
+        <path
+          d="M100 20 L170 60 L170 140 L100 180 L30 140 L30 60 Z"
+          fill="url(#shieldGrad)"
         />
-        
+
         {/* 2. Solar: Solar Panel Grid Overlay */}
         <g stroke="white" strokeWidth="2" opacity="0.2">
           <line x1="30" y1="80" x2="170" y2="80" />
@@ -55,16 +55,23 @@ export function MwangaLogo({
         </g>
 
         {/* 3. Network & Solar: The Central Core */}
-        <circle cx="100" cy="100" r="35" fill="none" stroke="var(--gold)" strokeWidth="8" />
+        <circle
+          cx="100"
+          cy="100"
+          r="35"
+          fill="none"
+          stroke="#F7D36B"
+          strokeWidth="8"
+        />
         <circle cx="100" cy="100" r="15" fill="white" />
-        
+
         {/* Connections / Sun Rays */}
         <g stroke="white" strokeWidth="5" strokeLinecap="round">
           <line x1="100" y1="65" x2="100" y2="40" />
           <line x1="100" y1="135" x2="100" y2="160" />
           <line x1="65" y1="100" x2="40" y2="100" />
           <line x1="135" y1="100" x2="160" y2="100" />
-          
+
           {/* Diagonal Nodes */}
           <circle cx="55" cy="55" r="5" fill="white" />
           <circle cx="145" cy="55" r="5" fill="white" />
@@ -73,9 +80,12 @@ export function MwangaLogo({
         </g>
 
         {/* Premium Border Overlay */}
-        <path 
-          d="M100 20 L170 60 L170 140 L100 180 L30 140 L30 60 Z" 
-          stroke="white" strokeWidth="4" strokeOpacity="0.2" fill="none" 
+        <path
+          d="M100 20 L170 60 L170 140 L100 180 L30 140 L30 60 Z"
+          stroke="white"
+          strokeWidth="4"
+          strokeOpacity="0.2"
+          fill="none"
         />
       </svg>
 

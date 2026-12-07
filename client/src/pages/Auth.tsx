@@ -7,12 +7,11 @@ import { useMemo, useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 
-const SLideshow_IMAGES = [
-  "https://claire.solar/public/uploads/all/Kf0jeSOPcikjRgLQJU6Y1qph2sDekfSP2TmAdWHF.jpg",
-  "https://claire.solar/public/uploads/all/NtuJLuQuhODQpi5G6UuQN8EC9xMaPiEyreyqLHgM.jpg",
-  "https://claire.solar/public/uploads/all/Ue2JOqJWAhrvsjqKEJnLuNV4ZRuvadtwL3sDTrAD.jpg",
-  "https://claire.solar/public/uploads/all/P2Lifr47ys8IzbMZQhDG2MEU6OPscwupb9D2kiNo.jpg",
-  "https://claire.solar/public/uploads/all/fXmXqOFwHD8cxJeiXLffNPvn0OaJjxKOtzYryNvc.jpg",
+const SLIDESHOW_IMAGES = [
+  { src: "/mwanga-hero-solar.jpg", label: "Reliable solar for everyday Kenya" },
+  { src: "/mwanga-hero-security.jpg", label: "Security you can see" },
+  { src: "/mwanga-hero-networking.jpg", label: "Connectivity that keeps up" },
+  { src: "/mwanga-services.jpg", label: "Installation by people who care" },
 ];
 
 function getReturnToFromSearch(search: string) {
@@ -46,7 +45,7 @@ export default function AuthPage() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setSlideIndex(i => (i + 1) % SLideshow_IMAGES.length);
+      setSlideIndex(i => (i + 1) % SLIDESHOW_IMAGES.length);
     }, 5000);
     return () => clearInterval(interval);
   }, []);
@@ -116,14 +115,14 @@ export default function AuthPage() {
       {/* ── Image Panel (desktop: left half, mobile: top 40vh) ── */}
       <div className="relative w-full lg:w-1/2 lg:min-h-screen h-[40vh] lg:h-auto overflow-hidden shrink-0">
         {/* Image slideshow */}
-        {SLideshow_IMAGES.map((src, i) => (
+        {SLIDESHOW_IMAGES.map((slide, i) => (
           <div
-            key={src}
+            key={slide.src}
             className="absolute inset-0 transition-opacity duration-1000 ease-in-out"
             style={{ opacity: i === slideIndex ? 1 : 0 }}
           >
             <img
-              src={src}
+              src={slide.src}
               alt=""
               className="w-full h-full object-cover"
               loading={i === 0 ? "eager" : "lazy"}
@@ -135,7 +134,7 @@ export default function AuthPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-transparent lg:from-transparent" />
         {/* Slide indicators */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:left-auto lg:right-6 lg:translate-x-0 flex gap-1.5 z-10">
-          {SLideshow_IMAGES.map((_, i) => (
+          {SLIDESHOW_IMAGES.map((_, i) => (
             <button
               key={i}
               onClick={() => setSlideIndex(i)}
@@ -148,12 +147,12 @@ export default function AuthPage() {
           ))}
         </div>
         {/* Branding overlay on image — with dark scrim for readability */}
-        <div className="absolute top-6 left-6 lg:top-10 lg:left-10 z-10 bg-black/40 backdrop-blur-sm rounded-2xl px-5 py-4 border border-white/10">
-          <h2 className="text-2xl lg:text-3xl font-black text-white tracking-tight drop-shadow-lg">
+        <div className="absolute top-6 left-6 lg:top-10 lg:left-10 z-10 max-w-sm rounded-2xl border border-white/15 bg-[#071122]/55 px-5 py-4 backdrop-blur-md">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#F2A940]">
             Mwanga Grid
-          </h2>
-          <p className="text-sm lg:text-base text-white/80 mt-1 max-w-xs leading-relaxed">
-            Powering Kenya with solar, security & networking solutions.
+          </p>
+          <p className="text-sm lg:text-base text-white/85 leading-relaxed">
+            {SLIDESHOW_IMAGES[slideIndex].label}
           </p>
         </div>
       </div>

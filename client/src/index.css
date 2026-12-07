@@ -48,11 +48,11 @@
 
 /* ── Light Theme: Vivid Electric Blue + Grey-Blue Neon ── */
 :root {
-  --primary: oklch(0.52 0.19 255); /* Vivid electric blue */
+  --primary: oklch(0.67 0.16 55); /* Warm Mwanga amber */
   --primary-foreground: oklch(0.99 0 0);
-  --accent: oklch(0.55 0.06 235); /* Cool blue-grey */
+  --accent: oklch(0.67 0.17 135); /* Renewable lime */
   --accent-foreground: oklch(0.99 0 0);
-  --gold: oklch(0.62 0.2 245); /* Bright neon blue highlight */
+  --gold: oklch(0.78 0.16 82); /* Solar gold */
   --gold-foreground: oklch(0.99 0 0);
   --ring: oklch(0.52 0.19 255);
 
@@ -92,11 +92,11 @@
 
 /* ── Dark Theme: Electric Neon Blue + Grey-Blue Surfaces ── */
 .dark {
-  --primary: oklch(0.62 0.22 255); /* Electric neon blue */
+  --primary: oklch(0.72 0.16 55); /* Warm Mwanga amber */
   --primary-foreground: oklch(0.13 0.04 260);
-  --accent: oklch(0.6 0.08 235); /* Cool blue-grey */
+  --accent: oklch(0.72 0.18 135); /* Renewable lime */
   --accent-foreground: oklch(0.13 0.04 260);
-  --gold: oklch(0.7 0.2 245); /* Bright neon blue */
+  --gold: oklch(0.82 0.16 82); /* Solar gold */
   --gold-foreground: oklch(0.13 0.04 260);
   --ring: oklch(0.62 0.22 255);
 

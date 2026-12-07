@@ -2,7 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useCart } from "@/contexts/CartContext";
 import { useLocation } from "wouter";
-import { Trash2, ShoppingBag, ArrowRight } from "lucide-react";
+import { Trash2, ShoppingBag, ArrowRight, ShieldCheck } from "lucide-react";
+import { getProductImage } from "@/lib/productImages";
 
 export default function Cart() {
   const { items, removeItem, updateQuantity, clearCart, total } = useCart();
@@ -51,12 +52,19 @@ export default function Cart() {
           <div className="lg:col-span-2">
             <div className="space-y-4">
               {items.map(item => (
-                <Card key={item.id} className="p-3 sm:p-4 flex gap-3 sm:gap-4">
+                <Card
+                  key={item.id}
+                  className="p-3 sm:p-4 flex gap-3 sm:gap-4 border-border/70 shadow-sm"
+                >
                   <div className="w-16 sm:w-24 h-16 sm:h-24 bg-gradient-to-br from-accent/20 to-accent/5 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
-                    {item.image ? (
+                    {item.image ||
+                    getProductImage({ category: item.category }) ? (
                       // If image is a URL use it; otherwise fallback to emoji (prevents showing filenames/words).
                       <img
-                        src={item.image}
+                        src={
+                          item.image ||
+                          getProductImage({ category: item.category })
+                        }
                         alt={item.name}
                         className="h-full w-full object-contain"
                         onError={e => {
@@ -148,6 +156,10 @@ export default function Cart() {
                 </span>
               </div>
 
+              <div className="mb-5 flex items-center gap-2 rounded-xl bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-300">
+                <ShieldCheck className="h-4 w-4 shrink-0" /> Secure checkout ·
+                M-Pesa supported
+              </div>
               <Button
                 className="w-full mb-3"
                 size="lg"
