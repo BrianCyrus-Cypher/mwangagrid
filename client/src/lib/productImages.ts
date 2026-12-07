@@ -17,9 +17,16 @@ export function getProductImage(product: {
 }
 
 export function isStorefrontProduct(product: {
-  price?: number | string | null;
+  price?: number | string | { value?: number | string } | null;
   name?: string | null;
 }) {
-  const price = Number(product.price || 0);
-  return price > 1 && !/test product/i.test(product.name || "");
+  if (/test product/i.test(product.name || "")) return false;
+  const raw =
+    typeof product.price === "object" && product.price !== null
+      ? product.price.value
+      : product.price;
+  const parsed = Number(String(raw ?? "").replace(/[^0-9.]/g, ""));
+  // Keep valid named records visible even when a legacy database row has an
+  // unparseable price; the catalog can still display and open the product.
+  return !Number.isFinite(parsed) || parsed > 1;
 }
