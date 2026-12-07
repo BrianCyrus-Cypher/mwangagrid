@@ -28,10 +28,10 @@ import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { getProductImage, isStorefrontProduct } from "@/lib/productImages";
 
 const SERVICE_IMAGES = [
-  "/mwanga-hero-security.jpg",
-  "/mwanga-hero-networking.jpg",
-  "/mwanga-hero-solar.jpg",
-  "/mwanga-services.jpg",
+  "/mwanga-hero-security.webp",
+  "/mwanga-hero-networking.webp",
+  "/mwanga-hero-solar.webp",
+  "/mwanga-services.webp",
 ];
 
 const CATEGORIES = [
@@ -236,10 +236,10 @@ export default function Home() {
               ) : (
                 <Card
                   key={product.id}
-                  className="overflow-hidden cursor-pointer group flex flex-col border-border/70 shadow-md bg-card/95 card-hover"
+                  className="overflow-hidden cursor-pointer group flex flex-col border-border/70 bg-card/90 shadow-[0_10px_28px_rgba(15,35,75,0.08)] card-hover"
                   onClick={() => navigate("/products")}
                 >
-                  <div className="relative h-36 sm:h-48 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-[#111D35] dark:to-[#182D4A] overflow-hidden flex items-center justify-center">
+                  <div className="relative h-36 sm:h-48 bg-gradient-to-br from-[#EEF5FF] via-[#E6EEFF] to-[#F8F4FF] dark:from-[#101E3A] dark:via-[#172554] dark:to-[#24194A] overflow-hidden flex items-center justify-center">
                     {getProductImage(product) ? (
                       <img
                         src={getProductImage(product)}
@@ -283,7 +283,7 @@ export default function Home() {
                     </div>
                     <Button
                       size="sm"
-                      className="mt-3 w-full bg-primary text-white hover:bg-primary/90"
+                      className="mt-3 w-full bg-gradient-to-r from-[#2878F0] via-[#5367F5] to-[#865CE8] text-white shadow-md shadow-blue-500/20 hover:brightness-110"
                       onClick={e => {
                         e.stopPropagation();
                         addItem({
@@ -359,7 +359,7 @@ export default function Home() {
               service.name ? (
                 <Card
                   key={service.id}
-                  className="group relative min-h-[250px] overflow-hidden bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/15 transition-all duration-300 cursor-pointer card-hover"
+                  className="group relative min-h-[250px] overflow-hidden bg-gradient-to-br from-[#10244A]/90 via-[#172A58]/85 to-[#28305F]/80 backdrop-blur-sm border-white/20 hover:bg-white/15 transition-all duration-300 cursor-pointer card-hover"
                   onClick={() => navigate("/services")}
                 >
                   <img

@@ -1,9 +1,9 @@
 export const CATEGORY_IMAGES: Record<string, string> = {
-  "solar-equipment": "/mwanga-hero-solar.jpg",
-  "cctv-cameras": "/mwanga-hero-security.jpg",
-  routers: "/mwanga-hero-networking.jpg",
-  "network-switches": "/mwanga-hero-networking.jpg",
-  cables: "/mwanga-hero-networking.jpg",
+  "solar-equipment": "/mwanga-hero-solar.webp",
+  "cctv-cameras": "/mwanga-hero-security.webp",
+  routers: "/mwanga-hero-networking.webp",
+  "network-switches": "/mwanga-hero-networking.webp",
+  cables: "/mwanga-hero-networking.webp",
 };
 
 export function getProductImage(product: {
@@ -11,12 +11,9 @@ export function getProductImage(product: {
   imageUrl?: string | null;
   image?: string | null;
 }) {
+  const categoryImage = CATEGORY_IMAGES[product.category || ""];
   const remoteImage = product.imageUrl || product.image;
-  return (
-    remoteImage ||
-    CATEGORY_IMAGES[product.category || ""] ||
-    "/mwanga-services.jpg"
-  );
+  return categoryImage || remoteImage || "/mwanga-services.webp";
 }
 
 export function isStorefrontProduct(product: {

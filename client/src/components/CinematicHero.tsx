@@ -6,33 +6,30 @@ import {
   AnimatePresence,
 } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLocation } from "wouter";
 
 const SLIDES = [
   {
-    eyebrow: "ENERGY / 01",
     headline: "Power that stays with you.",
     sub: "Smart solar systems for homes, businesses, and the way Kenya actually lives.",
     cta: "Shop solar",
     link: "/products",
-    image: "/mwanga-hero-solar.jpg",
+    image: "/mwanga-hero-solar.webp",
   },
   {
-    eyebrow: "SECURITY / 02",
     headline: "See what matters, day or night.",
     sub: "Professional CCTV systems and installation that keep your people, property, and peace of mind covered.",
     cta: "Explore security",
     link: "/products",
-    image: "/mwanga-hero-security.jpg",
+    image: "/mwanga-hero-security.webp",
   },
   {
-    eyebrow: "CONNECTIVITY / 03",
     headline: "A stronger signal for every room.",
     sub: "Reliable Wi-Fi, structured cabling, and network hardware for homes and ambitious Kenyan teams.",
     cta: "Browse networking",
     link: "/products",
-    image: "/mwanga-hero-networking.jpg",
+    image: "/mwanga-hero-networking.webp",
   },
 ];
 
@@ -103,10 +100,6 @@ export default function CinematicHero() {
               transition={{ duration: 0.6, ease: "easeOut" }}
               className="min-h-[300px]"
             >
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-white/75 backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5 text-[#F2A940]" />{" "}
-                {current.eyebrow}
-              </div>
               <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-white max-w-4xl">
                 {current.headline}
               </h1>
@@ -119,7 +112,7 @@ export default function CinematicHero() {
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <Button
               size="lg"
-              className="text-lg px-8 h-14 bg-white text-blue-700 hover:bg-white/90 shadow-lg transition-all hover:scale-105 font-bold"
+              className="text-lg px-8 h-14 bg-gradient-to-r from-[#2878F0] via-[#5367F5] to-[#865CE8] text-white shadow-[0_12px_30px_rgba(56,99,235,0.35)] hover:brightness-110 transition-all hover:scale-[1.03] font-bold"
               onClick={() => navigate(current.link)}
             >
               {current.cta} <ArrowRight className="ml-2 w-5 h-5" />
@@ -127,7 +120,7 @@ export default function CinematicHero() {
             <Button
               size="lg"
               variant="outline"
-              className="text-lg px-8 h-14 border-white/40 text-white hover:bg-white/10 backdrop-blur-md transition-all hover:scale-105"
+              className="text-lg px-8 h-14 border-white/35 bg-white/5 text-white hover:bg-white/15 hover:border-white/60 backdrop-blur-md transition-all hover:scale-[1.03]"
               onClick={() => navigate("/quotation")}
             >
               Get Free Quote
@@ -137,19 +130,19 @@ export default function CinematicHero() {
           {/* Stats */}
           <div className="flex gap-8 md:gap-16 justify-center lg:justify-start mt-16">
             <div>
-              <p className="text-2xl md:text-3xl font-bold text-blue-400">
+              <p className="text-2xl md:text-3xl font-bold text-[#8DB7FF]">
                 5000+
               </p>
               <p className="text-sm text-white/60">Happy Customers</p>
             </div>
             <div>
-              <p className="text-2xl md:text-3xl font-bold text-blue-400">
+              <p className="text-2xl md:text-3xl font-bold text-[#8DB7FF]">
                 10+
               </p>
               <p className="text-sm text-white/60">Years Experience</p>
             </div>
             <div>
-              <p className="text-2xl md:text-3xl font-bold text-blue-400">
+              <p className="text-2xl md:text-3xl font-bold text-[#8DB7FF]">
                 24/7
               </p>
               <p className="text-sm text-white/60">Support</p>
@@ -164,9 +157,11 @@ export default function CinematicHero() {
           <button
             key={i}
             onClick={() => setSlide(i)}
-            aria-label={`Show ${SLIDES[i].eyebrow}`}
+            aria-label={`Show slide ${i + 1}`}
             className={`h-2 rounded-full transition-all duration-300 ${
-              i === slide ? "w-10 bg-[#F2A940]" : "w-2 bg-white/40"
+              i === slide
+                ? "w-10 bg-gradient-to-r from-[#2D7BFF] to-[#F2A940]"
+                : "w-2 bg-white/40"
             }`}
           />
         ))}

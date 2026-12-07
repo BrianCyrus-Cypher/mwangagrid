@@ -8,10 +8,13 @@ import { useLocation } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 
 const SLIDESHOW_IMAGES = [
-  { src: "/mwanga-hero-solar.jpg", label: "Reliable solar for everyday Kenya" },
-  { src: "/mwanga-hero-security.jpg", label: "Security you can see" },
-  { src: "/mwanga-hero-networking.jpg", label: "Connectivity that keeps up" },
-  { src: "/mwanga-services.jpg", label: "Installation by people who care" },
+  {
+    src: "/mwanga-hero-solar.webp",
+    label: "Reliable solar for everyday Kenya",
+  },
+  { src: "/mwanga-hero-security.webp", label: "Security you can see" },
+  { src: "/mwanga-hero-networking.webp", label: "Connectivity that keeps up" },
+  { src: "/mwanga-services.webp", label: "Installation by people who care" },
 ];
 
 function getReturnToFromSearch(search: string) {

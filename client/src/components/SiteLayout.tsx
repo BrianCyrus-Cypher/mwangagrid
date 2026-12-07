@@ -33,7 +33,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 border-b border-white/10 bg-background/70 dark:bg-[#0B1426]/60 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.08)] supports-[backdrop-filter]:bg-background/50 dark:supports-[backdrop-filter]:bg-[#0B1426]/45">
+      <nav className="sticky top-0 z-50 border-b border-white/10 bg-background/85 dark:bg-[#0B1426]/90 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.08)] supports-[backdrop-filter]:bg-background/50 dark:supports-[backdrop-filter]:bg-[#0B1426]/45">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/[0.04] via-transparent to-accent/[0.03] pointer-events-none" />
         <div className="container relative py-3 sm:py-4 flex items-center justify-between">
           <div
@@ -47,25 +47,25 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
           <div className="hidden md:flex items-center gap-1 min-w-0">
             <button
               onClick={() => navigate("/products")}
-              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
+              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
             >
               Products
             </button>
             <button
               onClick={() => navigate("/services")}
-              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
+              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
             >
               Services
             </button>
             <button
               onClick={() => navigate("/quotation")}
-              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
+              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
             >
               Get Quote
             </button>
             <button
               onClick={() => navigate("/contact")}
-              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
+              className="relative px-3 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-xl hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
             >
               Contact
             </button>
@@ -84,7 +84,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 hover:bg-white/15 dark:hover:bg-white/10 rounded-xl backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300 text-foreground"
+              className="p-2 hover:bg-primary/10 dark:hover:bg-primary/15 rounded-xl backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300 text-foreground"
               title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
             >
               {theme === "light" ? (
@@ -97,7 +97,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
             {/* Cart */}
             <button
               onClick={() => navigate("/cart")}
-              className="relative p-2 hover:bg-white/15 dark:hover:bg-white/10 rounded-xl backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300 text-foreground"
+              className="relative p-2 hover:bg-primary/10 dark:hover:bg-primary/15 rounded-xl backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300 text-foreground"
             >
               <ShoppingCart className="w-5 h-5 text-foreground" />
               {itemCount > 0 && (
@@ -116,13 +116,13 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
               <div className="hidden sm:flex items-center gap-2 min-w-0">
                 <button
                   onClick={() => navigate("/account")}
-                  className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-xl text-foreground/80 hover:text-foreground hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-white/15 hover:border-white/25 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
+                  className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-xl text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-white/15 hover:border-white/25 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
                 >
                   {user?.name || "Account"}
                 </button>
                 <button
                   onClick={() => logout()}
-                  className="p-2 rounded-xl text-foreground/60 hover:text-foreground hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
+                  className="p-2 rounded-xl text-foreground/60 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -141,7 +141,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden inline-flex items-center justify-center p-2 hover:bg-white/15 dark:hover:bg-white/10 rounded-xl backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300 text-foreground shrink-0"
+              className="md:hidden inline-flex items-center justify-center p-2 hover:bg-primary/10 dark:hover:bg-primary/15 rounded-xl backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300 text-foreground shrink-0"
               onClick={() => setMobileMenuOpen(v => !v)}
               aria-label="Open menu"
             >
@@ -164,14 +164,14 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
 
         {/* Mobile Menu (absolute dropdown to avoid layout shift) */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute left-0 right-0 top-full z-50 border-b border-white/15 bg-white/15 dark:bg-white/5 backdrop-blur-xl shadow-lg">
+          <div className="md:hidden absolute left-0 right-0 top-full z-50 border-b border-white/15 bg-[#F7FAFF]/95 dark:bg-[#0B1426]/98 backdrop-blur-xl shadow-[0_18px_50px_rgba(12,35,78,0.18)]">
             <div className="container py-4 space-y-1">
               <button
                 onClick={() => {
                   navigate("/products");
                   setMobileMenuOpen(false);
                 }}
-                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
+                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
               >
                 Products
               </button>
@@ -180,7 +180,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
                   navigate("/services");
                   setMobileMenuOpen(false);
                 }}
-                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
+                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
               >
                 Services
               </button>
@@ -189,7 +189,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
                   navigate("/quotation");
                   setMobileMenuOpen(false);
                 }}
-                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
+                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
               >
                 Get Quote
               </button>
@@ -198,7 +198,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
                   navigate("/contact");
                   setMobileMenuOpen(false);
                 }}
-                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
+                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
               >
                 Contact
               </button>
@@ -212,7 +212,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
                       navigate("/account");
                       setMobileMenuOpen(false);
                     }}
-                    className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
+                    className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
                   >
                     My Account
                   </button>

@@ -58,8 +58,7 @@ function ProductCard({
   const [slideIdx, setSlideIdx] = useState(0);
   const catColor =
     CATEGORY_COLORS[product.category] || "bg-blue-100 text-blue-700";
-  const images: string[] =
-    product.images?.length > 1 ? product.images : [getProductImage(product)];
+  const images: string[] = [getProductImage(product)];
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startSlideshow = useCallback(() => {
     if (images.length < 2) return;
@@ -302,7 +301,7 @@ export default function Products() {
                 setSortBy(e.target.value);
                 setProductPage(0);
               }}
-              className="h-11 w-full sm:w-auto border border-input rounded-md px-3 text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+              className="h-11 w-full sm:w-auto border border-border/80 rounded-xl px-3 text-sm bg-card/80 text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
             >
               <option value="default">Sort: Default</option>
               <option value="price-asc">Price: Low → High</option>
@@ -326,7 +325,7 @@ export default function Products() {
                 }}
                 className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
                   active
-                    ? "bg-primary text-white border-primary shadow-md shadow-primary/30"
+                    ? "bg-gradient-to-r from-[#2878F0] via-[#5367F5] to-[#865CE8] text-white border-transparent shadow-md shadow-blue-500/25"
                     : "bg-background text-foreground/70 border-border hover:border-accent hover:text-accent"
                 }`}
               >
