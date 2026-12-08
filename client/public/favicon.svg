@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none"><defs><linearGradient id="m" x1="18" y1="18" x2="182" y2="182"><stop stop-color="#2878F0"/><stop offset=".58" stop-color="#5367F5"/><stop offset="1" stop-color="#865CE8"/></linearGradient><linearGradient id="s" x1="55" y1="45" x2="145" y2="145"><stop stop-color="#FFD166"/><stop offset="1" stop-color="#F2A940"/></linearGradient></defs><rect x="10" y="10" width="180" height="180" rx="52" fill="#071122" stroke="url(#m)" stroke-width="9"/><circle cx="100" cy="92" r="34" fill="url(#s)"/><g stroke="#FFE8A3" stroke-width="8" stroke-linecap="round"><path d="M100 31v18M100 135v18M39 92h18M143 92h18M57 49l13 13M130 122l13 13M143 49l-13 13M70 122l-13 13"/></g><g stroke="#86C440" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M100 92v48M100 140 62 163M100 140l38 23"/></g><g fill="#86C440" stroke="#071122" stroke-width="4"><circle cx="100" cy="92" r="9"/><circle cx="62" cy="163" r="9"/><circle cx="138" cy="163" r="9"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mg-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07162E" />
+      <stop offset="55%" stop-color="#0D2954" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="mg-beam" x1="18" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#mg-bg)" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="1.5" />
+  <path d="M16 44V20L27.5 32L39 20V44" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M39 20H48V32H41.5" stroke="url(#mg-beam)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="48" cy="43" r="4" fill="#93C5FD" />
+  <circle cx="16" cy="44" r="3" fill="#60A5FA" />
+</svg>

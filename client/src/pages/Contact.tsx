@@ -132,12 +132,12 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="border-b border-border">
-        <div className="container py-10 md:py-12">
-          <h1 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-2">
+      <div className="bg-blue-midnight text-[#F0F6FF] border-b border-[#3B82F6]/25">
+        <div className="container py-8 md:py-12">
+          <h1 className="text-3xl md:text-4xl font-heading font-bold text-[#F0F6FF] mb-2">
             Contact Us
           </h1>
-          <p className="text-foreground/60 text-sm md:text-base">
+          <p className="text-[#DBEAFE]/80 text-sm md:text-base">
             Get in touch with the Mwanga Grid team
           </p>
         </div>

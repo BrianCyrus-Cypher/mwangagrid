@@ -45,7 +45,7 @@ export default function ForgotPasswordPage() {
         <CardContent className="space-y-4">
           {submitted ? (
             <div className="space-y-4 text-center">
-              <div className="p-4 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <div className="p-4 rounded-xl bg-[#B3CCE8] border border-[#2563EB]/40 text-[#081224] text-sm">
                 If an account exists with that email, a password reset link has
                 been sent. Please check your inbox.
               </div>

@@ -29,7 +29,7 @@ const FEATURES = [
     icon: Wifi,
     label: "Networking",
     desc: "High-speed enterprise-grade connectivity",
-    color: "text-emerald-400",
+    color: "text-[#60A5FA]",
   },
 ];
 
@@ -37,7 +37,7 @@ export default function Animations() {
   const [, navigate] = useLocation();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1E2B38] via-[#1E2B38] to-[#2A3D4F] text-white overflow-hidden relative">
+    <div className="min-h-screen bg-blue-midnight text-white overflow-hidden relative">
       {/* Animated background orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#3B82F6]/5 blur-3xl animate-float" />
@@ -59,7 +59,7 @@ export default function Animations() {
 
         {/* Tagline */}
         <h1 className="text-4xl md:text-6xl font-heading font-extrabold mb-4 animate-slide-up leading-tight">
-          Power. Security. <span className="text-gold">Connectivity.</span>
+          Power. Security. <span className="text-[#60A5FA]">Connectivity.</span>
         </h1>
         <p
           className="text-lg text-white/70 max-w-xl mb-10 animate-slide-up"
@@ -97,7 +97,7 @@ export default function Animations() {
             { value: "24/7", label: "Support" },
           ].map(s => (
             <div key={s.label} className="text-center">
-              <p className="text-3xl font-bold text-gold">{s.value}</p>
+              <p className="text-3xl font-bold text-[#60A5FA]">{s.value}</p>
               <p className="text-sm text-white/50">{s.label}</p>
             </div>
           ))}
@@ -110,7 +110,7 @@ export default function Animations() {
         >
           <Button
             size="lg"
-            className="bg-gold text-gold-foreground hover:bg-gold/90 font-bold text-base px-8"
+            className="bg-[#2563EB] text-white hover:bg-[#1D4ED8] font-bold text-base px-8"
             onClick={() => navigate("/auth")}
           >
             Get Started <ArrowRight className="ml-2 w-4 h-4" />

@@ -1,61 +1,54 @@
-import { useEffect, useState } from "react";
+import { ShimmerSkeleton, ProductCardSkeleton } from "./ShimmerSkeleton";
 
-const SUN_EMBLEM = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
-  <path d="M100 20 L170 60 L170 140 L100 180 L30 140 L30 60 Z" fill="#1E3A8A" stroke="#60A5FA" stroke-width="8"/>
-  <circle cx="100" cy="100" r="35" fill="none" stroke="white" stroke-width="6" opacity="0.3"/>
-  <circle cx="100" cy="100" r="15" fill="white" />
-  <g stroke="white" stroke-width="5" stroke-linecap="round">
-    <line x1="100" y1="65" x2="100" y2="40" />
-    <line x1="100" y1="135" x2="100" y2="160" />
-    <line x1="65" y1="100" x2="40" y2="100" />
-    <line x1="135" y1="100" x2="160" y2="100" />
-  </g>
-</svg>`;
-
-export function AnimatedLogoLoader({ text = "Loading..." }: { text?: string }) {
-  const [showText, setShowText] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setShowText(true), 300);
-    return () => clearTimeout(t);
-  }, []);
-
+export function AnimatedLogoLoader({ text }: { text?: string }) {
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center">
-      <div className="relative">
-        <div
-          className="absolute inset-0 rounded-full bg-accent/5 animate-ping"
-          style={{ animationDuration: "2s" }}
-        />
-        <div
-          className="relative w-16 h-16 animate-[spin_3s_linear_infinite]"
-          style={{ filter: "drop-shadow(0 0 20px oklch(0.62 0.22 255 / 0.3))" }}
-          dangerouslySetInnerHTML={{ __html: SUN_EMBLEM }}
-        />
-        <div
-          className="absolute inset-0 rounded-full border-2 border-accent/20 animate-[spin_2s_linear_infinite]"
-          style={{ animationDirection: "reverse" }}
-        />
+    <div
+      className="min-h-[75vh] bg-background animate-fade-in"
+      aria-busy="true"
+      aria-label={text || "Loading content"}
+    >
+      {/* Top Hero Stage Skeleton */}
+      <div className="bg-blue-midnight/95 border-b border-[#1D4ED8]/25">
+        <div className="container py-10 md:py-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="h-3 w-36 rounded-full bg-white/15 animate-pulse" />
+              <div className="h-9 sm:h-12 w-4/5 rounded-2xl bg-white/15 animate-pulse" />
+              <div className="h-4 w-2/3 rounded-xl bg-white/10 animate-pulse" />
+              <div className="pt-2 flex gap-3">
+                <div className="h-11 w-44 rounded-xl bg-white/15 animate-pulse" />
+                <div className="h-11 w-32 rounded-xl bg-white/10 animate-pulse" />
+              </div>
+            </div>
+            <div className="hidden lg:block lg:col-span-5">
+              <div className="h-44 rounded-3xl border border-white/10 bg-white/[0.06] p-5 flex items-center gap-4">
+                <div className="h-32 w-32 rounded-2xl bg-white/10 animate-pulse shrink-0" />
+                <div className="flex-1 space-y-3">
+                  <div className="h-3 w-20 rounded-full bg-white/15 animate-pulse" />
+                  <div className="h-5 w-full rounded-lg bg-white/15 animate-pulse" />
+                  <div className="h-4 w-24 rounded-lg bg-white/10 animate-pulse" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div
-        className={`mt-8 transition-all duration-700 ease-out ${showText ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
-      >
-        <p className="text-foreground/60 text-sm tracking-wider uppercase font-heading">
-          {text}
-        </p>
-        <div className="mt-3 flex justify-center gap-1.5">
-          <span
-            className="w-2 h-2 rounded-full bg-accent animate-bounce"
-            style={{ animationDelay: "0ms" }}
-          />
-          <span
-            className="w-2 h-2 rounded-full bg-accent/70 animate-bounce"
-            style={{ animationDelay: "150ms" }}
-          />
-          <span
-            className="w-2 h-2 rounded-full bg-accent/40 animate-bounce"
-            style={{ animationDelay: "300ms" }}
-          />
+
+      {/* Content & Bento Card Skeleton Grid */}
+      <div className="container py-8 space-y-8">
+        <div className="flex items-center gap-3 overflow-hidden">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <ShimmerSkeleton
+              key={i}
+              className="h-10 w-32 rounded-xl shrink-0"
+            />
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <ProductCardSkeleton key={i} />
+          ))}
         </div>
       </div>
     </div>

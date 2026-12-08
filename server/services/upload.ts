@@ -88,9 +88,27 @@ async function uploadToDisk(
   return { url: `/uploads/${path.basename(key)}`, key };
 }
 
+async function uploadToDataUrl(
+  file: Express.Multer.File
+): Promise<{ url: string; key: string }> {
+  const maxInlineBytes = 3 * 1024 * 1024;
+  if (file.size > maxInlineBytes) {
+    throw new Error(
+      "Image exceeds 3MB limit for inline storage without S3. Please upload a smaller image or provide an image URL."
+    );
+  }
+  const base64 = file.buffer.toString("base64");
+  const url = `data:${file.mimetype};base64,${base64}`;
+  const ext = path.extname(file.originalname).toLowerCase() || ".jpg";
+  return { url, key: objectKey(ext) };
+}
+
 async function storeFile(file: Express.Multer.File) {
   if (s3Configured()) {
     return uploadToS3(file);
+  }
+  if (process.env.VERCEL) {
+    return uploadToDataUrl(file);
   }
   return uploadToDisk(file);
 }

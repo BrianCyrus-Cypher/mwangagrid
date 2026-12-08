@@ -193,23 +193,23 @@ export default function Quotation() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="border-b border-border bg-white dark:bg-[#111D35]">
-        <div className="container py-12">
-          <h1 className="mb-2 text-4xl font-heading font-bold text-foreground">
+      <div className="border-b border-white/10 bg-blue-midnight text-white">
+        <div className="container py-10 md:py-12">
+          <h1 className="mb-2 text-3xl sm:text-4xl font-heading font-bold">
             Request a Quote
           </h1>
-          <p className="text-foreground/60">
+          <p className="text-blue-200/80">
             Build a service quotation with package price, transport estimate and
             site location.
           </p>
         </div>
       </div>
 
-      <div className="container py-12">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <Card className="p-8 lg:col-span-2">
+      <div className="container py-8 sm:py-12">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-3">
+          <Card className="p-5 sm:p-8 lg:col-span-2">
             <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
                   <label
                     htmlFor="quote-name"
@@ -276,7 +276,7 @@ export default function Quotation() {
                   name="packageId"
                   value={formData.packageId}
                   onChange={handleChange}
-                  className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="h-10 w-full rounded-md border border-[#89ADDB] bg-[#B3CCE8] px-3 text-sm text-[#081224] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/35"
                 >
                   {SERVICE_PACKAGES.map(pkg => (
                     <option key={pkg.id} value={pkg.id}>
@@ -301,7 +301,7 @@ export default function Quotation() {
                     name="county"
                     value={formData.county}
                     onChange={handleChange}
-                    className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="h-10 w-full rounded-md border border-[#89ADDB] bg-[#B3CCE8] px-3 text-sm text-[#081224] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/35"
                   >
                     {KENYA_COUNTIES.map(item => (
                       <option key={item.county} value={item.county}>
@@ -323,7 +323,7 @@ export default function Quotation() {
                     name="town"
                     value={formData.town}
                     onChange={handleChange}
-                    className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="h-10 w-full rounded-md border border-[#89ADDB] bg-[#B3CCE8] px-3 text-sm text-[#081224] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/35"
                   >
                     {towns.map(town => (
                       <option key={town} value={town}>
@@ -424,8 +424,8 @@ export default function Quotation() {
               </p>
             </div>
 
-            <div className="mb-5 flex gap-2 rounded-lg bg-muted p-3 text-sm text-muted-foreground">
-              <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" />
+            <div className="mb-5 flex gap-2 rounded-lg bg-[#B3CCE8] border border-[#89ADDB] p-3 text-sm text-[#223A5E]">
+              <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#1D4ED8]" />
               <span>
                 {formData.town}, {formData.county} - {transportZone.note}
               </span>
@@ -433,7 +433,11 @@ export default function Quotation() {
 
             {selectedPackage.serviceId === "internet" ? (
               <p
-                className={`mb-5 rounded-lg p-3 text-sm ${isInternetCoverageTown(formData.town) ? "bg-emerald-50 text-emerald-700" : "bg-blue-50 text-blue-700"}`}
+                className={`mb-5 rounded-lg p-3 text-sm border ${
+                  isInternetCoverageTown(formData.town)
+                    ? "bg-[#B3CCE8] border-[#2563EB]/45 text-[#081224]"
+                    : "bg-[#B3CCE8]/70 border-[#89ADDB] text-[#223A5E]"
+                }`}
               >
                 {isInternetCoverageTown(formData.town)
                   ? "Internet survey is inside the Nairobi-Roysambu-Githurai demo corridor."

@@ -7,6 +7,7 @@ export interface CartItem {
   quantity: number;
   image?: string;
   category?: string;
+  itemType?: "product" | "service";
 }
 
 interface CartContextType {

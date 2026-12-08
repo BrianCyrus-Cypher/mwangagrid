@@ -30,8 +30,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 45000,
     description:
       "Compact and portable 1KW solar generator with 800Wh battery capacity. Perfect for home backup power, camping, and emergency situations. Features built-in inverter and multiple output ports.",
-    image:
-      "https://claire.solar/public/uploads/all/Kf0jeSOPcikjRgLQJU6Y1qph2sDekfSP2TmAdWHF.jpg",
+    image: "/products/solar-generator.jpg",
     inStock: true,
     specifications: {
       Power: "1KW",
@@ -47,8 +46,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 125000,
     description:
       "Complete 6KW solar home system with 5kWh battery storage. Ideal for small to medium homes. Includes solar panels, inverter, battery, and installation support.",
-    image:
-      "https://claire.solar/public/uploads/all/NtuJLuQuhODQpi5G6UuQN8EC9xMaPiEyreyqLHgM.jpg",
+    image: "/products/hybrid-solar.jpg",
     inStock: true,
     specifications: {
       Power: "6KW",
@@ -64,8 +62,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 185000,
     description:
       "Premium 6KW solar home system with 10kWh battery storage. Extended battery capacity for continuous power supply. Supports whole-home energy needs.",
-    image:
-      "https://claire.solar/public/uploads/all/Ue2JOqJWAhrvsjqKEJnLuNV4ZRuvadtwL3sDTrAD.jpg",
+    image: "/products/hybrid-solar.jpg",
     inStock: true,
     specifications: {
       Power: "6KW",
@@ -81,8 +78,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 18000,
     description:
       "Energy-efficient 480W solar streetlight with integrated motion sensor. Perfect for outdoor lighting, parking areas, and street illumination.",
-    image:
-      "https://claire.solar/public/uploads/all/Cvct8M3GkZ931mHAZHTMfII1uNe6P2vOIbd7l8C2.jpg",
+    image: "/products/solar-streetlight.jpg",
     inStock: true,
     specifications: {
       Power: "480W",
@@ -98,8 +94,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 22000,
     description:
       "High-power 600W solar streetlight with advanced motion detection. Ideal for highways and commercial areas. Weather-resistant ABS housing.",
-    image:
-      "https://claire.solar/public/uploads/all/P2Lifr47ys8IzbMZQhDG2MEU6OPscwupb9D2kiNo.jpg",
+    image: "/products/solar-streetlight.jpg",
     inStock: true,
     specifications: {
       Power: "600W",
@@ -115,8 +110,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 285000,
     description:
       "Large-scale 10KW solar system with 20kWh battery storage. Designed for large homes and small commercial applications.",
-    image:
-      "https://claire.solar/public/uploads/all/fXmXqOFwHD8cxJeiXLffNPvn0OaJjxKOtzYryNvc.jpg",
+    image: "/products/hybrid-solar.jpg",
     inStock: true,
     specifications: {
       Power: "10KW",
@@ -134,7 +128,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 9000,
     description:
       "Advanced 5MP wireless security camera with dual-band Wi-Fi and long battery life. 2K resolution, colour night vision, and smart motion detection.",
-    image: "",
+    image: "/products/smart-cctv-wifi.jpg",
     inStock: true,
     specifications: {
       Resolution: "5MP (2K)",
@@ -151,7 +145,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 3000,
     description:
       "Indoor pan-tilt 4MP Wi-Fi camera with 360° coverage. Features smart motion tracking and colour night vision. Ideal for home and office surveillance.",
-    image: "",
+    image: "/products/smart-cctv-wifi.jpg",
     inStock: true,
     specifications: {
       Resolution: "4MP",
@@ -168,7 +162,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 52800,
     description:
       "Professional dual 4MP PTZ camera with 25X zoom and ColorHunter technology. Advanced dual-light system for superior night imaging.",
-    image: "https://www.uniview.com/uploadfile/2023/1220/20231220081504_28.jpg",
+    image: "/products/ptz-turret-cctv.jpg",
     inStock: true,
     specifications: {
       Resolution: "4MP + 4MP",
@@ -185,7 +179,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 4500,
     description:
       "Professional 4MP turret camera with dual-light technology for 24/7 colour imaging. Fixed lens for reliable retail and commercial surveillance.",
-    image: "https://www.uniview.com/uploadfile/2023/0810/20230810095527_79.jpg",
+    image: "/products/ptz-turret-cctv.jpg",
     inStock: true,
     specifications: {
       Resolution: "4MP",
@@ -202,7 +196,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 4650,
     description:
       "Compact 4MP bullet camera with dual-light technology. Weather-resistant design for outdoor installation.",
-    image: "https://www.uniview.com/uploadfile/2023/0810/20230810095442_21.jpg",
+    image: "/products/bullet-dome-cctv.jpg",
     inStock: true,
     specifications: {
       Resolution: "4MP",
@@ -219,7 +213,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 4000,
     description:
       "Discreet 4MP dome camera with IR night vision. Ideal for indoor surveillance in banks, offices, and retail stores.",
-    image: "https://www.uniview.com/uploadfile/2023/0104/20230104064319_97.jpg",
+    image: "/products/bullet-dome-cctv.jpg",
     inStock: true,
     specifications: {
       Resolution: "4MP",
@@ -236,7 +230,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 2700,
     description:
       "Budget-friendly 2MP dome camera with IR night vision. Perfect for basic surveillance needs in small businesses.",
-    image: "https://www.uniview.com/uploadfile/2023/0104/20230104064409_46.jpg",
+    image: "/products/bullet-dome-cctv.jpg",
     inStock: true,
     specifications: {
       Resolution: "2MP",
@@ -255,8 +249,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 1,
     description:
       "Testing product priced at 1 KES. Use this to verify M-Pesa STK push and checkout flow end-to-end.",
-    image:
-      "https://claire.solar/public/uploads/all/Kf0jeSOPcikjRgLQJU6Y1qph2sDekfSP2TmAdWHF.jpg",
+    image: "/products/solar-generator.jpg",
     inStock: true,
     specifications: {
       Purpose: "Testing only",
@@ -266,13 +259,12 @@ export const STATIC_PRODUCTS: Product[] = [
   // Internet Equipment
   {
     id: 307,
-    name: "FibeHome GPON ONT + Wi-Fi 6 Router",
+    name: "FiberHome GPON ONT + Wi-Fi 6 Router",
     category: "routers",
     price: 4500,
     description:
       "Fiber-to-home GPON ONT with built-in Wi-Fi 6 router. Perfect for FTTH installations. Supports speeds up to 1 Gbps.",
-    image:
-      "https://cdn.shopify.com/s/files/1/0659/6529/7599/files/fiberhome_ont_router.jpg",
+    image: "/products/fiber-ont-router.jpg",
     inStock: true,
     specifications: {
       Type: "GPON ONT + Router",
@@ -288,7 +280,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 8500,
     description:
       "Dual-band Wi-Fi 6 router powered by RouterOS. Five Gigabit Ethernet ports. Ideal for ISPs and prosumer home networks.",
-    image: "https://mikrotik.com/img/products/hap-ax3/overview.png",
+    image: "/products/wifi6-router.jpg",
     inStock: true,
     specifications: {
       Speed: "AX6000",
@@ -304,7 +296,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 14500,
     description:
       "Enterprise-grade Wi-Fi 6 access point capable of 300+ simultaneous clients. Ideal for offices, hotels, and large venues.",
-    image: "https://store.ui.com/cdn/shop/products/UF-U6-PRO-BK-01_800x.jpg",
+    image: "/products/wifi6-router.jpg",
     inStock: true,
     specifications: {
       Speed: "AX5400",
@@ -321,8 +313,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 12500,
     description:
       "High-speed AX6000 Wi-Fi 6 router with MU-MIMO technology. Supports multiple devices simultaneously. Ideal for homes and small offices.",
-    image:
-      "https://static.tp-link.com/upload/product-overview/2022/202207/20220712_165005_636351264506884413.jpg",
+    image: "/products/wifi6-router.jpg",
     inStock: true,
     specifications: {
       Speed: "AX6000",
@@ -338,7 +329,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 45000,
     description:
       "Enterprise-grade cloud-managed security appliance. Advanced threat protection and centralized dashboard management. For medium to large organisations.",
-    image: "https://meraki.cisco.com/wp-content/uploads/2023/06/MX64-front.png",
+    image: "/products/meraki-firewall.jpg",
     inStock: true,
     specifications: {
       Type: "Firewall / SD-WAN",
@@ -354,7 +345,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 3500,
     description:
       "High-quality Cat6 UTP ethernet cable for reliable network connectivity. 100-metre roll for large installations. Supports up to 10 Gbps.",
-    image: "https://m.media-amazon.com/images/I/61vVHtGIwgL._AC_SL1000_.jpg",
+    image: "/products/cat6-fiber-cables.jpg",
     inStock: true,
     specifications: {
       Type: "Cat6 UTP",
@@ -370,7 +361,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 35000,
     description:
       "All-in-one network appliance combining router, switch, and security gateway. Unified management platform for enterprise networks.",
-    image: "https://store.ui.com/cdn/shop/products/UDM_Front_1_1.png",
+    image: "/products/fiber-ont-router.jpg",
     inStock: true,
     specifications: {
       Type: "All-in-One Router/Gateway",
@@ -386,8 +377,7 @@ export const STATIC_PRODUCTS: Product[] = [
     price: 18000,
     description:
       "10-port managed gigabit switch with VLAN support. Professional-grade networking for businesses. Compact design for easy installation.",
-    image:
-      "https://www.netgear.com/images/Products/Switches/ManagedSwitches/GS110MX_hero_side.png",
+    image: "/products/managed-switch.jpg",
     inStock: true,
     specifications: {
       Ports: "10x Gigabit",
@@ -402,8 +392,8 @@ export const STATIC_PRODUCTS: Product[] = [
     category: "cables",
     price: 25000,
     description:
-      "Premium single-mode fiber optic cable for long-distance high-speed connectivity. 1km spool for large network installations. Supports 100 Gbps.",
-    image: "https://m.media-amazon.com/images/I/71vu1MLCEkL._AC_SL1500_.jpg",
+      "Premium single-mode fiber optic cable for long-distance high-speed connectivity. 1km spool for large network installations. Supports up to 100 Gbps.",
+    image: "/products/cat6-fiber-cables.jpg",
     inStock: true,
     specifications: {
       Type: "Single-Mode OS2",

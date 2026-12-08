@@ -2,6 +2,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import React, { Suspense, useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -32,112 +33,38 @@ const AdminDashboard = React.lazy(() => import("./pages/AdminDashboard"));
 const AdminLogin = React.lazy(() => import("./pages/AdminLogin"));
 const Animations = React.lazy(() => import("./pages/Animations"));
 
-const PUBLIC_ROUTES = [
-  "/",
-  "/auth",
-  "/forgot-password",
-  "/reset-password",
-  "/verify-email",
-  "/animations",
-  "/404",
-  "/admin-login",
-];
-
 function RouteGuard({ children }: { children: React.ReactNode }) {
-  const { user, loading, isAuthenticated } = useAuth();
+  const { loading, isAuthenticated } = useAuth();
   const [location] = useLocation();
 
   if (loading) return <PageLoader />;
 
-  if (!isAuthenticated && !PUBLIC_ROUTES.includes(location)) {
+  if (!isAuthenticated) {
     const returnTo = encodeURIComponent(location);
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center px-4 relative overflow-hidden">
-        {/* Background gradient accents */}
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.06] via-background to-primary/[0.04]" />
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="min-h-[75vh] bg-background flex items-center justify-center px-4 relative overflow-hidden">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#2563EB]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-[#0B1F3F]/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="w-full max-w-md p-8 text-center rounded-2xl border border-white/15 bg-white/10 dark:bg-white/5 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] relative z-10">
-          {/* Logo */}
+        <div className="w-full max-w-md p-8 text-center rounded-2xl border border-[#89ADDB] bg-[#C9DEF5] shadow-xl shadow-[#0B1320]/15 relative z-10">
           <div className="flex justify-center mb-6">
-            <div className="relative w-16 h-16">
-              <div className="absolute inset-0 rounded-full bg-accent/20 blur-xl" />
-              <svg
-                viewBox="0 0 48 48"
-                className="w-16 h-16 drop-shadow-lg relative z-10"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <circle
-                  cx="24"
-                  cy="24"
-                  r="23"
-                  style={{ fill: "var(--primary)" }}
-                />
-                <path
-                  d="M30 30a5 5 0 0 1 8 0"
-                  style={{ stroke: "var(--accent)" }}
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                  fill="none"
-                  opacity="0.8"
-                />
-                <path
-                  d="M27 34a8 8 0 0 1 14 0"
-                  style={{ stroke: "var(--accent)" }}
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                  fill="none"
-                  opacity="0.5"
-                />
-                <circle
-                  cx="16"
-                  cy="30"
-                  r="4.5"
-                  style={{ stroke: "var(--accent)" }}
-                  strokeWidth="1"
-                  fill="none"
-                  opacity="0.55"
-                />
-                <circle
-                  cx="16"
-                  cy="30"
-                  r="2.5"
-                  style={{ fill: "var(--accent)" }}
-                  opacity="0.45"
-                />
-                <circle cx="16" cy="30" r="1" fill="white" opacity="0.25" />
-                <text
-                  x="24"
-                  y="25.5"
-                  textAnchor="middle"
-                  fontFamily="'Sora','Inter',sans-serif"
-                  fontWeight="700"
-                  fontSize="8"
-                  letterSpacing="0.5"
-                  style={{ fill: "var(--accent)" }}
-                  opacity="0.95"
-                >
-                  M.G
-                </text>
-              </svg>
-            </div>
+            <MwangaLogo size="lg" showWordmark={true} />
           </div>
 
-          <h1 className="text-2xl font-bold text-foreground mb-2">
-            Sign in required
+          <h1 className="text-2xl font-bold text-[#081224] mb-2">
+            Sign in to continue
           </h1>
           <p className="text-sm text-muted-foreground mb-6">
-            Create an account or sign in to access this page.
+            Sign in or create a Mwanga Grid account to track orders and complete your payment securely.
           </p>
           <button
-            className="w-full mb-3 h-10 rounded-xl bg-accent/90 text-white hover:bg-accent font-semibold text-sm backdrop-blur-sm border border-accent/30 hover:border-accent/50 shadow-md shadow-accent/15 hover:shadow-lg hover:shadow-accent/25 transition-all duration-300"
+            className="w-full mb-3 h-11 rounded-xl bg-blue-cobalt text-[#F0F6FF] hover:brightness-105 font-semibold text-sm shadow-md shadow-[#1D4ED8]/20 transition-all"
             onClick={() => (window.location.href = getLoginUrl(returnTo))}
           >
             Sign In
           </button>
           <button
-            className="w-full h-10 rounded-xl bg-white/10 dark:bg-white/5 text-foreground/80 hover:text-foreground hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-white/15 hover:border-white/25 font-medium text-sm transition-all duration-300"
+            className="w-full h-11 rounded-xl bg-[#B3CCE8] text-[#081224] hover:bg-[#9DBCE0] border border-[#89ADDB] font-semibold text-sm transition-all"
             onClick={() => (window.location.href = getLoginUrl(returnTo))}
           >
             Create Account
@@ -158,27 +85,22 @@ function AdminRoute({ children }: { children: React.ReactNode }) {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-[60vh] bg-background flex items-center justify-center px-4 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.06] via-background to-primary/[0.04]" />
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="w-full max-w-md p-8 text-center rounded-2xl border border-white/15 bg-white/10 dark:bg-white/5 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] relative z-10">
+      <div className="min-h-[75vh] bg-background flex items-center justify-center px-4 relative overflow-hidden">
+        <div className="w-full max-w-md p-8 text-center rounded-2xl border border-[#89ADDB] bg-[#C9DEF5] shadow-xl shadow-[#0B1320]/15 relative z-10">
           <div className="flex justify-center mb-6">
             <MwangaLogo size="lg" showWordmark={true} />
           </div>
-
-          <h1 className="text-2xl font-bold text-foreground mb-2">
-            Sign in required
+          <h1 className="text-2xl font-bold text-[#081224] mb-2">
+            Admin Sign In
           </h1>
           <p className="text-sm text-muted-foreground mb-6">
-            Create an account or sign in to access this page.
+            Sign in with an administrator account to access operations.
           </p>
           <button
-            className="w-full h-10 rounded-xl bg-accent/90 text-white hover:bg-accent font-semibold text-sm backdrop-blur-sm border border-accent/30 hover:border-accent/50 shadow-md shadow-accent/15 hover:shadow-lg hover:shadow-accent/25 transition-all duration-300"
+            className="w-full h-11 rounded-xl bg-blue-cobalt text-[#F0F6FF] hover:brightness-105 font-semibold text-sm shadow-md shadow-[#1D4ED8]/20 transition-all"
             onClick={() => (window.location.href = getLoginUrl(location))}
           >
-            Sign in
+            Sign In
           </button>
         </div>
       </div>
@@ -187,24 +109,19 @@ function AdminRoute({ children }: { children: React.ReactNode }) {
 
   if (user?.role !== "admin") {
     return (
-      <div className="min-h-[60vh] bg-background flex items-center justify-center px-4 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.06] via-background to-primary/[0.04]" />
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="w-full max-w-md p-8 text-center rounded-2xl border border-white/15 bg-white/10 dark:bg-white/5 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] relative z-10">
+      <div className="min-h-[75vh] bg-background flex items-center justify-center px-4 relative overflow-hidden">
+        <div className="w-full max-w-md p-8 text-center rounded-2xl border border-[#89ADDB] bg-[#C9DEF5] shadow-xl shadow-[#0B1320]/15 relative z-10">
           <div className="flex justify-center mb-6">
             <MwangaLogo size="lg" showWordmark={true} />
           </div>
-
-          <h1 className="text-2xl font-bold text-foreground mb-2">
+          <h1 className="text-2xl font-bold text-[#081224] mb-4">
             Admin access required
           </h1>
           <button
-            className="w-full h-10 rounded-xl bg-white/10 dark:bg-white/5 text-foreground/80 hover:text-foreground hover:bg-white/15 dark:hover:bg-white/10 backdrop-blur-sm border border-white/15 hover:border-white/25 font-medium text-sm transition-all duration-300"
+            className="w-full h-11 rounded-xl bg-[#B3CCE8] text-[#081224] hover:bg-[#9DBCE0] border border-[#89ADDB] font-semibold text-sm transition-all"
             onClick={() => (window.location.href = getLoginUrl("/admin"))}
           >
-            Switch account
+            Switch Account
           </button>
         </div>
       </div>
@@ -240,49 +157,17 @@ function Router() {
                 <Route path={"/verify-email"} component={VerifyEmail} />
                 <Route path={"/404"} component={NotFound} />
                 <Route path={"/"} component={Home} />
-                <Route path={"/products"}>
-                  <RouteGuard>
-                    <Products />
-                  </RouteGuard>
-                </Route>
-                <Route path={"/services"}>
-                  <RouteGuard>
-                    <Services />
-                  </RouteGuard>
-                </Route>
-                <Route path={"/cart"}>
-                  <RouteGuard>
-                    <Cart />
-                  </RouteGuard>
-                </Route>
+                <Route path={"/products"} component={Products} />
+                <Route path={"/services"} component={Services} />
+                <Route path={"/cart"} component={Cart} />
+                <Route path={"/quotation"} component={Quotation} />
+                <Route path={"/contact"} component={Contact} />
+                <Route path={"/faq"} component={FAQ} />
+                <Route path={"/terms"} component={Terms} />
+                <Route path={"/privacy"} component={Privacy} />
                 <Route path={"/checkout"}>
                   <RouteGuard>
                     <Checkout />
-                  </RouteGuard>
-                </Route>
-                <Route path={"/quotation"}>
-                  <RouteGuard>
-                    <Quotation />
-                  </RouteGuard>
-                </Route>
-                <Route path={"/contact"}>
-                  <RouteGuard>
-                    <Contact />
-                  </RouteGuard>
-                </Route>
-                <Route path={"/faq"}>
-                  <RouteGuard>
-                    <FAQ />
-                  </RouteGuard>
-                </Route>
-                <Route path={"/terms"}>
-                  <RouteGuard>
-                    <Terms />
-                  </RouteGuard>
-                </Route>
-                <Route path={"/privacy"}>
-                  <RouteGuard>
-                    <Privacy />
                   </RouteGuard>
                 </Route>
                 <Route path={"/account"}>
@@ -308,19 +193,21 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="light" switchable>
-        <TooltipProvider>
-          <Toaster
-            richColors
-            closeButton
-            position="top-right"
-            toastOptions={{
-              duration: 4000,
-              className: "border border-border/70 shadow-lg",
-            }}
-          />
-          <Router />
-        </TooltipProvider>
+      <ThemeProvider defaultTheme="light">
+        <MotionConfig reducedMotion="user">
+          <TooltipProvider>
+            <Toaster
+              richColors
+              closeButton
+              position="top-right"
+              toastOptions={{
+                duration: 4000,
+                className: "border border-border shadow-lg",
+              }}
+            />
+            <Router />
+          </TooltipProvider>
+        </MotionConfig>
       </ThemeProvider>
     </ErrorBoundary>
   );

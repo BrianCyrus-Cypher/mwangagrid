@@ -92,7 +92,7 @@
       "category": "cctv-cameras",
       "price": 28000,
       "description": "Advanced 5MP wireless security camera with dual-band Wi-Fi and long battery life. Features 2K resolution, night vision, and motion detection. Perfect for outdoor surveillance.",
-      "image": "https://imaxcameras.com/wp-content/uploads/2024/01/reolink-argus-3-pro.jpg",
+      "image": "https://home-cdn.reolink.us/shop/public/media/1780887343701-SBoe.png",
       "specifications": {
         "resolution": "5MP",
         "type": "Wireless",
@@ -107,7 +107,7 @@
       "category": "cctv-cameras",
       "price": 15000,
       "description": "Indoor pan-tilt 4MP Wi-Fi camera with 360-degree coverage. Features smart motion tracking and night vision. Ideal for home and office surveillance.",
-      "image": "https://imaxcameras.com/wp-content/uploads/2024/01/reolink-e1.jpg",
+      "image": "https://cdn.business.reolink.com/website/page-assets/media/1787977166006-nhJV.jpg",
       "specifications": {
         "resolution": "4MP",
         "type": "Pan-Tilt",
@@ -122,7 +122,7 @@
       "category": "cctv-cameras",
       "price": 95000,
       "description": "Professional dual 4MP PTZ camera with 25X zoom and ColorHunter technology. Advanced dual-light system for superior night vision. Enterprise-grade security solution.",
-      "image": "https://imaxcameras.com/wp-content/uploads/2024/01/uniview-ptz.jpg",
+      "image": "/products/ptz-turret-cctv.jpg",
       "specifications": {
         "resolution": "4MP + 4MP",
         "type": "PTZ",
@@ -137,7 +137,7 @@
       "category": "cctv-cameras",
       "price": 32000,
       "description": "Professional 4MP turret camera with dual-light technology for 24/7 color imaging. Fixed lens design for reliable surveillance. Ideal for retail and commercial spaces.",
-      "image": "https://imaxcameras.com/wp-content/uploads/2024/01/uniview-turret.jpg",
+      "image": "/products/ptz-turret-cctv.jpg",
       "specifications": {
         "resolution": "4MP",
         "type": "Turret",
@@ -152,7 +152,7 @@
       "category": "cctv-cameras",
       "price": 28000,
       "description": "Compact 4MP bullet camera with dual-light technology. Weather-resistant design for outdoor installation. Professional-grade image quality.",
-      "image": "https://imaxcameras.com/wp-content/uploads/2024/01/uniview-bullet.jpg",
+      "image": "/products/bullet-dome-cctv.jpg",
       "specifications": {
         "resolution": "4MP",
         "type": "Bullet",
@@ -167,7 +167,7 @@
       "category": "cctv-cameras",
       "price": 25000,
       "description": "Discreet 4MP dome camera with IR night vision. Ideal for indoor surveillance in banks, offices, and retail stores. Low-profile design blends seamlessly.",
-      "image": "https://imaxcameras.com/wp-content/uploads/2024/01/uniview-dome.jpg",
+      "image": "/products/bullet-dome-cctv.jpg",
       "specifications": {
         "resolution": "4MP",
         "type": "Dome",
@@ -182,7 +182,7 @@
       "category": "cctv-cameras",
       "price": 18000,
       "description": "Budget-friendly 2MP dome camera with IR night vision. Perfect for basic surveillance needs. Reliable performance for small businesses.",
-      "image": "https://imaxcameras.com/wp-content/uploads/2024/01/uniview-dome-2mp.jpg",
+      "image": "/products/bullet-dome-cctv.jpg",
       "specifications": {
         "resolution": "2MP",
         "type": "Dome",
@@ -199,7 +199,7 @@
       "category": "routers",
       "price": 12500,
       "description": "High-speed AX6000 Wi-Fi 6 router with MU-MIMO technology. Supports multiple devices simultaneously. Ideal for homes and small offices with high bandwidth needs.",
-      "image": "https://via.placeholder.com/400x400?text=TP-Link+AX6000",
+      "image": "https://static.tp-link.com/AX6000_01_normal_1544079601279f.jpg",
       "specifications": {
         "speed": "AX6000",
         "standard": "Wi-Fi 6",
@@ -213,7 +213,7 @@
       "category": "network-switches",
       "price": 45000,
       "description": "Enterprise-grade cloud-managed firewall for business networks. Advanced security features and centralized management. Perfect for medium to large organizations.",
-      "image": "https://via.placeholder.com/400x400?text=Cisco+Meraki",
+      "image": "/products/meraki-firewall.jpg",
       "specifications": {
         "type": "Firewall",
         "management": "Cloud-based",
@@ -227,7 +227,7 @@
       "category": "cables",
       "price": 3500,
       "description": "High-quality Cat6 ethernet cable for reliable network connectivity. 100 meters length suitable for large installations. Supports up to 10 Gbps speeds.",
-      "image": "https://via.placeholder.com/400x400?text=Cat6+Cable",
+      "image": "/products/cat6-fiber-cables.jpg",
       "specifications": {
         "type": "Cat6",
         "length": "100m",
@@ -241,7 +241,7 @@
       "category": "routers",
       "price": 35000,
       "description": "All-in-one network appliance combining router, switch, and security gateway. Unified management platform for enterprise networks. High performance and reliability.",
-      "image": "https://via.placeholder.com/400x400?text=Ubiquiti+Dream",
+      "image": "https://images.svc.ui.com/?u=https%3A%2F%2Fcdn.ecomm.ui.com%2Fproducts%2F9585991f-2b82-411c-8f44-addb4711e4db%2Fefe7fc7e-907c-4997-ac52-807323c8fd41.png&q=75&w=1200",
       "specifications": {
         "type": "All-in-One",
         "management": "Unified",
@@ -255,7 +255,7 @@
       "category": "network-switches",
       "price": 18000,
       "description": "10-port managed gigabit switch with VLAN support. Professional-grade networking for businesses. Compact design for easy installation.",
-      "image": "https://via.placeholder.com/400x400?text=Netgear+Switch",
+      "image": "https://www.downloads.netgear.com/assets/sweb/GS110MX.jpg",
       "specifications": {
         "ports": "10x Gigabit",
         "type": "Managed",
@@ -269,7 +269,7 @@
       "category": "cables",
       "price": 25000,
       "description": "Premium single-mode fiber optic cable for long-distance high-speed connectivity. 1km spool for large network installations. Supports up to 100 Gbps.",
-      "image": "https://via.placeholder.com/400x400?text=Fiber+Optic",
+      "image": "/products/cat6-fiber-cables.jpg",
       "specifications": {
         "type": "Single-Mode",
         "length": "1km",

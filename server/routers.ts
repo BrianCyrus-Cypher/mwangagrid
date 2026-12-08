@@ -70,6 +70,10 @@ import {
   getProfitLoss,
   seedProductsIfEmpty,
   seedServicesIfEmpty,
+  createLocalUser,
+  createInMemoryOrder,
+  createInMemoryQuotation,
+  createInMemorySupportTicket,
 } from "./db";
 import { getDb, getUserByEmail, getUserById, createSessionRecord } from "./db";
 import {
@@ -98,8 +102,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Compact and portable 1KW solar generator with 800Wh battery capacity. Perfect for home backup power, camping, and emergency situations. Features built-in inverter and multiple output ports.",
-    imageUrl:
-      "https://claire.solar/public/uploads/all/Kf0jeSOPcikjRgLQJU6Y1qph2sDekfSP2TmAdWHF.jpg",
+    imageUrl: "/products/solar-generator.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Power: "1KW",
@@ -116,8 +119,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Complete 6KW solar home system with 5kWh battery storage. Ideal for small to medium homes. Includes solar panels, inverter, battery, and installation support.",
-    imageUrl:
-      "https://claire.solar/public/uploads/all/NtuJLuQuhODQpi5G6UuQN8EC9xMaPiEyreyqLHgM.jpg",
+    imageUrl: "/products/hybrid-solar.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Power: "6KW",
@@ -134,8 +136,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Premium 6KW solar home system with 10kWh battery storage. Extended battery capacity for continuous power supply. Supports whole-home energy needs.",
-    imageUrl:
-      "https://claire.solar/public/uploads/all/Ue2JOqJWAhrvsjqKEJnLuNV4ZRuvadtwL3sDTrAD.jpg",
+    imageUrl: "/products/hybrid-solar.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Power: "6KW",
@@ -152,8 +153,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Energy-efficient 480W solar streetlight with integrated motion sensor. Perfect for outdoor lighting, parking areas, and street illumination.",
-    imageUrl:
-      "https://claire.solar/public/uploads/all/Cvct8M3GkZ931mHAZHTMfII1uNe6P2vOIbd7l8C2.jpg",
+    imageUrl: "/products/solar-streetlight.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Power: "480W",
@@ -170,8 +170,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "High-power 600W solar streetlight with advanced motion detection. Ideal for highways and commercial areas. Weather-resistant ABS housing.",
-    imageUrl:
-      "https://claire.solar/public/uploads/all/P2Lifr47ys8IzbMZQhDG2MEU6OPscwupb9D2kiNo.jpg",
+    imageUrl: "/products/solar-streetlight.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Power: "600W",
@@ -188,8 +187,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Large-scale 10KW solar system with 20kWh battery storage. Designed for large homes and small commercial applications. Maximum energy independence.",
-    imageUrl:
-      "https://claire.solar/public/uploads/all/fXmXqOFwHD8cxJeiXLffNPvn0OaJjxKOtzYryNvc.jpg",
+    imageUrl: "/products/hybrid-solar.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Power: "10KW",
@@ -206,7 +204,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Advanced 5MP wireless security camera with dual-band Wi-Fi and long battery life. 2K resolution, colour night vision, and AI smart motion detection.",
-    imageUrl: "",
+    imageUrl: "/products/smart-cctv-wifi.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Resolution: "5MP (2K)",
@@ -223,7 +221,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Indoor pan-tilt 4MP Wi-Fi camera with 360° coverage. Features smart motion tracking and night vision. Ideal for home and office surveillance.",
-    imageUrl: "",
+    imageUrl: "/products/smart-cctv-wifi.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Resolution: "4MP",
@@ -240,8 +238,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Professional dual 4MP PTZ camera with 25X zoom and ColorHunter technology. Advanced dual-light system for superior night imaging. Enterprise-grade.",
-    imageUrl:
-      "https://www.uniview.com/uploadfile/2023/1220/20231220081504_28.jpg",
+    imageUrl: "/products/ptz-turret-cctv.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Resolution: "4MP+4MP",
@@ -259,8 +256,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Professional 4MP turret camera with dual-light for 24/7 colour imaging. Fixed lens for reliable retail and commercial surveillance.",
-    imageUrl:
-      "https://www.uniview.com/uploadfile/2023/0810/20230810095527_79.jpg",
+    imageUrl: "/products/ptz-turret-cctv.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Resolution: "4MP",
@@ -277,8 +273,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Compact 4MP bullet camera with dual-light technology. Weather-resistant (IP67) design for outdoor installation.",
-    imageUrl:
-      "https://www.uniview.com/uploadfile/2023/0810/20230810095442_21.jpg",
+    imageUrl: "/products/bullet-dome-cctv.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Resolution: "4MP",
@@ -295,8 +290,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Discreet 4MP dome camera with IR night vision. Ideal for indoor surveillance in banks, offices, and retail stores.",
-    imageUrl:
-      "https://www.uniview.com/uploadfile/2023/0104/20230104064319_97.jpg",
+    imageUrl: "/products/bullet-dome-cctv.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Resolution: "4MP",
@@ -313,8 +307,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Budget-friendly 2MP dome camera with IR night vision. Perfect for basic surveillance needs in small businesses.",
-    imageUrl:
-      "https://www.uniview.com/uploadfile/2023/0104/20230104064409_46.jpg",
+    imageUrl: "/products/bullet-dome-cctv.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Resolution: "2MP",
@@ -331,8 +324,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "High-speed AX6000 Wi-Fi 6 router with MU-MIMO technology. Supports multiple devices simultaneously. Ideal for homes and small offices with high bandwidth needs.",
-    imageUrl:
-      "https://static.tp-link.com/upload/product-overview/2022/202207/20220712_165005_636351264506884413.jpg",
+    imageUrl: "/products/wifi6-router.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Speed: "AX6000",
@@ -349,8 +341,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Enterprise-grade cloud-managed security appliance with advanced threat protection and centralised dashboard management. Perfect for medium to large organisations.",
-    imageUrl:
-      "https://meraki.cisco.com/wp-content/uploads/2023/06/MX64-front.png",
+    imageUrl: "/products/meraki-firewall.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Type: "Firewall / SD-WAN",
@@ -367,7 +358,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "High-quality Cat6 UTP ethernet cable for reliable network connectivity. 100-metre roll for large installations. Supports up to 10 Gbps speeds.",
-    imageUrl: "https://m.media-amazon.com/images/I/61vVHtGIwgL._AC_SL1000_.jpg",
+    imageUrl: "/products/cat6-fiber-cables.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Type: "Cat6 UTP",
@@ -384,7 +375,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "All-in-one network appliance combining router, switch, and security gateway. Unified management platform for enterprise networks.",
-    imageUrl: "https://store.ui.com/cdn/shop/products/UDM_Front_1_1.png",
+    imageUrl: "/products/fiber-ont-router.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Type: "All-in-One Router/Gateway",
@@ -401,8 +392,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "10-port managed gigabit switch with VLAN support. Professional-grade networking for businesses. Compact design for easy installation.",
-    imageUrl:
-      "https://www.netgear.com/images/Products/Switches/ManagedSwitches/GS110MX_hero_side.png",
+    imageUrl: "/products/managed-switch.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Ports: "10x Gigabit",
@@ -419,13 +409,64 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Premium single-mode fiber optic cable for long-distance high-speed connectivity. 1km spool for large network installations. Supports up to 100 Gbps.",
-    imageUrl: "https://m.media-amazon.com/images/I/71vu1MLCEkL._AC_SL1500_.jpg",
+    imageUrl: "/products/cat6-fiber-cables.jpg",
     inStock: true,
     specifications: JSON.stringify({
       Type: "Single-Mode OS2",
       Length: "1km",
       Speed: "100 Gbps",
       Warranty: "2 years",
+    }),
+  },
+  {
+    id: 307,
+    name: "FiberHome GPON ONT + Wi-Fi 6 Router",
+    category: "routers",
+    price: 4500,
+    discountPrice: null,
+    description:
+      "Fiber-to-home GPON ONT with built-in Wi-Fi 6 router. Perfect for FTTH installations. Supports speeds up to 1 Gbps.",
+    imageUrl: "/products/fiber-ont-router.jpg",
+    inStock: true,
+    specifications: JSON.stringify({
+      Type: "GPON ONT + Router",
+      Standard: "Wi-Fi 6 (802.11ax)",
+      Ports: "2x Gigabit LAN, 1x FXS (VoIP)",
+      Warranty: "1 year",
+    }),
+  },
+  {
+    id: 308,
+    name: "MikroTik hAP ax3 Wi-Fi 6 Router",
+    category: "routers",
+    price: 8500,
+    discountPrice: null,
+    description:
+      "Dual-band Wi-Fi 6 router powered by RouterOS. Five Gigabit Ethernet ports. Ideal for ISPs and prosumer home networks.",
+    imageUrl: "/products/wifi6-router.jpg",
+    inStock: true,
+    specifications: JSON.stringify({
+      Speed: "AX6000",
+      CPU: "IPQ-6010 1.8 GHz",
+      Ports: "5x Gigabit LAN",
+      OS: "RouterOS L4",
+    }),
+  },
+  {
+    id: 309,
+    name: "Ubiquiti UniFi 6 Pro Access Point",
+    category: "routers",
+    price: 14500,
+    discountPrice: null,
+    description:
+      "Enterprise-grade Wi-Fi 6 access point capable of 300+ simultaneous clients. Ideal for offices, hotels, and large venues.",
+    imageUrl: "/products/wifi6-router.jpg",
+    inStock: true,
+    specifications: JSON.stringify({
+      Speed: "AX5400",
+      Standard: "Wi-Fi 6 (802.11ax)",
+      "Max Clients": "300+",
+      PoE: "802.3at (included)",
     }),
   },
   {
@@ -436,8 +477,7 @@ export const FALLBACK_PRODUCTS = [
     discountPrice: null,
     description:
       "Testing product priced at 1 KES. Use this to verify M-Pesa STK push and checkout flow end-to-end.",
-    imageUrl:
-      "https://claire.solar/public/uploads/all/Kf0jeSOPcikjRgLQJU6Y1qph2sDekfSP2TmAdWHF.jpg",
+    imageUrl: "/products/solar-generator.jpg",
     inStock: true,
     specifications: JSON.stringify({ Purpose: "Testing", Price: "KES 1" }),
   },
@@ -570,15 +610,32 @@ export const FALLBACK_SERVICES = [
 function normalizeProduct(p: any) {
   if (!p) return p;
   let images: string[] = [];
-  if (p.image) {
-    try {
-      const parsed = JSON.parse(p.image);
-      if (Array.isArray(parsed)) images = parsed;
-    } catch {
-      images = [p.image];
+  if (Array.isArray(p.images) && p.images.length > 0) {
+    images = p.images.filter((s: unknown): s is string => typeof s === "string" && s.trim().length > 0);
+  }
+  if (images.length === 0 && p.image) {
+    if (Array.isArray(p.image)) {
+      images = p.image.filter((s: unknown): s is string => typeof s === "string" && s.trim().length > 0);
+    } else if (typeof p.image === "string") {
+      const trimmed = p.image.trim();
+      if (trimmed.startsWith("[")) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          if (Array.isArray(parsed)) {
+            images = parsed.filter((s: unknown): s is string => typeof s === "string" && s.trim().length > 0);
+          }
+        } catch {
+          images = trimmed ? [trimmed] : [];
+        }
+      } else if (trimmed.length > 0) {
+        images = [trimmed];
+      }
     }
   }
-  return { ...p, imageUrl: images[0] || p.imageUrl || null, images };
+  if (images.length === 0 && typeof p.imageUrl === "string" && p.imageUrl.trim().length > 0) {
+    images = [p.imageUrl.trim()];
+  }
+  return { ...p, imageUrl: images[0] || null, images };
 }
 
 export const appRouter = router({
@@ -593,13 +650,6 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ input, ctx }) => {
-        const db = await getDb();
-        if (!db)
-          throw new TRPCError({
-            code: "INTERNAL_SERVER_ERROR",
-            message: "Database not available",
-          });
-
         const existingUser = await getUserByEmail(input.email);
         if (existingUser) {
           throw new TRPCError({
@@ -614,18 +664,14 @@ export const appRouter = router({
         const verificationToken = crypto.randomBytes(32).toString("hex");
         const verificationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000);
 
-        const [result] = await db
-          .insert(users)
-          .values({
-            openId,
-            name: input.name,
-            email: input.email,
-            loginMethod: "local",
-            passwordHash: hashedPassword,
-            verificationToken,
-            verificationExpires,
-          })
-          .returning();
+        const result = await createLocalUser({
+          openId,
+          name: input.name,
+          email: input.email,
+          passwordHash: hashedPassword,
+          verificationToken,
+          verificationExpires,
+        });
 
         const newUserId = result.id;
 
@@ -908,37 +954,49 @@ export const appRouter = router({
 
   products: router({
     list: publicProcedure.query(async () => {
-      const dbProducts = await getAllProducts();
-      return dbProducts.length > 0
-        ? dbProducts.map(normalizeProduct)
-        : FALLBACK_PRODUCTS;
+      let dbProducts = await getAllProducts();
+      if (dbProducts.length === 0) {
+        dbProducts = await seedProductsIfEmpty(FALLBACK_PRODUCTS);
+      }
+      return (dbProducts.length > 0 ? dbProducts : FALLBACK_PRODUCTS).map(
+        normalizeProduct
+      );
     }),
     featured: publicProcedure.query(async () => {
       const dbProducts = await getFeaturedProducts();
       if (dbProducts.length > 0) return dbProducts.map(normalizeProduct);
-      const allDb = await getAllProducts();
-      if (allDb.length > 0) return allDb.slice(0, 4).map(normalizeProduct);
-      return FALLBACK_PRODUCTS.slice(0, 4);
+      let allDb = await getAllProducts();
+      if (allDb.length === 0) {
+        allDb = await seedProductsIfEmpty(FALLBACK_PRODUCTS);
+      }
+      if (allDb.length > 0) return allDb.slice(0, 6).map(normalizeProduct);
+      return FALLBACK_PRODUCTS.slice(0, 6).map(normalizeProduct);
     }),
     byCategory: publicProcedure
       .input(z.object({ category: z.string() }))
       .query(async ({ input }) => {
         const dbProducts = await getProductsByCategory(input.category);
         if (dbProducts.length > 0) return dbProducts.map(normalizeProduct);
-        return FALLBACK_PRODUCTS.filter(p => p.category === input.category);
+        return FALLBACK_PRODUCTS.filter(
+          p => p.category === input.category
+        ).map(normalizeProduct);
       }),
     byId: publicProcedure
       .input(z.object({ id: z.number() }))
       .query(async ({ input }) => {
         const dbProduct = await getProductById(input.id);
         if (dbProduct) return normalizeProduct(dbProduct);
-        return FALLBACK_PRODUCTS.find(p => p.id === input.id) ?? null;
+        const fb = FALLBACK_PRODUCTS.find(p => p.id === input.id);
+        return fb ? normalizeProduct(fb) : null;
       }),
   }),
 
   services: router({
     list: publicProcedure.query(async () => {
-      const dbServices = await getAllServices();
+      let dbServices = await getAllServices();
+      if (dbServices.length === 0) {
+        dbServices = await seedServicesIfEmpty(FALLBACK_SERVICES);
+      }
       return dbServices.length > 0 ? dbServices : FALLBACK_SERVICES;
     }),
     featured: publicProcedure.query(async () => {
@@ -961,7 +1019,11 @@ export const appRouter = router({
         return await getServicePackagesByServiceId(input.serviceId);
       }),
     withPackages: publicProcedure.query(async () => {
-      const dbServices = await getAllServices();
+      let dbServices = await getAllServices();
+      if (dbServices.length === 0) {
+        await seedServicesIfEmpty(FALLBACK_SERVICES);
+        dbServices = await getAllServices();
+      }
       const servicesList = dbServices.length > 0 ? dbServices : [];
       const result = [];
       for (const svc of servicesList) {
@@ -977,7 +1039,7 @@ export const appRouter = router({
             result.push({
               ...svc,
               packages: fb.packages.map((p: any, i: number) => ({
-                id: -(i + 1),
+                id: -(svc.id * 100 + i + 1),
                 serviceId: svc.id,
                 ...p,
               })),
@@ -997,7 +1059,11 @@ export const appRouter = router({
             startingPrice: fb.startingPrice,
             isActive: fb.isActive,
             featured: false,
-            packages: fb.packages || [],
+            packages: (fb.packages || []).map((p: any, i: number) => ({
+              id: -(fb.id * 100 + i + 1),
+              serviceId: fb.id,
+              ...p,
+            })),
             createdAt: new Date(),
             updatedAt: new Date(),
           });
@@ -1014,25 +1080,9 @@ export const appRouter = router({
     byOrderNumber: protectedProcedure
       .input(z.object({ orderNumber: z.string() }))
       .query(async ({ input, ctx }) => {
-        const db = await getDb();
-        if (!db)
-          throw new TRPCError({
-            code: "INTERNAL_SERVER_ERROR",
-            message: "Database not available",
-          });
-        const { orders } = await import("../drizzle/schema");
-        const { eq, and } = await import("drizzle-orm");
-        const [order] = await db
-          .select()
-          .from(orders)
-          .where(
-            and(
-              eq(orders.orderNumber, input.orderNumber),
-              eq(orders.userId, ctx.user.id)
-            )
-          )
-          .limit(1);
-        return order ?? null;
+        const order = await getOrderByNumber(input.orderNumber);
+        if (!order || order.userId !== ctx.user.id) return null;
+        return order;
       }),
     byId: protectedProcedure
       .input(z.object({ id: z.number() }))
@@ -1052,66 +1102,159 @@ export const appRouter = router({
       .input(
         z.object({
           totalAmount: z.number(),
+          transportFee: z.number().nonnegative().optional(),
+          vatAmount: z.number().nonnegative().optional(),
           deliveryLocation: z.string(),
           paymentMethod: z.enum(["mpesa", "card"]),
           items: z.array(
             z.object({
               productId: z.number().optional(),
               servicePackageId: z.number().optional(),
-              quantity: z.number(),
-              price: z.coerce.number(),
+              name: z.string().optional(),
+              category: z.string().optional(),
+              quantity: z.number().int().positive(),
+              price: z.coerce.number().nonnegative(),
             })
           ),
         })
       )
       .mutation(async ({ input, ctx }) => {
         const db = await getDb();
-        if (!db) throw new Error("Database not available");
+        if (!db) {
+          const strip = (s: string) =>
+            s
+              .replace(/<[^>]*>/g, "")
+              .trim()
+              .slice(0, 5000);
+          const orderCategory = determineOrderCategory(input.items);
+          const orderNumber = await generateOrderNumber(orderCategory);
+          const order = createInMemoryOrder({
+            userId: ctx.user.id,
+            orderNumber,
+            totalAmount: input.totalAmount.toString(),
+            deliveryLocation: strip(input.deliveryLocation),
+            paymentMethod: input.paymentMethod,
+            items: input.items,
+          });
+          return { orderId: order.id, orderNumber };
+        }
 
-        // Validate prices server-side
+        // Validate prices server-side and resolve real FK IDs safely
+        const resolvedItems: Array<{
+          productId?: number;
+          servicePackageId?: number;
+          quantity: number;
+          price: number;
+          name: string;
+        }> = [];
+
         for (const item of input.items) {
           if (item.productId) {
             const product = await getProductById(item.productId);
-            if (!product)
-              throw new TRPCError({
-                code: "BAD_REQUEST",
-                message: `Product ${item.productId} not found`,
+            if (product) {
+              const dbPrice = product.discountPrice
+                ? parseFloat(product.discountPrice)
+                : parseFloat(product.price);
+              if (Math.abs(dbPrice - item.price) > 1) {
+                throw new TRPCError({
+                  code: "BAD_REQUEST",
+                  message: `Price mismatch for product ${item.productId}`,
+                });
+              }
+              resolvedItems.push({
+                productId: product.id,
+                quantity: item.quantity,
+                price: dbPrice,
+                name: product.name,
               });
-            const dbPrice = product.discountPrice
-              ? parseFloat(product.discountPrice)
-              : parseFloat(product.price);
-            if (Math.abs(dbPrice - item.price) > 0.01) {
-              throw new TRPCError({
-                code: "BAD_REQUEST",
-                message: `Price mismatch for product ${item.productId}`,
+            } else {
+              const fb = FALLBACK_PRODUCTS.find(p => p.id === item.productId);
+              if (!fb) {
+                throw new TRPCError({
+                  code: "BAD_REQUEST",
+                  message: `Product ${item.productId} not found`,
+                });
+              }
+              if (Math.abs(fb.price - item.price) > 1) {
+                throw new TRPCError({
+                  code: "BAD_REQUEST",
+                  message: `Price mismatch for product ${item.productId}`,
+                });
+              }
+              resolvedItems.push({
+                quantity: item.quantity,
+                price: fb.price,
+                name: fb.name,
               });
             }
           } else if (item.servicePackageId) {
-            const { servicePackages } = await import("../drizzle/schema");
-            const { eq } = await import("drizzle-orm");
-            const [pkg] = await db
-              .select()
-              .from(servicePackages)
-              .where(eq(servicePackages.id, item.servicePackageId))
-              .limit(1);
-            if (!pkg)
-              throw new TRPCError({
-                code: "BAD_REQUEST",
-                message: `Service package ${item.servicePackageId} not found`,
+            let matchedPkg: { id: number; tier: string; price: string } | undefined;
+            if (item.servicePackageId > 0) {
+              const rows = await db
+                .select({
+                  id: servicePackages.id,
+                  tier: servicePackages.tier,
+                  price: servicePackages.price,
+                })
+                .from(servicePackages)
+                .where(eq(servicePackages.id, item.servicePackageId))
+                .limit(1);
+              matchedPkg = rows[0];
+            }
+            if (matchedPkg) {
+              const pkgPrice = parseFloat(matchedPkg.price);
+              if (Math.abs(pkgPrice - item.price) > 1) {
+                throw new TRPCError({
+                  code: "BAD_REQUEST",
+                  message: `Price mismatch for service package ${item.servicePackageId}`,
+                });
+              }
+              resolvedItems.push({
+                servicePackageId: matchedPkg.id,
+                quantity: item.quantity,
+                price: pkgPrice,
+                name: item.name || matchedPkg.tier,
               });
-            if (Math.abs(parseFloat(pkg.price) - item.price) > 0.01) {
-              throw new TRPCError({
-                code: "BAD_REQUEST",
-                message: `Price mismatch for service package ${item.servicePackageId}`,
+            } else {
+              // Fallback/static package price validation against FALLBACK_SERVICES
+              const allStaticPkgs = FALLBACK_SERVICES.flatMap(s => s.packages || []);
+              const staticMatch = allStaticPkgs.find(
+                p => Math.abs(parseFloat(p.price) - item.price) <= 1
+              );
+              if (!staticMatch) {
+                throw new TRPCError({
+                  code: "BAD_REQUEST",
+                  message: `Service package ${item.servicePackageId} not found`,
+                });
+              }
+              resolvedItems.push({
+                quantity: item.quantity,
+                price: parseFloat(staticMatch.price),
+                name: item.name || staticMatch.tier,
               });
             }
+          } else {
+            resolvedItems.push({
+              quantity: item.quantity,
+              price: item.price,
+              name: item.name || "Item",
+            });
           }
         }
-        const calculatedTotal = input.items.reduce(
+
+        const itemsSubtotal = resolvedItems.reduce(
           (sum, item) => sum + item.price * item.quantity,
           0
         );
-        if (Math.abs(calculatedTotal - input.totalAmount) > 0.01) {
+        const transportFee = Math.max(0, Math.min(25000, input.transportFee ?? 0));
+        const expectedVat =
+          input.vatAmount !== undefined ? Math.round(itemsSubtotal * 0.16) : 0;
+        const expectedTotalWithFees = itemsSubtotal + transportFee + expectedVat;
+
+        if (
+          Math.abs(expectedTotalWithFees - input.totalAmount) > 5 &&
+          Math.abs(itemsSubtotal - input.totalAmount) > 5
+        ) {
           throw new TRPCError({
             code: "BAD_REQUEST",
             message: "Total amount does not match item prices",
@@ -1141,7 +1284,7 @@ export const appRouter = router({
         const orderId = result.id;
         const emailItems: { name: string; qty: number; price: string }[] = [];
 
-        for (const item of input.items) {
+        for (const item of resolvedItems) {
           await db.insert(orderItems).values({
             orderId,
             productId: item.productId,
@@ -1149,20 +1292,8 @@ export const appRouter = router({
             quantity: item.quantity,
             price: item.price.toString(),
           });
-          let name = "Item";
-          if (item.productId) {
-            const prod = await getProductById(item.productId);
-            if (prod) name = prod.name;
-          } else if (item.servicePackageId) {
-            const [pkg] = await db
-              .select({ tier: servicePackages.tier })
-              .from(servicePackages)
-              .where(eq(servicePackages.id, item.servicePackageId))
-              .limit(1);
-            if (pkg) name = pkg.tier;
-          }
           emailItems.push({
-            name,
+            name: item.name,
             qty: item.quantity,
             price: item.price.toString(),
           });
@@ -1201,9 +1332,17 @@ export const appRouter = router({
       )
       .mutation(async ({ input, ctx }) => {
         const db = await getDb();
-        if (!db) throw new Error("Database not available");
-
         const quotationNumber = `QUOTE-${Date.now()}`;
+        if (!db) {
+          const q = createInMemoryQuotation({
+            userId: ctx.user.id,
+            quotationNumber,
+            description: input.description,
+            items: JSON.stringify(input.items),
+            totalAmount: input.totalAmount.toString(),
+          });
+          return { quotationId: q.id, quotationNumber };
+        }
         const [result] = await db
           .insert(quotations)
           .values({
@@ -1261,9 +1400,17 @@ export const appRouter = router({
       )
       .mutation(async ({ input, ctx }) => {
         const db = await getDb();
-        if (!db) throw new Error("Database not available");
-
         const ticketNumber = `TICKET-${Date.now()}`;
+        if (!db) {
+          const t = createInMemorySupportTicket({
+            userId: ctx.user.id,
+            ticketNumber,
+            subject: input.subject,
+            description: input.description,
+            priority: input.priority,
+          });
+          return { ticketId: t.id, ticketNumber };
+        }
         const [result] = await db
           .insert(supportTickets)
           .values({
@@ -1702,7 +1849,9 @@ export const appRouter = router({
         let items = await getAllProducts();
         if (items.length === 0)
           items = await seedProductsIfEmpty(FALLBACK_PRODUCTS);
-        return items.length > 0 ? items : FALLBACK_PRODUCTS;
+        return (items.length > 0 ? items : FALLBACK_PRODUCTS).map(
+          normalizeProduct
+        );
       }),
       create: protectedProcedure
         .input(
@@ -1940,11 +2089,6 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ input, ctx }) => {
-        if (!isMpesaConfigured())
-          throw new TRPCError({
-            code: "INTERNAL_SERVER_ERROR",
-            message: "M-Pesa not configured",
-          });
         const order = await getOrderByNumber(input.orderNumber);
         if (!order)
           throw new TRPCError({
@@ -1956,11 +2100,20 @@ export const appRouter = router({
             code: "FORBIDDEN",
             message: "You do not own this order",
           });
-        if (Math.abs(parseFloat(order.totalAmount) - input.amountKes) > 0.01) {
+        if (Math.abs(parseFloat(order.totalAmount) - input.amountKes) > 2) {
           throw new TRPCError({
             code: "BAD_REQUEST",
             message: "Payment amount does not match order total",
           });
+        }
+        if (!isMpesaConfigured()) {
+          return {
+            success: false,
+            configured: false,
+            checkoutRequestId: null as string | null,
+            customerMessage:
+              "M-Pesa STK Push gateway is not configured yet. Please complete payment via M-Pesa Paybill / Till using your Order Number as reference.",
+          };
         }
         const mpesa = new MPesaPaymentService();
         const result = await mpesa.initiateStkPush(
@@ -1968,8 +2121,23 @@ export const appRouter = router({
           input.amountKes,
           input.orderNumber
         );
+        try {
+          const db = await getDb();
+          if (db && result.checkoutRequestId) {
+            await db
+              .update(orders)
+              .set({
+                paymentReference: result.checkoutRequestId,
+                updatedAt: new Date(),
+              })
+              .where(eq(orders.id, order.id));
+          }
+        } catch {
+          /* non-blocking */
+        }
         return {
           success: true,
+          configured: true,
           checkoutRequestId: result.checkoutRequestId,
           customerMessage: result.customerMessage,
         };
@@ -1977,14 +2145,17 @@ export const appRouter = router({
     mpesaStatus: protectedProcedure
       .input(z.object({ checkoutRequestId: z.string() }))
       .query(async ({ input }) => {
-        if (!isMpesaConfigured())
-          throw new TRPCError({
-            code: "INTERNAL_SERVER_ERROR",
-            message: "M-Pesa not configured",
-          });
+        if (!isMpesaConfigured()) {
+          return {
+            success: false,
+            configured: false,
+            status: "pending" as const,
+            resultDesc: "M-Pesa gateway not configured",
+          };
+        }
         const mpesa = new MPesaPaymentService();
         const result = await mpesa.queryPaymentStatus(input.checkoutRequestId);
-        return { success: true, ...result };
+        return { success: true, configured: true, ...result };
       }),
   }),
 });

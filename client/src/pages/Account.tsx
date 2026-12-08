@@ -161,21 +161,21 @@ export default function Account() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="border-b border-border/70 bg-gradient-to-br from-background via-background to-muted/40">
+      <div className="bg-blue-midnight text-[#F0F6FF] border-b border-[#3B82F6]/25">
         <div className="container py-8 md:py-12">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl sm:text-4xl font-heading font-bold text-foreground mb-1 sm:mb-2">
+              <h1 className="text-2xl sm:text-4xl font-heading font-bold text-[#F0F6FF] mb-1 sm:mb-2">
                 My Account
               </h1>
-              <p className="text-sm sm:text-base text-foreground/60">
+              <p className="text-sm sm:text-base text-[#DBEAFE]/80">
                 Welcome, {user?.name || "User"}
               </p>
             </div>
             <Button
               variant="outline"
               size="sm"
-              className="sm:size-default"
+              className="border-white/25 bg-white/10 text-[#F0F6FF] hover:bg-white/20 hover:text-white"
               onClick={() => logout()}
             >
               <LogOut className="w-4 h-4 mr-1 sm:mr-2" />
@@ -222,7 +222,7 @@ export default function Account() {
                   <p className="text-base sm:text-lg font-bold text-foreground flex items-center gap-2">
                     {(user as any)?.emailVerified ? (
                       <>
-                        <MailCheck className="w-4 h-4 text-emerald-500" /> Yes
+                        <MailCheck className="w-4 h-4 text-[#1D4ED8]" /> Yes
                       </>
                     ) : (
                       <>
@@ -252,42 +252,42 @@ export default function Account() {
             )}
           </Card>
 
-          {/* Quick Stats */}
-          <div className="space-y-4">
-            <Card className="p-4 sm:p-6 border-border/70 shadow-md">
-              <div className="flex items-center gap-3 sm:gap-4">
-                <Package className="w-6 h-6 sm:w-8 sm:h-8 text-accent" />
+          {/* Quick Stats (compact 3-col grid on mobile) */}
+          <div className="grid grid-cols-3 md:grid-cols-1 gap-3 sm:gap-4 content-start">
+            <Card className="p-3.5 sm:p-6 border-[#89ADDB] bg-[#C9DEF5] shadow-md">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                <Package className="w-5 h-5 sm:w-7 sm:h-7 text-[#1D4ED8]" />
                 <div>
-                  <p className="text-xs sm:text-sm text-foreground/60">
+                  <p className="text-[11px] sm:text-sm text-[#223A5E]">
                     Orders
                   </p>
-                  <p className="text-lg sm:text-2xl font-bold text-foreground">
+                  <p className="text-lg sm:text-2xl font-bold text-[#081224] tabular-nums">
                     {isLoading ? "..." : accountOrders?.length || 0}
                   </p>
                 </div>
               </div>
             </Card>
-            <Card className="p-4 sm:p-6 border-border/70 shadow-md">
-              <div className="flex items-center gap-3 sm:gap-4">
-                <FileText className="w-6 h-6 sm:w-8 sm:h-8 text-accent" />
+            <Card className="p-3.5 sm:p-6 border-[#89ADDB] bg-[#C9DEF5] shadow-md">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                <FileText className="w-5 h-5 sm:w-7 sm:h-7 text-[#1D4ED8]" />
                 <div>
-                  <p className="text-xs sm:text-sm text-foreground/60">
-                    Quotations
+                  <p className="text-[11px] sm:text-sm text-[#223A5E]">
+                    Quotes
                   </p>
-                  <p className="text-lg sm:text-2xl font-bold text-foreground">
+                  <p className="text-lg sm:text-2xl font-bold text-[#081224] tabular-nums">
                     {isLoading ? "..." : accountQuotations?.length || 0}
                   </p>
                 </div>
               </div>
             </Card>
-            <Card className="p-4 sm:p-6 border-border/70 shadow-md">
-              <div className="flex items-center gap-3 sm:gap-4">
-                <TicketIcon className="w-6 h-6 sm:w-8 sm:h-8 text-accent" />
+            <Card className="p-3.5 sm:p-6 border-[#89ADDB] bg-[#C9DEF5] shadow-md">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                <TicketIcon className="w-5 h-5 sm:w-7 sm:h-7 text-[#2F6B16]" />
                 <div>
-                  <p className="text-xs sm:text-sm text-foreground/60">
+                  <p className="text-[11px] sm:text-sm text-[#223A5E]">
                     Tickets
                   </p>
-                  <p className="text-lg sm:text-2xl font-bold text-foreground">
+                  <p className="text-lg sm:text-2xl font-bold text-[#081224] tabular-nums">
                     {isLoading ? "..." : accountTickets?.length || 0}
                   </p>
                 </div>
@@ -324,14 +324,14 @@ export default function Account() {
                       <div
                         className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                           o.status === "delivered"
-                            ? "bg-green-100 text-green-700 dark:bg-green-900/30"
+                            ? "bg-[#2F6B16] text-white"
                             : o.status === "cancelled"
-                              ? "bg-red-100 text-red-700 dark:bg-red-900/30"
+                              ? "bg-red-600/20 text-red-900 border border-red-600/35"
                               : o.status === "en-route"
-                                ? "bg-sky-100 text-sky-700 dark:bg-sky-900/30"
+                                ? "bg-[#1D4ED8] text-[#F0F6FF]"
                                 : o.status === "shipped"
-                                  ? "bg-purple-100 text-purple-700 dark:bg-purple-900/30"
-                                  : "bg-blue-100 text-blue-700 dark:bg-blue-900/30"
+                                  ? "bg-[#B3CCE8] text-[#081224] border border-[#2563EB]/40"
+                                  : "bg-[#B3CCE8] text-[#223A5E] border border-[#89ADDB]"
                         }`}
                       >
                         {o.status === "delivered"
@@ -403,14 +403,14 @@ export default function Account() {
                       </td>
                       <td className="py-3 px-3 sm:px-0">
                         <span
-                          className={`px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold whitespace-nowrap ${
+                          className={`text-xs font-bold whitespace-nowrap ${
                             order.status === "delivered"
-                              ? "bg-green-100 text-green-700"
+                              ? "text-[#2F6B16]"
                               : order.status === "pending"
-                                ? "bg-yellow-100 text-yellow-700"
+                                ? "text-[#B45309]"
                                 : order.status === "en-route"
-                                  ? "bg-sky-100 text-sky-700"
-                                  : "bg-blue-100 text-blue-700"
+                                  ? "text-[#1D4ED8]"
+                                  : "text-[#081224]"
                           }`}
                         >
                           {order.status.charAt(0).toUpperCase() +
@@ -497,12 +497,12 @@ export default function Account() {
                       </p>
                     </div>
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-bold ${
+                      className={`text-xs font-bold ${
                         ticket.status === "resolved"
-                          ? "bg-green-100 text-green-700"
+                          ? "text-[#2F6B16]"
                           : ticket.status === "open"
-                            ? "bg-red-100 text-red-700"
-                            : "bg-blue-100 text-blue-700"
+                            ? "text-[#B91C1C]"
+                            : "text-[#1D4ED8]"
                       }`}
                     >
                       {ticket.status.charAt(0).toUpperCase() +

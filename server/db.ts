@@ -25,12 +25,33 @@ import {
 } from "../drizzle/schema";
 import { ENV } from "./_core/env";
 
-// Ensure DNS resolution works for Neon database
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+// Ensure DNS resolution works for Neon database when configured
+if (process.env.DATABASE_URL?.includes("neon.tech")) {
+  try {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+  } catch {
+    // ignore DNS override errors in restricted containers
+  }
+}
 
 let _db: ReturnType<typeof drizzle> | null = null;
 let _pool: any = null;
 export const SESSION_INACTIVITY_LIMIT_MS = 1000 * 60 * 60 * 24 * 30;
+
+// ── In-Memory Fallback Store (used when DATABASE_URL is not configured) ──
+let _memSeq = 1;
+const memUsers: any[] = [];
+const memSessions: any[] = [];
+const memProducts: any[] = [];
+const memServices: any[] = [];
+const memServicePackages: any[] = [];
+const memOrders: any[] = [];
+const memOrderItems: any[] = [];
+const memQuotations: any[] = [];
+const memSupportTickets: any[] = [];
+const memContacts: any[] = [];
+const memFollowUps: any[] = [];
+const memPaymentTransactions: any[] = [];
 
 // ── Session Cache ──
 const sessionCache = new Map<string, { user: any; expiresAt: number }>();
@@ -56,34 +77,38 @@ export function hashSessionToken(token: string) {
 export async function getDb() {
   if (_db) return _db;
   if (!process.env.DATABASE_URL) return null;
-  const { Pool } = await import("pg");
-  _pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    max: 3,
-    idleTimeoutMillis: 120000,
-    connectionTimeoutMillis: 60000,
-  });
-  _pool.on("error", (err: Error) => {
-    console.error("[Database] Pool error:", err);
-    _db = null;
-    _pool = null;
-  });
-  _db = drizzle(_pool);
-  for (let attempt = 0; attempt < 5; attempt++) {
-    try {
-      await _db.execute(sql`SELECT 1`);
-      console.log("[Database] Connection established");
-      return _db;
-    } catch (error) {
-      console.warn(
-        `[Database] Warm-up attempt ${attempt + 1}/5 failed:`,
-        (error as any)?.message || error
-      );
-      if (attempt < 4)
-        await new Promise(r => setTimeout(r, attempt * 3000 + 2000));
+  try {
+    const { Pool } = await import("pg");
+    _pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      max: 3,
+      idleTimeoutMillis: 120000,
+      connectionTimeoutMillis: 60000,
+    });
+    _pool.on("error", (err: Error) => {
+      console.error("[Database] Pool error:", err);
+      _db = null;
+      _pool = null;
+    });
+    _db = drizzle(_pool);
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try {
+        await _db.execute(sql`SELECT 1`);
+        console.log("[Database] Connection established");
+        return _db;
+      } catch (error) {
+        console.warn(
+          `[Database] Warm-up attempt ${attempt + 1}/5 failed:`,
+          (error as any)?.message || error
+        );
+        if (attempt < 4)
+          await new Promise(r => setTimeout(r, attempt * 3000 + 2000));
+      }
     }
+    console.error("[Database] All warm-up attempts exhausted");
+  } catch (err) {
+    console.warn("[AI Studio] Database not connected — using mock:", err);
   }
-  console.error("[Database] All warm-up attempts exhausted");
   _db = null;
   _pool = null;
   return null;
@@ -96,7 +121,44 @@ export async function upsertUser(user: InsertUser): Promise<void> {
 
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot upsert user: database not available");
+    const existing = memUsers.find(u => u.openId === user.openId);
+    const now = new Date();
+    if (existing) {
+      Object.assign(existing, {
+        ...(user.name !== undefined ? { name: user.name } : {}),
+        ...(user.email !== undefined ? { email: user.email } : {}),
+        ...(user.loginMethod !== undefined ? { loginMethod: user.loginMethod } : {}),
+        ...(user.phone !== undefined ? { phone: user.phone } : {}),
+        ...(user.lastSignedIn !== undefined ? { lastSignedIn: user.lastSignedIn } : {}),
+        ...(user.role !== undefined ? { role: user.role } : {}),
+        updatedAt: now,
+      });
+    } else {
+      memUsers.push({
+        id: _memSeq++,
+        openId: user.openId,
+        name: user.name ?? null,
+        email: user.email ?? null,
+        phone: user.phone ?? null,
+        loginMethod: user.loginMethod ?? null,
+        role: user.role ?? (user.openId === ENV.ownerOpenId ? "admin" : "user"),
+        passwordHash: user.passwordHash ?? null,
+        emailVerified: user.emailVerified ?? false,
+        verificationToken: user.verificationToken ?? null,
+        verificationExpires: user.verificationExpires ?? null,
+        resetToken: null,
+        resetTokenExpires: null,
+        twoFactorSecret: null,
+        twoFactorEnabled: false,
+        twoFactorBackupCodes: null,
+        bio: null,
+        location: null,
+        dateOfBirth: null,
+        createdAt: now,
+        updatedAt: now,
+        lastSignedIn: user.lastSignedIn ?? now,
+      });
+    }
     return;
   }
 
@@ -147,9 +209,62 @@ export async function upsertUser(user: InsertUser): Promise<void> {
   }
 }
 
+export async function createLocalUser(data: {
+  openId: string;
+  name: string;
+  email: string;
+  passwordHash: string;
+  verificationToken: string;
+  verificationExpires: Date;
+}) {
+  const db = await getDb();
+  if (!db) {
+    const now = new Date();
+    const record = {
+      id: _memSeq++,
+      openId: data.openId,
+      name: data.name,
+      email: data.email,
+      phone: null,
+      loginMethod: "local",
+      role: "user" as const,
+      passwordHash: data.passwordHash,
+      emailVerified: false,
+      verificationToken: data.verificationToken,
+      verificationExpires: data.verificationExpires,
+      resetToken: null,
+      resetTokenExpires: null,
+      twoFactorSecret: null,
+      twoFactorEnabled: false,
+      twoFactorBackupCodes: null,
+      bio: null,
+      location: null,
+      dateOfBirth: null,
+      createdAt: now,
+      updatedAt: now,
+      lastSignedIn: now,
+    };
+    memUsers.push(record);
+    return record;
+  }
+  const [result] = await db
+    .insert(users)
+    .values({
+      openId: data.openId,
+      name: data.name,
+      email: data.email,
+      loginMethod: "local",
+      passwordHash: data.passwordHash,
+      verificationToken: data.verificationToken,
+      verificationExpires: data.verificationExpires,
+    })
+    .returning();
+  return result;
+}
+
 export async function getUserByOpenId(openId: string) {
   const db = await getDb();
-  if (!db) return undefined;
+  if (!db) return memUsers.find(u => u.openId === openId);
   const result = await db
     .select()
     .from(users)
@@ -160,7 +275,7 @@ export async function getUserByOpenId(openId: string) {
 
 export async function getUserByEmail(email: string) {
   const db = await getDb();
-  if (!db) return undefined;
+  if (!db) return memUsers.find(u => u.email === email);
   const result = await db
     .select()
     .from(users)
@@ -171,20 +286,24 @@ export async function getUserByEmail(email: string) {
 
 export async function getUserById(id: number) {
   const db = await getDb();
-  if (!db) return undefined;
+  if (!db) return memUsers.find(u => u.id === id);
   const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
   return result.length > 0 ? result[0] : undefined;
 }
 
 export async function updateUser(id: number, data: Partial<InsertUser>) {
   const db = await getDb();
-  if (!db) return;
+  if (!db) {
+    const user = memUsers.find(u => u.id === id);
+    if (user) Object.assign(user, data, { updatedAt: new Date() });
+    return;
+  }
   await db.update(users).set(data).where(eq(users.id, id));
 }
 
 export async function getUserByVerificationToken(token: string) {
   const db = await getDb();
-  if (!db) return undefined;
+  if (!db) return memUsers.find(u => u.verificationToken === token);
   const result = await db
     .select()
     .from(users)
@@ -195,7 +314,7 @@ export async function getUserByVerificationToken(token: string) {
 
 export async function getUserByResetToken(token: string) {
   const db = await getDb();
-  if (!db) return undefined;
+  if (!db) return memUsers.find(u => u.resetToken === token);
   const result = await db
     .select()
     .from(users)
@@ -213,7 +332,20 @@ export async function createSessionRecord(input: {
   lastActivity?: Date;
 }) {
   const db = await getDb();
-  if (!db) return;
+  if (!db) {
+    const now = new Date();
+    memSessions.push({
+      id: _memSeq++,
+      userId: input.userId,
+      tokenHash: hashSessionToken(input.token),
+      device: input.device ?? null,
+      browser: input.browser ?? null,
+      ipAddress: input.ipAddress ?? null,
+      lastActivity: input.lastActivity ?? now,
+      createdAt: now,
+    });
+    return;
+  }
   await db.insert(sessions).values({
     userId: input.userId,
     tokenHash: hashSessionToken(input.token),
@@ -228,8 +360,12 @@ export async function getSessionByToken(token: string) {
   const cached = getCachedSession(token);
   if (cached) return cached;
   const db = await getDb();
-  if (!db) return null;
   const tokenHash = hashSessionToken(token);
+  if (!db) {
+    const session = memSessions.find(s => s.tokenHash === tokenHash) ?? null;
+    if (session) setCachedSession(token, session);
+    return session;
+  }
   const result = await db
     .select()
     .from(sessions)
@@ -242,7 +378,11 @@ export async function getSessionByToken(token: string) {
 
 export async function listSessionsByUserId(userId: number) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) {
+    return memSessions
+      .filter(s => s.userId === userId)
+      .sort((a, b) => new Date(b.lastActivity).getTime() - new Date(a.lastActivity).getTime());
+  }
   return await db
     .select()
     .from(sessions)
@@ -252,13 +392,18 @@ export async function listSessionsByUserId(userId: number) {
 
 export async function getAllSessions() {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return [...memSessions];
   return await db.select().from(sessions).orderBy(desc(sessions.lastActivity));
 }
 
 export async function deleteSessionById(sessionId: number) {
   const db = await getDb();
-  if (!db) return false;
+  if (!db) {
+    const idx = memSessions.findIndex(s => s.id === sessionId);
+    if (idx !== -1) memSessions.splice(idx, 1);
+    sessionCache.clear();
+    return true;
+  }
   await db.delete(sessions).where(eq(sessions.id, sessionId));
   sessionCache.clear();
   return true;
@@ -266,7 +411,11 @@ export async function deleteSessionById(sessionId: number) {
 
 export async function deleteAllSessions() {
   const db = await getDb();
-  if (!db) return;
+  if (!db) {
+    memSessions.length = 0;
+    sessionCache.clear();
+    return;
+  }
   await db.delete(sessions);
   sessionCache.clear();
 }
@@ -276,8 +425,12 @@ export async function updateSessionActivity(
   activityAt: Date = new Date()
 ) {
   const db = await getDb();
-  if (!db) return;
   const tokenHash = hashSessionToken(token);
+  if (!db) {
+    const s = memSessions.find(x => x.tokenHash === tokenHash);
+    if (s) s.lastActivity = activityAt;
+    return;
+  }
   await db
     .update(sessions)
     .set({ lastActivity: activityAt })
@@ -287,8 +440,12 @@ export async function updateSessionActivity(
 export async function deleteSessionByToken(token: string) {
   clearCachedSession(token);
   const db = await getDb();
-  if (!db) return;
   const tokenHash = hashSessionToken(token);
+  if (!db) {
+    const idx = memSessions.findIndex(s => s.tokenHash === tokenHash);
+    if (idx !== -1) memSessions.splice(idx, 1);
+    return;
+  }
   await db.delete(sessions).where(eq(sessions.tokenHash, tokenHash));
 }
 
@@ -297,7 +454,13 @@ export async function deleteSessionByIdForUser(
   sessionId: number
 ) {
   const db = await getDb();
-  if (!db) return false;
+  if (!db) {
+    const idx = memSessions.findIndex(s => s.id === sessionId && s.userId === userId);
+    if (idx === -1) return false;
+    memSessions.splice(idx, 1);
+    sessionCache.clear();
+    return true;
+  }
   const session = await db
     .select()
     .from(sessions)
@@ -314,10 +477,21 @@ export async function deleteAllSessionsForUser(
   options: { exceptToken?: string } = {}
 ) {
   const db = await getDb();
-  if (!db) return;
   const exceptTokenHash = options.exceptToken
     ? hashSessionToken(options.exceptToken)
     : null;
+  if (!db) {
+    for (let i = memSessions.length - 1; i >= 0; i--) {
+      if (
+        memSessions[i].userId === userId &&
+        (!exceptTokenHash || memSessions[i].tokenHash !== exceptTokenHash)
+      ) {
+        memSessions.splice(i, 1);
+      }
+    }
+    sessionCache.clear();
+    return;
+  }
   if (exceptTokenHash) {
     const rows = await db
       .select()
@@ -345,19 +519,33 @@ export async function pruneInactiveSessions(
 // Product queries
 export async function getAllProducts() {
   const db = await getDb();
-  if (!db) return [];
-  return await db.select().from(products);
+  if (!db) {
+    return [...memProducts].sort((a, b) => b.id - a.id);
+  }
+  return await db.select().from(products).orderBy(desc(products.id));
 }
 
 export async function getFeaturedProducts() {
   const db = await getDb();
-  if (!db) return [];
-  return await db.select().from(products).where(eq(products.featured, true));
+  if (!db) {
+    return memProducts.filter(p => p.featured).sort((a, b) => b.id - a.id);
+  }
+  return await db
+    .select()
+    .from(products)
+    .where(eq(products.featured, true))
+    .orderBy(desc(products.id));
 }
 
 export async function toggleProductFeatured(id: number) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const prod = memProducts.find(p => p.id === id);
+    if (!prod) throw new Error("Product not found");
+    prod.featured = !prod.featured;
+    prod.updatedAt = new Date();
+    return prod;
+  }
   const existing = await db
     .select({ featured: products.featured })
     .from(products)
@@ -374,16 +562,21 @@ export async function toggleProductFeatured(id: number) {
 
 export async function getProductsByCategory(category: string) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) {
+    return memProducts
+      .filter(p => p.category === category)
+      .sort((a, b) => b.id - a.id);
+  }
   return await db
     .select()
     .from(products)
-    .where(eq(products.category, category));
+    .where(eq(products.category, category))
+    .orderBy(desc(products.id));
 }
 
 export async function getProductById(id: number) {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) return memProducts.find(p => p.id === id) ?? null;
   const result = await db
     .select()
     .from(products)
@@ -406,22 +599,53 @@ export async function adminCreateProduct(data: {
   specifications?: string | null;
 }) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  const normalizedImages =
+    data.images && data.images.length > 0
+      ? data.images.filter(Boolean)
+      : data.image
+        ? [data.image]
+        : [];
+  const storedImage =
+    normalizedImages.length > 0
+      ? JSON.stringify(normalizedImages)
+      : data.image ?? null;
+
+  if (!db) {
+    const now = new Date();
+    const nextId =
+      memProducts.reduce((max, p) => Math.max(max, Number(p.id) || 0), 1000) + 1;
+    const record = {
+      id: nextId,
+      name: data.name,
+      description: data.description ?? null,
+      price: String(data.price),
+      category: data.category?.trim() || "uncategorized",
+      image: storedImage,
+      stock: data.stock ?? 0,
+      discountPrice: data.discountPrice || null,
+      sku: data.sku ?? null,
+      warranty: data.warranty ?? null,
+      specifications: data.specifications ?? null,
+      featured: false,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memProducts.unshift(record);
+    return record;
+  }
+
   const values: any = {
     name: data.name,
     price: data.price,
     description: data.description ?? null,
-    category: data.category ?? "uncategorized",
-    image: data.images?.[0] ?? data.image ?? null,
+    category: data.category?.trim() || "uncategorized",
+    image: storedImage,
     stock: data.stock ?? 0,
-    discountPrice: data.discountPrice ?? null,
+    discountPrice: data.discountPrice || null,
     sku: data.sku ?? null,
     warranty: data.warranty ?? null,
     specifications: data.specifications ?? null,
   };
-  if (data.images) {
-    values.image = JSON.stringify(data.images);
-  }
   const [result] = await db.insert(products).values(values).returning();
   return result;
 }
@@ -443,12 +667,24 @@ export async function adminUpdateProduct(
   }
 ) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const prod = memProducts.find(p => p.id === id);
+    if (!prod) throw new Error("Product not found");
+    const updateData: any = { ...data, updatedAt: new Date() };
+    delete updateData.images;
+    if (data.images) {
+      updateData.image = JSON.stringify(data.images);
+    } else if (data.image !== undefined) {
+      updateData.image = data.image;
+    }
+    Object.assign(prod, updateData);
+    return prod;
+  }
   const updateData: any = { ...data, updatedAt: new Date() };
   delete updateData.images;
   if (data.images) {
     updateData.image = JSON.stringify(data.images);
-  } else if (data.image) {
+  } else if (data.image !== undefined) {
     updateData.image = data.image;
   }
   const [result] = await db
@@ -461,7 +697,31 @@ export async function adminUpdateProduct(
 
 export async function seedProductsIfEmpty(fallback: any[]) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) {
+    if (memProducts.length === 0) {
+      const now = new Date();
+      for (const p of fallback) {
+        const images = p.imageUrl ? [p.imageUrl] : [];
+        memProducts.push({
+          id: p.id,
+          name: p.name,
+          description: p.description || null,
+          category: p.category || "uncategorized",
+          price: String(p.price),
+          discountPrice: p.discountPrice ? String(p.discountPrice) : null,
+          image: images.length > 0 ? JSON.stringify(images) : null,
+          stock: p.inStock !== false ? 10 : 0,
+          sku: p.sku || null,
+          warranty: p.warranty || null,
+          specifications: p.specifications || null,
+          featured: false,
+          createdAt: now,
+          updatedAt: now,
+        });
+      }
+    }
+    return [...memProducts].sort((a, b) => b.id - a.id);
+  }
   const existing = await db.select({ id: products.id }).from(products).limit(1);
   if (existing.length > 0) return [];
   for (const p of fallback) {
@@ -479,12 +739,45 @@ export async function seedProductsIfEmpty(fallback: any[]) {
       specifications: p.specifications || null,
     });
   }
-  return await db.select().from(products);
+  return await db.select().from(products).orderBy(desc(products.id));
 }
 
 export async function seedServicesIfEmpty(fallback: any[]) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) {
+    if (memServices.length === 0) {
+      const now = new Date();
+      let pkgSeq = 1;
+      for (const s of fallback) {
+        memServices.push({
+          id: s.id,
+          name: s.name,
+          description: s.description || null,
+          serviceType: s.category || "general",
+          startingPrice: s.startingPrice ? String(s.startingPrice) : null,
+          isActive: s.isActive !== false,
+          featured: false,
+          createdAt: now,
+          updatedAt: now,
+        });
+        if (s.packages) {
+          for (const pkg of s.packages) {
+            memServicePackages.push({
+              id: pkgSeq++,
+              serviceId: s.id,
+              ...pkg,
+              createdAt: now,
+              updatedAt: now,
+            });
+          }
+        }
+      }
+    }
+    return memServices.map(s => ({
+      ...s,
+      packages: memServicePackages.filter(p => p.serviceId === s.id),
+    }));
+  }
   const existing = await db.select({ id: services.id }).from(services).limit(1);
   if (existing.length > 0) return [];
   for (const s of fallback) {
@@ -534,14 +827,23 @@ export async function ensureServicePackages(fallback: any[]) {
 
 export async function adminDeleteProduct(id: number) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const idx = memProducts.findIndex(p => p.id === id);
+    if (idx !== -1) memProducts.splice(idx, 1);
+    return;
+  }
   await db.delete(products).where(eq(products.id, id));
 }
 
 // Service queries
 export async function getAllServices() {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) {
+    return memServices.map(s => ({
+      ...s,
+      packages: memServicePackages.filter(p => p.serviceId === s.id),
+    }));
+  }
   const svcs = await db.select().from(services);
   const pkgs = await db.select().from(servicePackages);
   return svcs.map(s => ({
@@ -552,13 +854,19 @@ export async function getAllServices() {
 
 export async function getFeaturedServices() {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return memServices.filter(s => s.featured);
   return await db.select().from(services).where(eq(services.featured, true));
 }
 
 export async function toggleServiceFeatured(id: number) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const svc = memServices.find(s => s.id === id);
+    if (!svc) throw new Error("Service not found");
+    svc.featured = !svc.featured;
+    svc.updatedAt = new Date();
+    return svc;
+  }
   const existing = await db
     .select({ featured: services.featured })
     .from(services)
@@ -575,7 +883,7 @@ export async function toggleServiceFeatured(id: number) {
 
 export async function getServiceById(id: number) {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) return memServices.find(s => s.id === id) ?? null;
   const result = await db
     .select()
     .from(services)
@@ -586,7 +894,7 @@ export async function getServiceById(id: number) {
 
 export async function getServicePackagesByServiceId(serviceId: number) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return memServicePackages.filter(p => p.serviceId === serviceId);
   return await db
     .select()
     .from(servicePackages)
@@ -596,7 +904,11 @@ export async function getServicePackagesByServiceId(serviceId: number) {
 // Order queries
 export async function getOrdersByUserId(userId: number) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) {
+    return memOrders
+      .filter(o => o.userId === userId)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
   return await db
     .select()
     .from(orders)
@@ -606,7 +918,7 @@ export async function getOrdersByUserId(userId: number) {
 
 export async function getOrderById(id: number) {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) return memOrders.find(o => o.id === id) ?? null;
   const result = await db
     .select()
     .from(orders)
@@ -617,7 +929,7 @@ export async function getOrderById(id: number) {
 
 export async function getOrderByNumber(orderNumber: string) {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) return memOrders.find(o => o.orderNumber === orderNumber) ?? null;
   const result = await db
     .select()
     .from(orders)
@@ -628,17 +940,62 @@ export async function getOrderByNumber(orderNumber: string) {
 
 export async function getAllOrders() {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return [...memOrders];
   return await db.select().from(orders).orderBy(desc(orders.createdAt));
 }
 
 export async function getOrderItemsByOrderId(orderId: number) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return memOrderItems.filter(i => i.orderId === orderId);
   return await db
     .select()
     .from(orderItems)
     .where(eq(orderItems.orderId, orderId));
+}
+
+export function createInMemoryOrder(data: {
+  userId: number;
+  orderNumber: string;
+  totalAmount: string;
+  deliveryLocation: string;
+  paymentMethod: "mpesa" | "card";
+  items: Array<{
+    productId?: number;
+    servicePackageId?: number;
+    quantity: number;
+    price: number;
+  }>;
+}) {
+  const now = new Date();
+  const order = {
+    id: _memSeq++,
+    userId: data.userId,
+    orderNumber: data.orderNumber,
+    status: "pending" as const,
+    totalAmount: data.totalAmount,
+    deliveryLocation: data.deliveryLocation,
+    paymentMethod: data.paymentMethod,
+    paymentStatus: "pending" as const,
+    paymentReference: null,
+    paymentDetails: null,
+    estimatedDelivery: null,
+    trackingNumber: null,
+    createdAt: now,
+    updatedAt: now,
+  };
+  memOrders.push(order);
+  for (const item of data.items) {
+    memOrderItems.push({
+      id: _memSeq++,
+      orderId: order.id,
+      productId: item.productId ?? null,
+      servicePackageId: item.servicePackageId ?? null,
+      quantity: item.quantity,
+      price: item.price.toString(),
+      createdAt: now,
+    });
+  }
+  return order;
 }
 
 // ── Stock Deduction ──
@@ -715,7 +1072,7 @@ export async function deductStockForOrder(
 // Quotation queries
 export async function getQuotationsByUserId(userId: number) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return memQuotations.filter(q => q.userId === userId);
   return await db
     .select()
     .from(quotations)
@@ -725,8 +1082,27 @@ export async function getQuotationsByUserId(userId: number) {
 
 export async function getAllQuotations() {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return [...memQuotations];
   return await db.select().from(quotations).orderBy(desc(quotations.createdAt));
+}
+
+export function createInMemoryQuotation(data: {
+  userId: number;
+  quotationNumber: string;
+  description: string;
+  items: string;
+  totalAmount: string;
+}) {
+  const now = new Date();
+  const q = {
+    id: _memSeq++,
+    ...data,
+    status: "pending" as const,
+    createdAt: now,
+    updatedAt: now,
+  };
+  memQuotations.push(q);
+  return q;
 }
 
 // Subscription queries
@@ -742,7 +1118,7 @@ export async function getSubscriptionsByUserId(userId: number) {
 // Support ticket queries
 export async function getSupportTicketsByUserId(userId: number) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return memSupportTickets.filter(t => t.userId === userId);
   return await db
     .select()
     .from(supportTickets)
@@ -752,23 +1128,42 @@ export async function getSupportTicketsByUserId(userId: number) {
 
 export async function getAllSupportTickets() {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return [...memSupportTickets];
   return await db
     .select()
     .from(supportTickets)
     .orderBy(desc(supportTickets.createdAt));
 }
 
+export function createInMemorySupportTicket(data: {
+  userId: number;
+  ticketNumber: string;
+  subject: string;
+  description: string;
+  priority: "low" | "medium" | "high";
+}) {
+  const now = new Date();
+  const t = {
+    id: _memSeq++,
+    ...data,
+    status: "open" as const,
+    createdAt: now,
+    updatedAt: now,
+  };
+  memSupportTickets.push(t);
+  return t;
+}
+
 // Contact queries
 export async function getAllContacts() {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return [...memContacts];
   return await db.select().from(contacts).orderBy(desc(contacts.createdAt));
 }
 
 export async function getContactById(id: number) {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) return memContacts.find(c => c.id === id) ?? null;
   const result = await db
     .select()
     .from(contacts)
@@ -779,14 +1174,38 @@ export async function getContactById(id: number) {
 
 export async function createContact(data: InsertContact) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const now = new Date();
+    const record = {
+      id: _memSeq++,
+      name: data.name,
+      email: data.email,
+      phone: data.phone ?? null,
+      inquiryType: data.inquiryType ?? "other",
+      subject: data.subject,
+      message: data.message,
+      status: data.status ?? "new",
+      adminResponse: null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memContacts.push(record);
+    return record as Contact;
+  }
   const [result] = await db.insert(contacts).values(data).returning();
   return result;
 }
 
 export async function updateContactStatus(id: number, status: string) {
   const db = await getDb();
-  if (!db) return;
+  if (!db) {
+    const c = memContacts.find(x => x.id === id);
+    if (c) {
+      c.status = status;
+      c.updatedAt = new Date();
+    }
+    return;
+  }
   await db
     .update(contacts)
     .set({ status: status as any, updatedAt: new Date() })
@@ -796,7 +1215,7 @@ export async function updateContactStatus(id: number, status: string) {
 // Admin follow-up queries
 export async function getFollowUpsByContactId(contactId: number) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return memFollowUps.filter(f => f.contactId === contactId);
   return await db
     .select()
     .from(adminFollowUps)
@@ -816,7 +1235,25 @@ export async function createFollowUp(data: {
   priority?: string;
 }) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const now = new Date();
+    const record = {
+      id: _memSeq++,
+      contactId: data.contactId ?? null,
+      orderId: data.orderId ?? null,
+      quotationId: data.quotationId ?? null,
+      ticketId: data.ticketId ?? null,
+      adminId: data.adminId,
+      type: data.type,
+      note: data.note ?? null,
+      status: data.status ?? "pending",
+      priority: data.priority ?? "medium",
+      createdAt: now,
+      updatedAt: now,
+    };
+    memFollowUps.push(record);
+    return record;
+  }
   const [result] = await db
     .insert(adminFollowUps)
     .values({
@@ -837,7 +1274,16 @@ export async function createFollowUp(data: {
 // Payment transaction queries
 export async function createPaymentTransaction(data: InsertPaymentTransaction) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const rec = {
+      id: _memSeq++,
+      ...data,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    memPaymentTransactions.push(rec);
+    return rec;
+  }
   const [result] = await db
     .insert(paymentTransactions)
     .values(data)
@@ -847,7 +1293,7 @@ export async function createPaymentTransaction(data: InsertPaymentTransaction) {
 
 export async function getPaymentTransactionsByOrderId(orderId: number) {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return memPaymentTransactions.filter(t => t.orderId === orderId);
   return await db
     .select()
     .from(paymentTransactions)
@@ -1146,7 +1592,22 @@ export async function adminCreateService(data: {
   isActive?: boolean;
 }) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const now = new Date();
+    const record = {
+      id: _memSeq++,
+      name: data.name,
+      description: data.description ?? null,
+      serviceType: data.serviceType,
+      startingPrice: data.startingPrice ?? null,
+      isActive: data.isActive ?? true,
+      featured: false,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memServices.push(record);
+    return record;
+  }
   const [result] = await db.insert(services).values(data).returning();
   return result;
 }
@@ -1162,7 +1623,12 @@ export async function adminUpdateService(
   }
 ) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const svc = memServices.find(s => s.id === id);
+    if (!svc) throw new Error("Service not found");
+    Object.assign(svc, data, { updatedAt: new Date() });
+    return svc;
+  }
   const updateData: any = { ...data, updatedAt: new Date() };
   Object.keys(updateData).forEach(
     k => updateData[k] === undefined && delete updateData[k]
@@ -1177,7 +1643,14 @@ export async function adminUpdateService(
 
 export async function adminDeleteService(id: number) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    for (let i = memServicePackages.length - 1; i >= 0; i--) {
+      if (memServicePackages[i].serviceId === id) memServicePackages.splice(i, 1);
+    }
+    const idx = memServices.findIndex(s => s.id === id);
+    if (idx !== -1) memServices.splice(idx, 1);
+    return;
+  }
   await db.delete(servicePackages).where(eq(servicePackages.serviceId, id));
   await db.delete(services).where(eq(services.id, id));
 }
@@ -1190,7 +1663,21 @@ export async function adminCreateServicePackage(data: {
   duration?: string | null;
 }) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const now = new Date();
+    const record = {
+      id: _memSeq++,
+      serviceId: data.serviceId,
+      tier: data.tier,
+      price: data.price,
+      features: data.features ?? null,
+      duration: data.duration ?? null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    memServicePackages.push(record);
+    return record;
+  }
   const [result] = await db.insert(servicePackages).values(data).returning();
   return result;
 }
@@ -1205,7 +1692,12 @@ export async function adminUpdateServicePackage(
   }
 ) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const pkg = memServicePackages.find(p => p.id === id);
+    if (!pkg) throw new Error("Service package not found");
+    Object.assign(pkg, data, { updatedAt: new Date() });
+    return pkg;
+  }
   const updateData: any = { ...data, updatedAt: new Date() };
   Object.keys(updateData).forEach(
     k => updateData[k] === undefined && delete updateData[k]
@@ -1220,7 +1712,11 @@ export async function adminUpdateServicePackage(
 
 export async function adminDeleteServicePackage(id: number) {
   const db = await getDb();
-  if (!db) throw new Error("Database not available");
+  if (!db) {
+    const idx = memServicePackages.findIndex(p => p.id === id);
+    if (idx !== -1) memServicePackages.splice(idx, 1);
+    return;
+  }
   await db.delete(servicePackages).where(eq(servicePackages.id, id));
 }
 
@@ -1314,7 +1810,19 @@ export function determineOrderCategory(
 // ── Orders with client names ──
 export async function getAllOrdersWithClients() {
   const db = await getDb();
-  if (!db) return [];
+  if (!db) {
+    return [...memOrders]
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .map(o => {
+        const u = memUsers.find(user => user.id === o.userId);
+        return {
+          ...o,
+          clientName: u?.name ?? null,
+          clientEmail: u?.email ?? null,
+          clientPhone: u?.phone ?? null,
+        };
+      });
+  }
   const result = await db
     .select({
       id: orders.id,

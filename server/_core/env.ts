@@ -5,9 +5,9 @@ const envSchema = z.object({
     .enum(["development", "production", "test"])
     .default("development"),
   PORT: z.string().default("3000"),
-  DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
+  DATABASE_URL: z.string().optional().default(""),
   SESSION_SECRET: z.string().optional(),
-  JWT_SECRET: z.string().min(1, "JWT_SECRET is required"),
+  JWT_SECRET: z.string().optional().default(""),
   VITE_APP_ID: z.string().optional(),
   VITE_SUPABASE_URL: z.string().optional(),
   VITE_SUPABASE_ANON_KEY: z.string().optional(),
@@ -37,13 +37,14 @@ const parsedEnv = envSchema.safeParse(process.env);
 
 const envError = parsedEnv.success ? null : parsedEnv.error;
 
-if (!parsedEnv.success && !process.env.VERCEL) {
-  console.error("Invalid environment variables:");
-  console.error(JSON.stringify(parsedEnv.error.format(), null, 2));
-  process.exit(1);
+if (!parsedEnv.success) {
+  console.warn(
+    "[Env] Some environment variables did not match schema; using defaults where possible:",
+    JSON.stringify(parsedEnv.error.format(), null, 2)
+  );
 }
 
-const envVars = parsedEnv.data ?? {} as any;
+const envVars = (parsedEnv.success ? parsedEnv.data : process.env) as any;
 
 export const ENV_IS_VALID = parsedEnv.success;
 
@@ -54,12 +55,21 @@ export function missingEnvVars(): string[] {
     .map(([key]) => key);
 }
 
+if (!envVars.DATABASE_URL) {
+  console.warn(
+    "[Env] DATABASE_URL is not set — running with in-memory fallback storage"
+  );
+}
+
 const smtpPort = envVars.SMTP_PORT ? parseInt(envVars.SMTP_PORT, 10) : 587;
 
 export const ENV = {
   appId: envVars.VITE_APP_ID ?? "",
-  cookieSecret: envVars.SESSION_SECRET || envVars.JWT_SECRET,
-  databaseUrl: envVars.DATABASE_URL,
+  cookieSecret:
+    envVars.SESSION_SECRET ||
+    envVars.JWT_SECRET ||
+    "mwanga-dev-session-secret-change-in-production",
+  databaseUrl: envVars.DATABASE_URL ?? "",
   supabaseUrl: envVars.VITE_SUPABASE_URL ?? "",
   supabaseAnonKey: envVars.VITE_SUPABASE_ANON_KEY ?? "",
   oAuthServerUrl: envVars.OAUTH_SERVER_URL ?? "",

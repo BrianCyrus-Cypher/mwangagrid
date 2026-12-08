@@ -73,24 +73,20 @@ const COLORS = [
 
 const statusColor = (s: string) => {
   const m: Record<string, string> = {
-    pending:
-      "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300",
-    confirmed:
-      "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
-    "en-route": "bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300",
-    shipped:
-      "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300",
-    delivered:
-      "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
-    cancelled: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300",
-    new: "bg-blue-100 text-blue-800",
-    read: "bg-slate-100 text-slate-800",
-    replied: "bg-green-100 text-green-800",
-    closed: "bg-gray-100 text-gray-500",
-    in_progress: "bg-purple-100 text-purple-800",
-    completed: "bg-green-100 text-green-800",
+    pending: "bg-amber-500/15 text-amber-900 border border-amber-600/30",
+    confirmed: "bg-[#1D4ED8]/15 text-[#1D4ED8] border border-[#1D4ED8]/30",
+    "en-route": "bg-sky-600/15 text-sky-900 border border-sky-600/30",
+    shipped: "bg-indigo-600/15 text-indigo-900 border border-indigo-600/30",
+    delivered: "bg-[#2F6B16]/15 text-[#2F6B16] border border-[#2F6B16]/30",
+    cancelled: "bg-red-600/15 text-red-900 border border-red-600/30",
+    new: "bg-[#1D4ED8]/15 text-[#1D4ED8] border border-[#1D4ED8]/30",
+    read: "bg-[#B3CCE8] text-[#223A5E] border border-[#89ADDB]",
+    replied: "bg-[#2F6B16]/15 text-[#2F6B16] border border-[#2F6B16]/30",
+    closed: "bg-[#A5C2E4] text-[#223A5E] border border-[#89ADDB]",
+    in_progress: "bg-purple-600/15 text-purple-900 border border-purple-600/30",
+    completed: "bg-[#2F6B16]/15 text-[#2F6B16] border border-[#2F6B16]/30",
   };
-  return m[s] || "bg-gray-100 text-gray-800";
+  return m[s] || "bg-[#B3CCE8] text-[#081224] border border-[#89ADDB]";
 };
 
 function ConfirmDialog({ open, title, message, onConfirm, onCancel }: any) {
@@ -440,25 +436,29 @@ export default function AdminDashboard() {
       )}
 
       {/* Header */}
-      <div className="border-b border-border bg-gradient-to-r from-background via-accent/5 to-background">
+      <div className="bg-blue-midnight text-[#F4F8FE] border-b border-[#1D4ED8]/30">
         <div className="container py-5 md:py-7">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-xl md:text-3xl font-heading font-bold text-foreground bg-gradient-to-r from-accent to-accent/70 bg-clip-text text-transparent">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7AD93F] mb-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#7AD93F]" />
+                OPERATIONS CONSOLE
+              </p>
+              <h1 className="text-xl md:text-3xl font-heading font-bold text-[#F4F8FE]">
                 Admin Dashboard
               </h1>
-              <p className="text-sm text-foreground/40 mt-1">
-                Manage your store, orders, and analytics
+              <p className="text-xs sm:text-sm text-[#DBEAFE]/75 mt-1">
+                Manage your store, orders, inventory, and analytics
               </p>
             </div>
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setTab("notifications")}
-                className="relative p-2.5 rounded-xl bg-muted/30 hover:bg-muted/60 transition-all"
+                className="relative p-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all"
               >
-                <Bell className="w-5 h-5 text-foreground/60" />
+                <Bell className="w-5 h-5 text-[#DBEAFE]" />
                 {(newOrdersCountQuery.data ?? 0) > 0 && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center bg-accent text-white text-[10px] font-bold rounded-full ring-2 ring-background animate-pulse">
+                  <span className="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center bg-[#7AD93F] text-[#0B1320] text-[10px] font-extrabold rounded-full ring-2 ring-[#0B1320] animate-pulse tabular-nums">
                     {newOrdersCountQuery.data}
                   </span>
                 )}
@@ -468,8 +468,8 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Tabs with glass effect */}
-      <div className="border-b border-border bg-muted/20 backdrop-blur-sm sticky top-0 z-40">
+      {/* Tabs with translucent coastal-blue frosted glass effect */}
+      <div className="border-b border-[#89ADDB] bg-[#B5CEEB]/92 backdrop-blur-xl sticky top-14 md:top-16 z-40">
         <div className="container py-3">
           {isMobile ? (
             <div className="grid grid-cols-3 gap-1.5">
@@ -481,10 +481,10 @@ export default function AdminDashboard() {
                     setSessionPage(0);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className={`flex flex-col items-center gap-1 py-2.5 px-1 rounded-xl text-[10px] font-medium transition-all ${
+                  className={`flex flex-col items-center gap-1 py-2.5 px-1 rounded-xl text-[10px] font-semibold transition-all ${
                     tab === t.key
-                      ? "bg-gradient-to-b from-accent to-accent/80 text-white shadow-lg shadow-accent/20 scale-[1.02]"
-                      : "text-foreground/40 hover:text-foreground hover:bg-white/5 active:scale-95"
+                      ? "bg-blue-cobalt text-[#F0F6FF] shadow-md shadow-[#1D4ED8]/25"
+                      : "text-[#223A5E] bg-[#C9DEF5] border border-[#89ADDB]/60 hover:text-[#081224] active:scale-95"
                   }`}
                 >
                   <t.icon className="w-4 h-4" />
@@ -493,7 +493,7 @@ export default function AdminDashboard() {
               ))}
             </div>
           ) : (
-            <div className="flex gap-1 overflow-x-auto no-scrollbar">
+            <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
               {tabs.map(t => (
                 <button
                   key={t.key}
@@ -502,10 +502,10 @@ export default function AdminDashboard() {
                     setSessionPage(0);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className={`flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
+                  className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
                     tab === t.key
-                      ? "bg-gradient-to-r from-accent to-accent/80 text-white shadow-lg shadow-accent/20 scale-105"
-                      : "text-foreground/50 hover:text-foreground hover:bg-white/5"
+                      ? "bg-blue-cobalt text-[#F0F6FF] shadow-md shadow-[#1D4ED8]/25"
+                      : "text-[#223A5E] hover:text-[#081224] hover:bg-[#B3CCE8]/75"
                   }`}
                 >
                   <t.icon className="w-3.5 h-3.5" />
@@ -521,28 +521,27 @@ export default function AdminDashboard() {
         {/* ── OVERVIEW ── */}
         {tab === "overview" && (
           <div className="space-y-6 animate-fade-in">
-            {/* Premium stat cards */}
+            {/* Stat cards */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
               {stats.map((s, i) => (
                 <Card
                   key={s.label}
-                  className="relative p-4 md:p-5 card-hover overflow-hidden group"
-                  style={{ animationDelay: `${i * 80}ms` }}
+                  className="relative p-4 md:p-5 bg-[#C9DEF5] border border-[#89ADDB] rounded-2xl card-hover overflow-hidden group"
+                  style={{ animationDelay: `${i * 60}ms` }}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative flex items-start justify-between">
                     <div>
-                      <p className="text-[11px] md:text-xs text-foreground/40 uppercase tracking-wider font-medium">
+                      <p className="text-[11px] md:text-xs text-[#223A5E] uppercase tracking-wider font-semibold">
                         {s.label}
                       </p>
-                      <p className="text-xl md:text-3xl font-bold text-foreground mt-1.5 font-heading">
+                      <p className="text-xl md:text-3xl font-bold text-[#081224] mt-1.5 font-heading tabular-nums">
                         {typeof s.value === "number"
                           ? s.value.toLocaleString()
                           : s.value}
                       </p>
                     </div>
                     <div
-                      className={`p-2.5 rounded-xl ${s.color.replace("text-", "bg-").replace("500", "500/10")}`}
+                      className={`p-2.5 rounded-xl bg-[#B3CCE8] border border-[#89ADDB]/80`}
                     >
                       <s.icon className={`w-5 h-5 md:w-6 md:h-6 ${s.color}`} />
                     </div>
@@ -552,12 +551,12 @@ export default function AdminDashboard() {
             </div>
 
             {/* Revenue chart */}
-            <Card className="p-4 md:p-6 card-hover">
+            <Card className="p-4 md:p-6 bg-[#C9DEF5] border border-[#89ADDB] rounded-2xl card-hover">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-foreground text-sm md:text-base">
+                <h3 className="font-bold text-[#081224] text-sm md:text-base font-heading">
                   Revenue Trend
                 </h3>
-                <span className="text-[10px] text-foreground/30 uppercase tracking-wider">
+                <span className="text-[10px] font-semibold text-[#3D7A1E] uppercase tracking-wider">
                   Monthly
                 </span>
               </div>
@@ -580,12 +579,12 @@ export default function AdminDashboard() {
                       >
                         <stop
                           offset="5%"
-                          stopColor="#3B82F6"
-                          stopOpacity={0.3}
+                          stopColor="#1D4ED8"
+                          stopOpacity={0.32}
                         />
                         <stop
                           offset="95%"
-                          stopColor="#3B82F6"
+                          stopColor="#3D7A1E"
                           stopOpacity={0}
                         />
                       </linearGradient>
@@ -593,16 +592,16 @@ export default function AdminDashboard() {
                     <CartesianGrid
                       strokeDasharray="3 3"
                       stroke="var(--border)"
-                      strokeOpacity={0.5}
+                      strokeOpacity={0.6}
                     />
                     <XAxis
                       dataKey="label"
-                      tick={{ fontSize: 11 }}
+                      tick={{ fontSize: 11, fill: "#41577A" }}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis
-                      tick={{ fontSize: 11 }}
+                      tick={{ fontSize: 11, fill: "#41577A" }}
                       axisLine={false}
                       tickLine={false}
                     />
@@ -616,7 +615,7 @@ export default function AdminDashboard() {
                     <Area
                       type="monotone"
                       dataKey="revenue"
-                      stroke="#3B82F6"
+                      stroke="#1D4ED8"
                       fill="url(#revenueGrad)"
                       strokeWidth={2.5}
                     />
@@ -1214,12 +1213,12 @@ export default function AdminDashboard() {
                   <span className="text-foreground/40">Payment</span>
                   <span className="flex items-center gap-1">
                     <span
-                      className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${
+                      className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                         o.paymentStatus === "completed"
-                          ? "text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20"
+                          ? "text-[#2F6B16] bg-[#2F6B16]/15 border border-[#2F6B16]/30"
                           : o.paymentStatus === "failed"
-                            ? "text-red-600 bg-red-50 dark:bg-red-900/20"
-                            : "text-blue-600 bg-blue-50 dark:bg-blue-900/20"
+                            ? "text-red-900 bg-red-600/15 border border-red-600/30"
+                            : "text-[#1D4ED8] bg-[#1D4ED8]/15 border border-[#1D4ED8]/30"
                       }`}
                     >
                       {o.paymentStatus}
@@ -1369,12 +1368,12 @@ export default function AdminDashboard() {
                     <td className="p-3">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span
-                          className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                             o.paymentStatus === "completed"
-                              ? "text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20"
+                              ? "text-[#2F6B16] bg-[#2F6B16]/15 border border-[#2F6B16]/30"
                               : o.paymentStatus === "failed"
-                                ? "text-red-600 bg-red-50 dark:bg-red-900/20"
-                                : "text-blue-600 bg-blue-50 dark:bg-blue-900/20"
+                                ? "text-red-900 bg-red-600/15 border border-red-600/30"
+                                : "text-[#1D4ED8] bg-[#1D4ED8]/15 border border-[#1D4ED8]/30"
                           }`}
                         >
                           {o.paymentStatus}
@@ -2250,12 +2249,12 @@ export default function AdminDashboard() {
                         {o.status}
                       </Badge>
                       <span
-                        className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
+                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                           o.paymentStatus === "completed"
-                            ? "text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20"
+                            ? "text-[#2F6B16] bg-[#2F6B16]/15 border border-[#2F6B16]/30"
                             : o.paymentStatus === "failed"
-                              ? "text-red-600 bg-red-50 dark:bg-red-900/20"
-                              : "text-blue-600 bg-blue-50 dark:bg-blue-900/20"
+                              ? "text-red-900 bg-red-600/15 border border-red-600/30"
+                              : "text-[#1D4ED8] bg-[#1D4ED8]/15 border border-[#1D4ED8]/30"
                         }`}
                       >
                         {o.paymentStatus}
@@ -2366,6 +2365,7 @@ function ProductsTab({
   toggleProductFeaturedMut,
   setConfirmDialog,
 }: any) {
+  const utils = trpc.useUtils();
   const isMobile = useIsMobile();
   const [showForm, setShowForm] = useState(false);
   const [editId, setEditId] = useState<number | null>(null);
@@ -2381,12 +2381,23 @@ function ProductsTab({
     warranty: "",
     specifications: "",
   });
+  const [imageUrlInput, setImageUrlInput] = useState("");
   const [uploading, setUploading] = useState(false);
   const multiInputRef = useRef<HTMLInputElement>(null);
   const [products, setProducts] = useState<any[]>([]);
   const [searchP, setSearchP] = useState("");
   const [productPage, setProductPage] = useState(0);
   const perPage = 5;
+
+  const invalidateProductCaches = async () => {
+    await Promise.all([
+      utils.products.list.invalidate(),
+      utils.products.featured.invalidate(),
+      utils.products.byCategory.invalidate(),
+      utils.products.byId.invalidate(),
+      utils.admin.products.list.invalidate(),
+    ]);
+  };
 
   useEffect(() => {
     if (productsQuery.data) setProducts(productsQuery.data);
@@ -2446,6 +2457,8 @@ function ProductsTab({
         toast.success("Product created");
       }
       resetForm();
+      setImageUrlInput("");
+      await invalidateProductCaches();
       productsQuery.refetch();
     } catch (e: any) {
       toast.error(e?.message || "Failed to save product");
@@ -2456,6 +2469,7 @@ function ProductsTab({
     try {
       await deleteProductMut.mutateAsync({ id });
       toast.success("Product deleted");
+      await invalidateProductCaches();
       productsQuery.refetch();
     } catch (e: any) {
       toast.error(e?.message || "Delete failed");
@@ -2723,7 +2737,35 @@ function ProductsTab({
               className="hidden"
               onChange={handleMultiImgUpload}
             />
-            <p className="text-[10px] text-foreground/40">
+            {form.images.length < 5 && (
+              <div className="flex gap-2 mt-2">
+                <Input
+                  name="productPhotoUrl"
+                  value={imageUrlInput}
+                  onChange={e => setImageUrlInput(e.target.value)}
+                  placeholder="Paste image URL..."
+                  className="text-xs h-8"
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="h-8 text-xs shrink-0"
+                  onClick={() => {
+                    const trimmed = imageUrlInput.trim();
+                    if (!trimmed) return;
+                    setForm(f => ({
+                      ...f,
+                      images: [...f.images, trimmed].slice(0, 5),
+                    }));
+                    setImageUrlInput("");
+                  }}
+                >
+                  Add URL
+                </Button>
+              </div>
+            )}
+            <p className="text-[10px] text-foreground/40 mt-1">
               {form.images.length}/5 photos
             </p>
           </div>
@@ -2810,6 +2852,7 @@ function ProductsTab({
                               await toggleProductFeaturedMut.mutateAsync({
                                 id: p.id,
                               });
+                              await invalidateProductCaches();
                               productsQuery.refetch();
                               toast.success(
                                 p.featured ? "Unfeatured" : "Featured"
@@ -2952,6 +2995,7 @@ function ProductsTab({
                               await toggleProductFeaturedMut.mutateAsync({
                                 id: p.id,
                               });
+                              await invalidateProductCaches();
                               productsQuery.refetch();
                               toast.success(
                                 p.featured ? "Unfeatured" : "Featured"
@@ -3056,11 +3100,21 @@ function ServicesTab({
   setEditingService,
   setConfirmDialog,
 }: any) {
+  const utils = trpc.useUtils();
   const isMobile = useIsMobile();
   const [services, setServices] = useState<any[]>([]);
   const [searchS, setSearchS] = useState("");
   const [servicePage, setServicePage] = useState(0);
   const servicesPerPage = 5;
+
+  const invalidateServiceCaches = async () => {
+    await Promise.all([
+      utils.services.list.invalidate(),
+      utils.services.featured.invalidate(),
+      utils.services.withPackages.invalidate(),
+      utils.admin.services.list.invalidate(),
+    ]);
+  };
   const [showForm, setShowForm] = useState(false);
   const [editId, setEditId] = useState<number | null>(null);
   const [form, setForm] = useState({
@@ -3116,6 +3170,7 @@ function ServicesTab({
         toast.success("Service created");
       }
       resetForm();
+      await invalidateServiceCaches();
       servicesQuery.refetch();
     } catch (e: any) {
       toast.error(e?.message || "Failed");
@@ -3126,6 +3181,7 @@ function ServicesTab({
     try {
       await deleteServiceMut.mutateAsync({ id });
       toast.success("Service deleted");
+      await invalidateServiceCaches();
       servicesQuery.refetch();
     } catch (e: any) {
       toast.error(e?.message || "Delete failed");
@@ -3154,6 +3210,7 @@ function ServicesTab({
       setShowPkgForm(false);
       setEditPkgId(null);
       setPkgForm({ tier: "", price: "", features: "", duration: "" });
+      await invalidateServiceCaches();
       servicesQuery.refetch();
     } catch (e: any) {
       toast.error(e?.message || "Failed to save package");
@@ -3322,6 +3379,7 @@ function ServicesTab({
                         await toggleServiceFeaturedMut.mutateAsync({
                           id: s.id,
                         });
+                        await invalidateServiceCaches();
                         servicesQuery.refetch();
                         toast.success(s.featured ? "Unfeatured" : "Featured");
                       } catch (e: any) {
@@ -3444,7 +3502,8 @@ function ServicesTab({
                                   onClick={() =>
                                     deletePackageMut
                                       .mutateAsync({ id: p.id })
-                                      .then(() => {
+                                      .then(async () => {
+                                        await invalidateServiceCaches();
                                         servicesQuery.refetch();
                                         toast.success("Deleted");
                                       })
@@ -3526,6 +3585,7 @@ function ServicesTab({
                               await toggleServiceFeaturedMut.mutateAsync({
                                 id: s.id,
                               });
+                              await invalidateServiceCaches();
                               servicesQuery.refetch();
                               toast.success(
                                 s.featured ? "Unfeatured" : "Featured"
@@ -3663,7 +3723,8 @@ function ServicesTab({
                                         onClick={() =>
                                           deletePackageMut
                                             .mutateAsync({ id: p.id })
-                                            .then(() => {
+                                            .then(async () => {
+                                              await invalidateServiceCaches();
                                               servicesQuery.refetch();
                                               toast.success("Deleted");
                                             })

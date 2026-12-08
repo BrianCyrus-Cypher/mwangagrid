@@ -30,8 +30,9 @@ export default defineConfig({
     },
   },
   server: {
-    host: true,
-    allowedHosts: ["localhost", "127.0.0.1", ".ngrok-free.dev", ".ngrok.io"],
+    host: "0.0.0.0",
+    port: 3000,
+    allowedHosts: true,
     hmr: {
       clientPort: 443,
     },

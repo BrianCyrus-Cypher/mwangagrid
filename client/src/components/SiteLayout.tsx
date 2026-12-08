@@ -1,5 +1,4 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import {
   ShoppingCart,
@@ -7,17 +6,17 @@ import {
   LogIn,
   Menu,
   X,
-  Moon,
-  Sun,
   Shield,
   Home as HomeIcon,
   Package,
   Wrench,
   UserRound,
+  Search,
+  ArrowUpRight,
 } from "lucide-react";
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { getLoginUrl } from "@/const";
-import { useTheme } from "@/contexts/ThemeContext";
 import { useCart } from "@/contexts/CartContext";
 import { Spinner } from "@/components/ui/spinner";
 import { MwangaLogo } from "@/components/MwangaLogo";
@@ -26,387 +25,470 @@ interface SiteLayoutProps {
   children: React.ReactNode;
 }
 
+const NAV_LINKS = [
+  { path: "/products", label: "Products" },
+  { path: "/services", label: "Services" },
+  { path: "/quotation", label: "Get Quote" },
+  { path: "/contact", label: "Contact" },
+];
+
 export default function SiteLayout({ children }: SiteLayoutProps) {
   const { user, isAuthenticated, loading, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const { itemCount } = useCart();
   const [location, navigate] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isActive = (path: string) => location === path;
-  const currentReturnTo = `${window.location.pathname}${window.location.search}`;
+
+  const isActive = (path: string) =>
+    path === "/" ? location === "/" : location.startsWith(path);
+
+  const goTo = (path: string) => {
+    setMobileMenuOpen(false);
+    navigate(path);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const currentReturnTo =
+    typeof window !== "undefined"
+      ? `${window.location.pathname}${window.location.search}`
+      : "/";
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-16 md:pb-0">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 border-b border-white/10 bg-background/85 dark:bg-[#0B1426]/90 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.08)] supports-[backdrop-filter]:bg-background/50 dark:supports-[backdrop-filter]:bg-[#0B1426]/45">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/[0.04] via-transparent to-accent/[0.03] pointer-events-none" />
-        <div className="container relative py-3 sm:py-4 flex items-center justify-between">
-          <div
-            className="flex items-center cursor-pointer shrink-0"
-            onClick={() => navigate("/")}
+      {/* Translucent Deep Midnight-Blue Glass Header (zero white bar) */}
+      <header className="sticky top-0 z-50 border-b border-[#3B82F6]/25 bg-[#0B1320]/86 backdrop-blur-2xl shadow-[0_8px_28px_rgba(7,16,33,0.28)] text-[#F0F6FF] transition-colors duration-300">
+        <div className="container h-14 md:h-16 flex items-center justify-between gap-4 md:gap-8">
+          {/* Zone 1: Brand */}
+          <button
+            type="button"
+            onClick={() => goTo("/")}
+            className="flex items-center shrink-0 focus:outline-none transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            aria-label="Mwanga Grid Home"
           >
-            <MwangaLogo size="sm" showWordmark={true} />
-          </div>
+            <MwangaLogo size="sm" showWordmark light />
+          </button>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-1 rounded-2xl border border-border/60 bg-card/60 p-1 shadow-sm min-w-0">
-            <button
-              onClick={() => navigate("/products")}
-              className={`relative px-3 py-2 text-sm font-medium rounded-xl transition-all duration-300 ${isActive("/products") ? "bg-primary/10 text-primary shadow-sm" : "text-foreground/70 hover:text-foreground hover:bg-primary/10"}`}
-            >
-              Products
-            </button>
-            <button
-              onClick={() => navigate("/services")}
-              className={`relative px-3 py-2 text-sm font-medium rounded-xl transition-all duration-300 ${isActive("/services") ? "bg-primary/10 text-primary shadow-sm" : "text-foreground/70 hover:text-foreground hover:bg-primary/10"}`}
-            >
-              Services
-            </button>
-            <button
-              onClick={() => navigate("/quotation")}
-              className={`relative px-3 py-2 text-sm font-medium rounded-xl transition-all duration-300 ${isActive("/quotation") ? "bg-primary/10 text-primary shadow-sm" : "text-foreground/70 hover:text-foreground hover:bg-primary/10"}`}
-            >
-              Get Quote
-            </button>
-            <button
-              onClick={() => navigate("/contact")}
-              className={`relative px-3 py-2 text-sm font-medium rounded-xl transition-all duration-300 ${isActive("/contact") ? "bg-primary/10 text-primary shadow-sm" : "text-foreground/70 hover:text-foreground hover:bg-primary/10"}`}
-            >
-              Contact
-            </button>
-            {user?.role === "admin" ? (
+          {/* Zone 2: Animated Underlined Desktop Links */}
+          <nav
+            className="hidden md:flex items-center gap-7 min-w-0"
+            aria-label="Primary navigation"
+          >
+            {NAV_LINKS.map(link => {
+              const active = isActive(link.path);
+              return (
+                <button
+                  key={link.path}
+                  type="button"
+                  onClick={() => goTo(link.path)}
+                  className={`relative py-5 text-sm font-semibold tracking-tight transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                    active
+                      ? "text-[#93C5FD]"
+                      : "text-[#DBEAFE]/80 hover:text-[#F0F6FF]"
+                  }`}
+                >
+                  {link.label}
+                  {active && (
+                    <motion.span
+                      layoutId="desktop-nav-underline"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="absolute inset-x-0 bottom-0 h-[2.5px] bg-gradient-to-r from-[#3B82F6] to-[#7AD93F] rounded-full"
+                    />
+                  )}
+                </button>
+              );
+            })}
+            {user?.role === "admin" && (
               <button
-                onClick={() => navigate("/admin")}
-                className="relative px-3 py-2 text-sm font-medium text-accent hover:text-accent/80 rounded-xl hover:bg-accent/10 backdrop-blur-sm border border-transparent hover:border-accent/20 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
+                type="button"
+                onClick={() => goTo("/admin")}
+                className={`relative py-5 text-sm font-semibold tracking-tight transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                  isActive("/admin")
+                    ? "text-[#7AD93F]"
+                    : "text-[#7AD93F]/85 hover:text-[#7AD93F]"
+                }`}
               >
                 Admin
+                {isActive("/admin") && (
+                  <motion.span
+                    layoutId="desktop-nav-underline"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute inset-x-0 bottom-0 h-[2.5px] bg-triadic-accent rounded-full"
+                  />
+                )}
               </button>
-            ) : null}
-          </div>
+            )}
+          </nav>
 
-          {/* Right Side */}
-          <div className="flex items-center gap-2 sm:gap-4 shrink-0 min-w-0">
+          {/* Zone 3: Actions */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
-              onClick={() => navigate("/products")}
-              className="hidden sm:inline-flex items-center rounded-xl bg-gradient-to-r from-[#2878F0] via-[#3578E5] to-[#3D8BFF] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition hover:brightness-110"
+              type="button"
+              onClick={() => goTo("/products")}
+              aria-label="Search catalog"
+              className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-xl text-[#DBEAFE]/80 hover:text-[#F0F6FF] hover:bg-[#173564] transition-all duration-200 active:scale-95"
             >
-              Shop now
-            </button>
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 hover:bg-primary/10 dark:hover:bg-primary/15 rounded-xl backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300 text-foreground"
-              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-            >
-              {theme === "light" ? (
-                <Moon className="w-5 h-5 text-foreground" />
-              ) : (
-                <Sun className="w-5 h-5 text-foreground" />
-              )}
+              <Search className="w-4 h-4" />
             </button>
 
-            {/* Cart */}
             <button
-              onClick={() => navigate("/cart")}
-              className="relative p-2 hover:bg-primary/10 dark:hover:bg-primary/15 rounded-xl backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300 text-foreground"
+              type="button"
+              onClick={() => goTo("/cart")}
+              aria-label="Shopping cart"
+              className="relative inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-xl text-[#F0F6FF] hover:bg-[#173564] hover:text-[#93C5FD] transition-all duration-200 active:scale-95"
             >
-              <ShoppingCart className="w-5 h-5 text-foreground" />
+              <ShoppingCart className="w-5 h-5" />
               {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-accent text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                <span className="absolute top-0.5 right-0.5 bg-[#7AD93F] text-[#0B1320] text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center tabular-nums shadow-sm ring-2 ring-[#0B1320]">
                   {itemCount}
                 </span>
               )}
             </button>
 
             {loading ? (
-              <div className="hidden sm:flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm text-muted-foreground whitespace-nowrap">
+              <div className="hidden sm:flex items-center gap-2 rounded-xl border border-[#3B82F6]/30 bg-[#122646] px-3 py-1.5 text-xs font-medium text-[#93C5FD]">
                 <Spinner />
-                Session
+                <span>Account</span>
               </div>
             ) : isAuthenticated ? (
-              <div className="hidden sm:flex items-center gap-2 min-w-0">
+              <div className="hidden sm:flex items-center gap-1.5">
                 <button
-                  onClick={() => navigate("/account")}
-                  className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-xl text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-white/15 hover:border-white/25 shadow-none hover:shadow-[0_2px_15px_rgba(0,0,0,0.04)] transition-all duration-300"
+                  type="button"
+                  onClick={() => goTo("/account")}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-[#132A4E] text-[#F0F6FF] hover:bg-[#1B3A6B] border border-[#3B82F6]/35 transition-all duration-200 active:scale-[0.98]"
                 >
-                  {user?.name || "Account"}
+                  <UserRound className="w-3.5 h-3.5 text-[#7AD93F]" />
+                  <span className="max-w-[110px] truncate">
+                    {user?.name || "Account"}
+                  </span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => logout()}
-                  className="p-2 rounded-xl text-foreground/60 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
+                  aria-label="Log out"
+                  title="Sign out"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-xl text-[#93C5FD] hover:text-[#F0F6FF] hover:bg-[#173564] transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
               </div>
             ) : (
               <button
+                type="button"
                 onClick={() =>
                   (window.location.href = getLoginUrl(currentReturnTo))
                 }
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl bg-accent/90 text-white hover:bg-accent backdrop-blur-sm border border-accent/30 hover:border-accent/50 shadow-md shadow-accent/15 hover:shadow-lg hover:shadow-accent/25 transition-all duration-300"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-blue-cobalt text-[#F0F6FF] shadow-sm shadow-[#1D4ED8]/30 hover:brightness-110 active:scale-[0.98] transition-all duration-200 whitespace-nowrap"
               >
-                <LogIn className="w-4 h-4" />
-                Login
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Sign In</span>
               </button>
             )}
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Menu Button (>= 40px target) */}
             <button
-              className="md:hidden inline-flex items-center justify-center p-2 hover:bg-primary/10 dark:hover:bg-primary/15 rounded-xl backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300 text-foreground shrink-0"
+              type="button"
+              className="md:hidden inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-xl text-[#F0F6FF] hover:bg-[#173564] transition-colors"
               onClick={() => setMobileMenuOpen(v => !v)}
-              aria-label="Open menu"
+              aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? (
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               ) : (
-                <Menu className="w-6 h-6" />
+                <Menu className="w-5 h-5" />
               )}
             </button>
           </div>
         </div>
 
-        {/* Mobile overlay backdrop */}
-        {mobileMenuOpen && (
-          <div
-            className="md:hidden fixed inset-0 z-40"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-        )}
-
-        {/* Mobile Menu (absolute dropdown to avoid layout shift) */}
-        {mobileMenuOpen && (
-          <div className="md:hidden absolute left-0 right-0 top-full z-50 border-b border-white/15 bg-[#F7FAFF]/95 dark:bg-[#0B1426]/98 backdrop-blur-xl shadow-[0_18px_50px_rgba(12,35,78,0.18)]">
-            <div className="container py-4 space-y-1">
-              <button
-                onClick={() => {
-                  navigate("/products");
-                  setMobileMenuOpen(false);
-                }}
-                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
+        {/* Dark Frosted Mobile Dropdown Drawer */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                className="md:hidden fixed inset-0 top-14 z-40 bg-[#0B1320]/60 backdrop-blur-xs"
+                onClick={() => setMobileMenuOpen(false)}
+              />
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="md:hidden absolute left-0 right-0 top-full z-50 border-b border-[#3B82F6]/30 bg-[#0D1A2F]/96 backdrop-blur-2xl shadow-2xl"
               >
-                Products
-              </button>
-              <button
-                onClick={() => {
-                  navigate("/services");
-                  setMobileMenuOpen(false);
-                }}
-                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
-              >
-                Services
-              </button>
-              <button
-                onClick={() => {
-                  navigate("/quotation");
-                  setMobileMenuOpen(false);
-                }}
-                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
-              >
-                Get Quote
-              </button>
-              <button
-                onClick={() => {
-                  navigate("/contact");
-                  setMobileMenuOpen(false);
-                }}
-                className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
-              >
-                Contact
-              </button>
-
-              <div className="border-t border-white/10 my-2" />
-
-              {isAuthenticated ? (
-                <>
-                  <button
-                    onClick={() => {
-                      navigate("/account");
-                      setMobileMenuOpen(false);
-                    }}
-                    className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-primary/10 dark:hover:bg-primary/15 backdrop-blur-sm border border-transparent hover:border-white/15 transition-all duration-300"
-                  >
-                    My Account
-                  </button>
-
-                  {user?.role === "admin" && (
+                <div className="container py-4 space-y-1">
+                  {NAV_LINKS.map(link => (
                     <button
-                      onClick={() => {
-                        navigate("/admin");
-                        setMobileMenuOpen(false);
-                      }}
-                      className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-accent hover:text-accent/80 hover:bg-accent/10 backdrop-blur-sm border border-transparent hover:border-accent/20 transition-all duration-300"
+                      key={link.path}
+                      type="button"
+                      onClick={() => goTo(link.path)}
+                      className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+                        isActive(link.path)
+                          ? "bg-[#173564] text-[#7AD93F]"
+                          : "text-[#DBEAFE] hover:bg-[#13294B]"
+                      }`}
                     >
-                      Admin Dashboard
+                      <span>{link.label}</span>
+                      <ArrowUpRight className="w-4 h-4 opacity-60" />
                     </button>
-                  )}
+                  ))}
 
-                  <button
-                    onClick={() => {
-                      logout();
-                      setMobileMenuOpen(false);
-                    }}
-                    className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-medium text-destructive hover:bg-destructive/10 backdrop-blur-sm border border-transparent hover:border-destructive/20 transition-all duration-300"
-                  >
-                    Logout
-                  </button>
-                </>
-              ) : (
-                <button
-                  onClick={() => {
-                    window.location.href = getLoginUrl(currentReturnTo);
-                  }}
-                  className="block w-full text-left rounded-xl px-4 py-2.5 text-sm font-semibold bg-accent text-white hover:bg-accent/90 shadow-md shadow-accent/20 backdrop-blur-sm transition-all duration-300 mt-1"
-                >
-                  Sign in
-                </button>
-              )}
-            </div>
-          </div>
-        )}
-      </nav>
+                  <div className="border-t border-[#3B82F6]/25 my-2 pt-2">
+                    {isAuthenticated ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => goTo("/account")}
+                          className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-[#F0F6FF] hover:bg-[#13294B]"
+                        >
+                          <span>My Account</span>
+                          <UserRound className="w-4 h-4 text-[#93C5FD]" />
+                        </button>
+
+                        {user?.role === "admin" && (
+                          <button
+                            type="button"
+                            onClick={() => goTo("/admin")}
+                            className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-[#7AD93F] hover:bg-[#13294B]"
+                          >
+                            <span>Admin Dashboard</span>
+                            <Shield className="w-4 h-4" />
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            logout();
+                            setMobileMenuOpen(false);
+                          }}
+                          className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-red-400 hover:bg-red-500/15"
+                        >
+                          <span>Sign Out</span>
+                          <LogOut className="w-4 h-4" />
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          window.location.href = getLoginUrl(currentReturnTo);
+                        }}
+                        className="w-full rounded-xl px-4 py-3 text-sm font-semibold bg-blue-cobalt text-[#F0F6FF] shadow-sm"
+                      >
+                        Sign In / Create Account
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+      </header>
 
       {/* Main Content */}
-      <main className="flex-1 min-h-[100dvh]">{children}</main>
+      <main className="flex-1 min-h-[calc(100dvh-4rem)]">{children}</main>
 
+      {/* Dark Translucent Mobile Bottom Dock (compact height <= 15% cap with top header) */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-[60] border-t border-border/70 bg-background/95 px-2 pb-[env(safe-area-inset-bottom)] pt-2 shadow-[0_-10px_30px_rgba(10,35,80,0.12)] backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-[60] border-t border-[#3B82F6]/25 bg-[#0B1320]/94 px-2 pb-[env(safe-area-inset-bottom)] pt-1 shadow-[0_-10px_30px_rgba(7,16,33,0.4)] backdrop-blur-2xl md:hidden"
         aria-label="Mobile navigation"
       >
         <div className="mx-auto grid max-w-md grid-cols-5 gap-1">
           {[
-            ["/", "Home", HomeIcon],
-            ["/products", "Products", Package],
-            ["/services", "Services", Wrench],
-            ["/cart", "Cart", ShoppingCart],
-            ["/account", "Account", UserRound],
-          ].map(([path, label, Icon]: any) => (
-            <button
-              key={path}
-              onClick={() => navigate(path)}
-              className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition ${location === path ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              <Icon className="h-5 w-5" />
-              {label}
-            </button>
-          ))}
+            { path: "/", label: "Home", Icon: HomeIcon },
+            { path: "/products", label: "Shop", Icon: Package },
+            { path: "/services", label: "Services", Icon: Wrench },
+            { path: "/cart", label: "Cart", Icon: ShoppingCart, badge: itemCount },
+            { path: "/account", label: "Account", Icon: UserRound },
+          ].map(({ path, label, Icon, badge }) => {
+            const active = isActive(path);
+            return (
+              <button
+                key={path}
+                type="button"
+                onClick={() => goTo(path)}
+                className={`relative flex h-11 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-colors duration-200 ${
+                  active
+                    ? "text-[#F0F6FF]"
+                    : "text-[#93C5FD]/75 hover:text-[#DBEAFE]"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="mobile-dock-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0.5 rounded-xl bg-[#1D4ED8]/45 border border-[#60A5FA]/35"
+                  />
+                )}
+                <div className="relative z-10">
+                  <Icon className="h-4 w-4" />
+                  {badge && badge > 0 ? (
+                    <span className="absolute -top-1.5 -right-2.5 bg-[#7AD93F] text-[#0B1320] text-[9px] font-extrabold min-w-[15px] h-[15px] px-0.5 rounded-full flex items-center justify-center tabular-nums">
+                      {badge}
+                    </span>
+                  ) : null}
+                </div>
+                <span className="relative z-10 flex items-center gap-1">
+                  {active && (
+                    <span className="h-1 w-1 rounded-full bg-[#7AD93F]" />
+                  )}
+                  {label}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </nav>
 
-      {/* Footer */}
-      <footer className="border-t border-border/70 bg-[#060D1A] text-blue-50">
+      {/* Dark Neutral Architectural Footer */}
+      <footer className="bg-blue-midnight text-[#F0F6FF] border-t border-[#1D4ED8]/30">
         <div className="container py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <MwangaLogo size="sm" showWordmark={true} light />
+              <div className="mb-4">
+                <MwangaLogo size="sm" showWordmark light />
               </div>
-              <p className="text-slate-300 text-sm">
-                Premium solar equipment, CCTV systems, and high-speed internet
-                solutions for modern Kenya.
+              <p className="text-[#DBEAFE]/75 text-sm leading-relaxed max-w-xs">
+                Solar power systems, CCTV security hardware, and high-speed enterprise networking engineered for modern Kenya.
               </p>
             </div>
             <div>
-              <h3 className="font-bold mb-4">Quick Links</h3>
-              <ul className="space-y-2 text-sm text-slate-300">
+              <h3 className="font-heading font-bold text-sm uppercase tracking-wider text-[#93C5FD] mb-4">
+                Store & Services
+              </h3>
+              <ul className="space-y-2.5 text-sm text-[#DBEAFE]/80">
                 <li>
                   <button
-                    onClick={() => navigate("/products")}
-                    className="hover:text-accent transition"
+                    type="button"
+                    onClick={() => goTo("/products")}
+                    className="hover:text-[#F0F6FF] transition-colors"
                   >
-                    Products
+                    Hardware Catalog
                   </button>
                 </li>
                 <li>
                   <button
-                    onClick={() => navigate("/services")}
-                    className="hover:text-accent transition"
+                    type="button"
+                    onClick={() => goTo("/services")}
+                    className="hover:text-[#F0F6FF] transition-colors"
                   >
-                    Services
+                    Installation Packages
                   </button>
                 </li>
                 <li>
                   <button
-                    onClick={() => navigate("/quotation")}
-                    className="hover:text-accent transition"
+                    type="button"
+                    onClick={() => goTo("/quotation")}
+                    className="hover:text-[#F0F6FF] transition-colors"
                   >
-                    Get Quote
+                    Request Quotation
                   </button>
                 </li>
                 <li>
                   <button
-                    onClick={() => navigate("/contact")}
-                    className="hover:text-accent transition"
+                    type="button"
+                    onClick={() => goTo("/faq")}
+                    className="hover:text-[#F0F6FF] transition-colors"
                   >
-                    Contact
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() => navigate("/admin-login")}
-                    className="hover:text-accent transition"
-                    title="Settings"
-                  >
-                    <Shield className="w-4 h-4" />
+                    Support & FAQ
                   </button>
                 </li>
               </ul>
             </div>
             <div>
-              <h3 className="font-bold mb-4">Contact Info</h3>
-              <ul className="space-y-2 text-sm text-slate-300">
-                <li>
-                  <a
-                    href="mailto:cheidaniells@gmail.com"
-                    className="hover:text-accent transition"
-                  >
-                    cheidaniells@gmail.com
-                  </a>
-                </li>
+              <h3 className="font-heading font-bold text-sm uppercase tracking-wider text-[#93C5FD] mb-4">
+                Nairobi Office
+              </h3>
+              <ul className="space-y-2.5 text-sm text-[#DBEAFE]/80">
                 <li>
                   <a
                     href="tel:+254750110836"
-                    className="hover:text-accent transition"
+                    className="hover:text-[#F0F6FF] transition-colors tabular-nums"
                   >
                     +254 750 110 836
                   </a>
                 </li>
-                <li>P.O Box 8117, Nairobi 00100</li>
+                <li>
+                  <a
+                    href="mailto:cheidaniells@gmail.com"
+                    className="hover:text-[#F0F6FF] transition-colors"
+                  >
+                    cheidaniells@gmail.com
+                  </a>
+                </li>
                 <li>Roasters, Next to Naivasha Mountain Mall</li>
+                <li>P.O Box 8117, Nairobi 00100</li>
               </ul>
             </div>
             <div>
-              <h3 className="font-bold mb-4">Follow Us</h3>
-              <div className="space-y-2 text-sm text-slate-300">
-                <p>
-                  <a href="#" className="hover:text-accent transition">
-                    Facebook
-                  </a>
-                </p>
-                <p>
-                  <a href="#" className="hover:text-accent transition">
-                    Twitter
-                  </a>
-                </p>
-                <p>
-                  <a href="#" className="hover:text-accent transition">
-                    LinkedIn
-                  </a>
-                </p>
-                <p>
+              <h3 className="font-heading font-bold text-sm uppercase tracking-wider text-[#93C5FD] mb-4">
+                Connect
+              </h3>
+              <ul className="space-y-2.5 text-sm text-[#DBEAFE]/80">
+                <li>
                   <a
                     href="https://wa.me/254750110836"
-                    className="hover:text-accent transition"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-[#F0F6FF] transition-colors"
                   >
-                    WhatsApp
+                    WhatsApp Engineering Desk
                   </a>
-                </p>
-              </div>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => goTo("/contact")}
+                    className="hover:text-[#F0F6FF] transition-colors"
+                  >
+                    Send Direct Inquiry
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => goTo("/terms")}
+                    className="hover:text-[#F0F6FF] transition-colors"
+                  >
+                    Terms & Warranty
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => goTo("/admin-login")}
+                    className="inline-flex items-center gap-1.5 text-[#7AD93F]/85 hover:text-[#7AD93F] transition-colors text-xs pt-1"
+                  >
+                    <Shield className="w-3.5 h-3.5" />
+                    <span>Staff Portal</span>
+                  </button>
+                </li>
+              </ul>
             </div>
           </div>
-          <div className="border-t border-white/10 pt-8 text-center text-sm text-slate-400">
-            <p>
-              &copy; 2026 Mwanga Grid. All rights reserved. Built by Cy Tech.
-            </p>
+
+          <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#DBEAFE]/60">
+            <p>&copy; 2026 Mwanga Grid. All rights reserved.</p>
+            <div className="flex items-center gap-5">
+              <button
+                type="button"
+                onClick={() => goTo("/privacy")}
+                className="hover:text-[#F0F6FF] transition-colors"
+              >
+                Privacy Policy
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo("/terms")}
+                className="hover:text-[#F0F6FF] transition-colors"
+              >
+                Terms of Service
+              </button>
+            </div>
           </div>
         </div>
       </footer>

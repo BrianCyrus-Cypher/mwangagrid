@@ -52,8 +52,8 @@ export default function VerifyEmailPage() {
 
           {status === "success" && (
             <>
-              <CheckCircle2 className="h-16 w-16 text-emerald-500" />
-              <CardTitle className="text-2xl text-emerald-600 dark:text-emerald-400">
+              <CheckCircle2 className="h-16 w-16 text-[#1D4ED8]" />
+              <CardTitle className="text-2xl text-[#0B1F3F]">
                 Email Verified!
               </CardTitle>
               <p className="text-muted-foreground">

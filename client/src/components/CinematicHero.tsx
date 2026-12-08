@@ -1,34 +1,32 @@
 import { useRef, useState, useEffect } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  AnimatePresence,
-} from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useLocation } from "wouter";
 
 const SLIDES = [
   {
+    kicker: "CLEAN ENERGY · KENYA",
     headline: "Power that stays with you.",
-    sub: "Smart solar systems for homes, businesses, and the way Kenya actually lives.",
-    cta: "Shop solar",
-    link: "/products",
+    sub: "Smart lithium solar systems, hybrid inverters, and off-grid backup built for Kenyan homes and businesses.",
+    cta: "Shop Solar",
+    link: "/products?category=solar-equipment",
     image: "/mwanga-hero-solar.webp",
   },
   {
+    kicker: "PERIMETER SECURITY · 24/7",
     headline: "See what matters, day or night.",
-    sub: "Professional CCTV systems and installation that keep your people, property, and peace of mind covered.",
-    cta: "Explore security",
-    link: "/products",
+    sub: "ColorHunter IP cameras, smart NVR kits, and certified installation protecting people and property.",
+    cta: "Explore Security",
+    link: "/products?category=cctv-cameras",
     image: "/mwanga-hero-security.webp",
   },
   {
+    kicker: "HIGH-SPEED CONNECTIVITY",
     headline: "A stronger signal for every room.",
-    sub: "Reliable Wi-Fi, structured cabling, and network hardware for homes and ambitious Kenyan teams.",
-    cta: "Browse networking",
-    link: "/products",
+    sub: "Enterprise Wi-Fi 6 routing, managed PoE switching, and structured fiber cabling across Nairobi.",
+    cta: "Browse Networking",
+    link: "/products?category=routers",
     image: "/mwanga-hero-networking.webp",
   },
 ];
@@ -43,14 +41,22 @@ export default function CinematicHero() {
     offset: ["start start", "end start"],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.5]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
+  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+
+  // Preload all hero images immediately so slide switches have 0ms network delay
+  useEffect(() => {
+    SLIDES.forEach(s => {
+      const img = new Image();
+      img.src = s.image;
+    });
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(
       () => setSlide(s => (s + 1) % SLIDES.length),
-      6000
+      5000
     );
     return () => clearInterval(interval);
   }, []);
@@ -58,125 +64,120 @@ export default function CinematicHero() {
   const current = SLIDES[slide];
 
   return (
-    <div
+    <section
       ref={containerRef}
-      className="relative h-[100vh] w-full overflow-hidden bg-background"
+      className="relative min-h-[78svh] md:min-h-[84svh] w-full overflow-hidden bg-[#0B1320] flex items-center"
     >
-      {/* Logo as background motif */}
+      {/* Stacked Crossfading Parallax Imagery (no mode="wait" gap) */}
       <motion.div
         style={{ scale, opacity, y }}
-        className="absolute inset-0 z-0 flex items-center justify-center"
+        className="absolute inset-0 z-0 will-change-transform"
       >
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={current.image}
-            src={current.image}
-            alt=""
-            initial={{ opacity: 0, scale: 1.08 }}
-            animate={{ opacity: 0.88, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.03 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-            className="absolute inset-0 h-full w-full object-cover"
-            aria-hidden="true"
-          />
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050B16] via-[#071122]/75 to-[#071122]/20" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(242,169,64,0.22),transparent_32%)]" />
+        {SLIDES.map((s, idx) => {
+          const isActive = idx === slide;
+          return (
+            <motion.img
+              key={s.image}
+              src={s.image}
+              alt=""
+              loading={idx === 0 ? "eager" : "lazy"}
+              initial={false}
+              animate={{
+                opacity: isActive ? 0.78 : 0,
+                scale: isActive ? 1 : 1.03,
+              }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ pointerEvents: "none" }}
+              aria-hidden="true"
+            />
+          );
+        })}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1320] via-[#0B1320]/82 to-[#1D4ED8]/22" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1320] via-transparent to-[#0B1320]/35" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_30%,rgba(122,217,63,0.12),transparent_42%)]" />
       </motion.div>
 
-      {/* Gradient overlays */}
-      <div className="absolute inset-0 z-[1] bg-gradient-to-b from-background/60 via-background/20 to-background" />
-      <div className="absolute inset-0 z-[2] bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+      {/* Hero Copy & CTAs */}
+      <div className="container relative z-10 py-14 md:py-20">
+        <div className="max-w-3xl">
+          <motion.div
+            key={`slide-copy-${slide}`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#7AD93F] mb-4">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#7AD93F]" />
+              {current.kicker}
+            </p>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold tracking-tight text-[#F4F8FE] mb-5 leading-[1.06]">
+              {current.headline}
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl text-[#DBEAFE]/85 mb-8 max-w-2xl leading-relaxed">
+              {current.sub}
+            </p>
+          </motion.div>
 
-      {/* Content */}
-      <div className="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center lg:items-start lg:text-left">
-        <div className="max-w-5xl min-h-[400px] lg:pl-8">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`slide-${slide}`}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -40 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="min-h-[300px]"
-            >
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-white max-w-4xl">
-                {current.headline}
-              </h1>
-              <p className="text-lg md:text-2xl text-white/80 mb-10 max-w-2xl leading-relaxed lg:mx-0">
-                {current.sub}
-              </p>
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <div className="flex flex-wrap items-center gap-3.5">
             <Button
               size="lg"
-              className="text-lg px-8 h-14 bg-gradient-to-r from-[#2878F0] via-[#3578E5] to-[#3D8BFF] text-white shadow-[0_12px_30px_rgba(56,99,235,0.35)] hover:brightness-110 transition-all hover:scale-[1.03] font-bold"
+              className="h-12 px-7 bg-blue-cobalt text-[#F4F8FE] font-semibold shadow-lg shadow-[#1D4ED8]/35 rounded-xl"
               onClick={() => navigate(current.link)}
             >
-              {current.cta} <ArrowRight className="ml-2 w-5 h-5" />
+              {current.cta}
+              <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="text-lg px-8 h-14 border-white/35 bg-white/5 text-white hover:bg-white/15 hover:border-white/60 backdrop-blur-md transition-all hover:scale-[1.03]"
+              className="h-12 px-7 border-[#7AD93F]/45 bg-[#0B1320]/50 text-[#F4F8FE] hover:bg-[#1D4ED8]/30 hover:border-[#7AD93F] hover:text-white backdrop-blur-md rounded-xl font-semibold"
               onClick={() => navigate("/quotation")}
             >
               Get Free Quote
             </Button>
           </div>
 
-          {/* Stats */}
-          <div className="flex gap-8 md:gap-16 justify-center lg:justify-start mt-16">
+          {/* Crisp Metrics Row */}
+          <div className="mt-10 pt-8 border-t border-white/15 flex flex-wrap gap-x-10 gap-y-4">
             <div>
-              <p className="text-2xl md:text-3xl font-bold text-[#8DB7FF]">
-                5000+
+              <p className="text-xl sm:text-2xl font-heading font-extrabold text-[#F4F8FE] tabular-nums">
+                5,000+
               </p>
-              <p className="text-sm text-white/60">Happy Customers</p>
+              <p className="text-xs text-[#93C5FD]/85">Kenya Installations</p>
             </div>
             <div>
-              <p className="text-2xl md:text-3xl font-bold text-[#8DB7FF]">
-                10+
+              <p className="text-xl sm:text-2xl font-heading font-extrabold text-[#F4F8FE] tabular-nums">
+                Same-Day
               </p>
-              <p className="text-sm text-white/60">Years Experience</p>
+              <p className="text-xs text-[#93C5FD]/85">Nairobi Dispatch</p>
             </div>
             <div>
-              <p className="text-2xl md:text-3xl font-bold text-[#8DB7FF]">
-                24/7
+              <p className="text-xl sm:text-2xl font-heading font-extrabold text-[#7AD93F] tabular-nums">
+                M-Pesa
               </p>
-              <p className="text-sm text-white/60">Support</p>
+              <p className="text-xs text-[#93C5FD]/85">Instant STK Checkout</p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Slide indicators */}
-      <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+      {/* Zero-Latency Slide Controls */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
         {SLIDES.map((_, i) => (
           <button
             key={i}
+            type="button"
             onClick={() => setSlide(i)}
             aria-label={`Show slide ${i + 1}`}
-            className={`h-2 rounded-full transition-all duration-300 ${
+            className={`h-1.5 rounded-full transition-all duration-300 ${
               i === slide
-                ? "w-10 bg-gradient-to-r from-[#2D7BFF] to-[#F2A940]"
-                : "w-2 bg-white/40"
+                ? "w-10 bg-gradient-to-r from-[#7AD93F] to-[#2563EB]"
+                : "w-2.5 bg-white/35 hover:bg-white/65"
             }`}
           />
         ))}
       </div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-      >
-        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-1">
-          <motion.div className="w-1.5 h-3 bg-white/70 rounded-full" />
-        </div>
-      </motion.div>
-    </div>
+    </section>
   );
 }

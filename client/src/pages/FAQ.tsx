@@ -50,17 +50,16 @@ export default function FAQ() {
 
   return (
     <div className="min-h-screen bg-background">
-      <section className="relative py-16 md:py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-background to-transparent" />
+      <section className="relative py-12 md:py-20 overflow-hidden">
         <div className="container relative z-10 max-w-3xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-accent/10 mb-4">
-              <HelpCircle className="w-6 h-6 text-accent" />
+          <div className="text-center mb-10 md:mb-12">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#B3CCE8] border border-[#89ADDB] mb-4">
+              <HelpCircle className="w-6 h-6 text-[#1D4ED8]" />
             </div>
             <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
               Frequently Asked Questions
             </h1>
-            <p className="text-foreground/60 max-w-lg mx-auto">
+            <p className="text-foreground/75 max-w-lg mx-auto">
               Everything you need to know about our products, services, and
               policies.
             </p>
