@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { getProductImage, isBlockedOrLegacyImageUrl } from "@/lib/productImages";
 
 export interface CartItem {
   id: number;
@@ -8,6 +9,18 @@ export interface CartItem {
   image?: string;
   category?: string;
   itemType?: "product" | "service";
+}
+
+function sanitizeCartImage(item: Omit<CartItem, "quantity">): string {
+  if (item.image && !isBlockedOrLegacyImageUrl(item.image)) {
+    return item.image;
+  }
+  return getProductImage({
+    id: item.id,
+    name: item.name,
+    category: item.category,
+    image: item.image,
+  });
 }
 
 interface CartContextType {
@@ -25,18 +38,23 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
 
-  // Load cart from localStorage on mount
+  // Load cart from localStorage on mount and sanitize any stale legacy image URLs
   useEffect(() => {
     const savedCart = localStorage.getItem("mwanga-cart");
     if (savedCart) {
       try {
         const parsed: CartItem[] = JSON.parse(savedCart);
-        // Filter out test/demo products (id=999) so they don't persist across sessions
-        const filtered = parsed.filter(item => item.id !== 999);
-        setItems(filtered);
-        // If we filtered items, update localStorage immediately
-        if (filtered.length !== parsed.length) {
-          localStorage.setItem("mwanga-cart", JSON.stringify(filtered));
+        let changed = false;
+        const sanitized = parsed
+          .filter(item => item.id !== 999)
+          .map(item => {
+            const safeImage = sanitizeCartImage(item);
+            if (safeImage !== item.image) changed = true;
+            return { ...item, image: safeImage };
+          });
+        setItems(sanitized);
+        if (sanitized.length !== parsed.length || changed) {
+          localStorage.setItem("mwanga-cart", JSON.stringify(sanitized));
         }
       } catch (e) {
         console.error("Failed to load cart:", e);
@@ -50,14 +68,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items]);
 
   const addItem = (item: Omit<CartItem, "quantity">) => {
+    const safeItem = { ...item, image: sanitizeCartImage(item) };
     setItems(prevItems => {
-      const existingItem = prevItems.find(i => i.id === item.id);
+      const existingItem = prevItems.find(i => i.id === safeItem.id);
       if (existingItem) {
         return prevItems.map(i =>
-          i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
+          i.id === safeItem.id ? { ...i, quantity: i.quantity + 1 } : i
         );
       }
-      return [...prevItems, { ...item, quantity: 1 }];
+      return [...prevItems, { ...safeItem, quantity: 1 }];
     });
   };
 

@@ -15,7 +15,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll } from "framer-motion";
 import { getLoginUrl } from "@/const";
 import { useCart } from "@/contexts/CartContext";
 import { Spinner } from "@/components/ui/spinner";
@@ -37,6 +37,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
   const { itemCount } = useCart();
   const [location, navigate] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
 
   const isActive = (path: string) =>
     path === "/" ? location === "/" : location.startsWith(path);
@@ -44,7 +45,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
   const goTo = (path: string) => {
     setMobileMenuOpen(false);
     navigate(path);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   const currentReturnTo =
@@ -86,13 +87,11 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
                   }`}
                 >
                   {link.label}
-                  {active && (
-                    <motion.span
-                      layoutId="desktop-nav-underline"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-x-0 bottom-0 h-[2.5px] bg-gradient-to-r from-[#3B82F6] to-[#7AD93F] rounded-full"
-                    />
-                  )}
+                  <span
+                    className={`absolute inset-x-0 bottom-0 h-[2.5px] bg-gradient-to-r from-[#3B82F6] to-[#7AD93F] rounded-full origin-center transition-transform duration-200 ${
+                      active ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
                 </button>
               );
             })}
@@ -107,13 +106,11 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
                 }`}
               >
                 Admin
-                {isActive("/admin") && (
-                  <motion.span
-                    layoutId="desktop-nav-underline"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-x-0 bottom-0 h-[2.5px] bg-triadic-accent rounded-full"
-                  />
-                )}
+                <span
+                  className={`absolute inset-x-0 bottom-0 h-[2.5px] bg-triadic-accent rounded-full origin-center transition-transform duration-200 ${
+                    isActive("/admin") ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
               </button>
             )}
           </nav>
@@ -287,6 +284,12 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
             </>
           )}
         </AnimatePresence>
+
+        {/* Zero-reflow scroll progress indicator */}
+        <motion.div
+          style={{ scaleX: scrollYProgress }}
+          className="h-[2px] w-full origin-left bg-gradient-to-r from-[#3B82F6] via-[#60A5FA] to-[#7AD93F] will-change-transform"
+        />
       </header>
 
       {/* Main Content */}
@@ -318,11 +321,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
                 }`}
               >
                 {active && (
-                  <motion.span
-                    layoutId="mobile-dock-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0.5 rounded-xl bg-[#1D4ED8]/45 border border-[#60A5FA]/35"
-                  />
+                  <span className="absolute inset-0.5 rounded-xl bg-[#1D4ED8]/45 border border-[#60A5FA]/35 transition-opacity duration-200" />
                 )}
                 <div className="relative z-10">
                   <Icon className="h-4 w-4" />
@@ -344,23 +343,24 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
         </div>
       </nav>
 
-      {/* Dark Neutral Architectural Footer */}
+      {/* Compact Dark Neutral Footer */}
       <footer className="bg-blue-midnight text-[#F0F6FF] border-t border-[#1D4ED8]/30">
-        <div className="container py-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
-            <div>
-              <div className="mb-4">
+        <div className="container py-6 sm:py-8">
+          <div className="grid grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-x-5 gap-y-5 mb-5">
+            <div className="col-span-2 lg:col-span-1">
+              <div className="mb-2">
                 <MwangaLogo size="sm" showWordmark light />
               </div>
-              <p className="text-[#DBEAFE]/75 text-sm leading-relaxed max-w-xs">
-                Solar power systems, CCTV security hardware, and high-speed enterprise networking engineered for modern Kenya.
+              <p className="text-[#DBEAFE]/70 text-xs leading-relaxed max-w-xs">
+                Solar power, CCTV security & enterprise networking engineered across Kenya.
               </p>
             </div>
+
             <div>
-              <h3 className="font-heading font-bold text-sm uppercase tracking-wider text-[#93C5FD] mb-4">
-                Store & Services
+              <h3 className="font-heading font-bold text-[11px] uppercase tracking-wider text-[#93C5FD] mb-2">
+                Explore
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#DBEAFE]/80">
+              <ul className="space-y-1.5 text-xs text-[#DBEAFE]/80">
                 <li>
                   <button
                     type="button"
@@ -385,7 +385,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
                     onClick={() => goTo("/quotation")}
                     className="hover:text-[#F0F6FF] transition-colors"
                   >
-                    Request Quotation
+                    Request Quote
                   </button>
                 </li>
                 <li>
@@ -399,11 +399,12 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
                 </li>
               </ul>
             </div>
+
             <div>
-              <h3 className="font-heading font-bold text-sm uppercase tracking-wider text-[#93C5FD] mb-4">
+              <h3 className="font-heading font-bold text-[11px] uppercase tracking-wider text-[#93C5FD] mb-2">
                 Nairobi Office
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#DBEAFE]/80">
+              <ul className="space-y-1.5 text-xs text-[#DBEAFE]/80">
                 <li>
                   <a
                     href="tel:+254750110836"
@@ -415,78 +416,67 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
                 <li>
                   <a
                     href="mailto:cheidaniells@gmail.com"
-                    className="hover:text-[#F0F6FF] transition-colors"
+                    className="hover:text-[#F0F6FF] transition-colors truncate block"
                   >
                     cheidaniells@gmail.com
                   </a>
                 </li>
-                <li>Roasters, Next to Naivasha Mountain Mall</li>
-                <li>P.O Box 8117, Nairobi 00100</li>
+                <li className="text-[#DBEAFE]/65">
+                  Roasters, Next to Mountain Mall
+                </li>
+                <li className="text-[#DBEAFE]/65">P.O Box 8117, Nairobi</li>
               </ul>
             </div>
-            <div>
-              <h3 className="font-heading font-bold text-sm uppercase tracking-wider text-[#93C5FD] mb-4">
+
+            <div className="col-span-2 lg:col-span-1 pt-2 lg:pt-0 border-t border-white/10 lg:border-t-0">
+              <h3 className="font-heading font-bold text-[11px] uppercase tracking-wider text-[#93C5FD] mb-2">
                 Connect
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#DBEAFE]/80">
-                <li>
-                  <a
-                    href="https://wa.me/254750110836"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-[#F0F6FF] transition-colors"
-                  >
-                    WhatsApp Engineering Desk
-                  </a>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => goTo("/contact")}
-                    className="hover:text-[#F0F6FF] transition-colors"
-                  >
-                    Send Direct Inquiry
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => goTo("/terms")}
-                    className="hover:text-[#F0F6FF] transition-colors"
-                  >
-                    Terms & Warranty
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => goTo("/admin-login")}
-                    className="inline-flex items-center gap-1.5 text-[#7AD93F]/85 hover:text-[#7AD93F] transition-colors text-xs pt-1"
-                  >
-                    <Shield className="w-3.5 h-3.5" />
-                    <span>Staff Portal</span>
-                  </button>
-                </li>
-              </ul>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 lg:flex-col lg:items-start lg:gap-y-1.5 text-xs text-[#DBEAFE]/80">
+                <a
+                  href="https://wa.me/254750110836"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#F0F6FF] transition-colors"
+                >
+                  WhatsApp Desk
+                </a>
+                <button
+                  type="button"
+                  onClick={() => goTo("/contact")}
+                  className="hover:text-[#F0F6FF] transition-colors text-left"
+                >
+                  Contact Form
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goTo("/admin-login")}
+                  aria-label="Staff Portal"
+                  title="Staff Portal"
+                  className="inline-flex items-center justify-center p-1 rounded-lg text-[#7AD93F]/85 hover:text-[#7AD93F] transition-colors"
+                >
+                  <Shield className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
 
-          <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#DBEAFE]/60">
+          <div className="border-t border-white/10 pt-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#DBEAFE]/60">
             <p>&copy; 2026 Mwanga Grid. All rights reserved.</p>
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-4">
               <button
                 type="button"
                 onClick={() => goTo("/privacy")}
                 className="hover:text-[#F0F6FF] transition-colors"
               >
-                Privacy Policy
+                Privacy
               </button>
               <button
                 type="button"
                 onClick={() => goTo("/terms")}
                 className="hover:text-[#F0F6FF] transition-colors"
               >
-                Terms of Service
+                Terms & Warranty
               </button>
             </div>
           </div>

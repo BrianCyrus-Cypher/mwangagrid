@@ -607,35 +607,118 @@ export const FALLBACK_SERVICES = [
   },
 ];
 
+const SERVER_CATEGORY_IMAGES: Record<string, string> = {
+  "solar-equipment": "/products/hybrid-solar.jpg",
+  "cctv-cameras": "/products/ptz-turret-cctv.jpg",
+  routers: "/products/wifi6-router.jpg",
+  "network-switches": "/products/managed-switch.jpg",
+  cables: "/products/cat6-fiber-cables.jpg",
+};
+
+const SERVER_BLOCKED_IMAGE_HOSTS = [
+  "uniview.com",
+  "via.placeholder.com",
+  "meraki.cisco.com",
+  "store.ui.com",
+  "m.media-amazon.com",
+  "media-amazon.com",
+  "images-na.ssl-images-amazon.com",
+  "www.netgear.com/images",
+  "www.downloads.netgear.com",
+  "imaxcameras.com",
+  "static.tp-link.com",
+  "cdn.shopify.com/s/files/1/0659/6529/7599",
+  "mikrotik.com",
+  "claire.solar",
+  "reolink.us",
+  "reolink.com",
+  "images.svc.ui.com",
+];
+
+function isValidProductImageUrl(url: unknown): url is string {
+  if (typeof url !== "string") return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  const lower = trimmed.toLowerCase();
+  return !SERVER_BLOCKED_IMAGE_HOSTS.some(host => lower.includes(host));
+}
+
+function resolveServerFallbackImage(p: any): string {
+  const id = Number(p?.id);
+  const name = String(p?.name || "").toLowerCase();
+  if (id === 101 || id === 999 || name.includes("alpha 1") || name.includes("generator")) {
+    return "/products/solar-generator.jpg";
+  }
+  if (id === 104 || id === 105 || name.includes("streetlight") || name.includes("street light")) {
+    return "/products/solar-streetlight.jpg";
+  }
+  if (id === 102 || id === 103 || id === 106 || name.includes("delta") || name.includes("inverter") || name.includes("solar home")) {
+    return "/products/hybrid-solar.jpg";
+  }
+  if (id === 201 || id === 202 || name.includes("reolink") || name.includes("argus") || name.includes("pan-tilt")) {
+    return "/products/smart-cctv-wifi.jpg";
+  }
+  if (id === 203 || id === 204 || name.includes("ptz") || name.includes("turret")) {
+    return "/products/ptz-turret-cctv.jpg";
+  }
+  if (id === 205 || id === 206 || id === 207 || name.includes("bullet") || name.includes("dome")) {
+    return "/products/bullet-dome-cctv.jpg";
+  }
+  if (id === 301 || id === 308 || id === 309 || name.includes("ax6000") || name.includes("tp-link") || name.includes("mikrotik") || name.includes("ax3") || name.includes("unifi 6") || name.includes("access point")) {
+    return "/products/wifi6-router.jpg";
+  }
+  if (id === 302 || name.includes("meraki") || name.includes("firewall")) {
+    return "/products/meraki-firewall.jpg";
+  }
+  if (id === 303 || id === 306 || name.includes("cat6") || name.includes("fiber optic cable")) {
+    return "/products/cat6-fiber-cables.jpg";
+  }
+  if (id === 304 || id === 307 || name.includes("dream machine") || name.includes("gpon") || name.includes("fiberhome") || name.includes("fibehome")) {
+    return "/products/fiber-ont-router.jpg";
+  }
+  if (id === 305 || name.includes("netgear") || name.includes("gs110") || name.includes("switch")) {
+    return "/products/managed-switch.jpg";
+  }
+  return SERVER_CATEGORY_IMAGES[p?.category || ""] || "/products/hybrid-solar.jpg";
+}
+
 function normalizeProduct(p: any) {
   if (!p) return p;
-  let images: string[] = [];
+  let rawImages: string[] = [];
   if (Array.isArray(p.images) && p.images.length > 0) {
-    images = p.images.filter((s: unknown): s is string => typeof s === "string" && s.trim().length > 0);
+    rawImages.push(...p.images.filter((s: unknown): s is string => typeof s === "string" && s.trim().length > 0));
   }
-  if (images.length === 0 && p.image) {
+  if (p.image) {
     if (Array.isArray(p.image)) {
-      images = p.image.filter((s: unknown): s is string => typeof s === "string" && s.trim().length > 0);
+      rawImages.push(...p.image.filter((s: unknown): s is string => typeof s === "string" && s.trim().length > 0));
     } else if (typeof p.image === "string") {
       const trimmed = p.image.trim();
       if (trimmed.startsWith("[")) {
         try {
           const parsed = JSON.parse(trimmed);
           if (Array.isArray(parsed)) {
-            images = parsed.filter((s: unknown): s is string => typeof s === "string" && s.trim().length > 0);
+            rawImages.push(...parsed.filter((s: unknown): s is string => typeof s === "string" && s.trim().length > 0));
           }
         } catch {
-          images = trimmed ? [trimmed] : [];
+          if (trimmed) rawImages.push(trimmed);
         }
       } else if (trimmed.length > 0) {
-        images = [trimmed];
+        rawImages.push(trimmed);
       }
     }
   }
-  if (images.length === 0 && typeof p.imageUrl === "string" && p.imageUrl.trim().length > 0) {
-    images = [p.imageUrl.trim()];
+  if (typeof p.imageUrl === "string" && p.imageUrl.trim().length > 0) {
+    rawImages.push(p.imageUrl.trim());
   }
-  return { ...p, imageUrl: images[0] || null, images };
+
+  const images = Array.from(new Set(rawImages.map(u => u.trim()))).filter(isValidProductImageUrl);
+  const resolvedImages = images.length > 0 ? images : [resolveServerFallbackImage(p)];
+
+  return {
+    ...p,
+    imageUrl: resolvedImages[0],
+    images: resolvedImages,
+  };
 }
 
 export const appRouter = router({

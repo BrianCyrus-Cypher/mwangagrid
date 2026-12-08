@@ -100,7 +100,7 @@ export default function Services() {
 
   const goToPage = (page: number) => {
     setSvcPage(page);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   return (
@@ -127,13 +127,7 @@ export default function Services() {
 
       <div className="container py-6 md:py-10">
         {/* Coverage Callout */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.35 }}
-          className="mb-8 rounded-2xl border border-[#89ADDB] bg-[#C9DEF5] p-5 sm:p-6 shadow-xs flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
-        >
+        <div className="mb-8 rounded-2xl border border-[#89ADDB] bg-[#C9DEF5] p-5 sm:p-6 shadow-xs flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#2F6B16] mb-1">
               SERVICE COVERAGE · NAIROBI & BEYOND
@@ -152,7 +146,7 @@ export default function Services() {
           >
             Request Site Survey <ArrowRight className="ml-2 w-4 h-4" />
           </Button>
-        </motion.div>
+        </div>
 
         {/* Search + Filter Strip (Horizontal scroll on mobile) */}
         <div className="flex flex-col md:flex-row gap-3 mb-8">
@@ -227,16 +221,12 @@ export default function Services() {
             const heroImg = getServiceImage(item);
 
             return (
-              <motion.section
+              <section
                 key={item.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                className="mb-12 sm:mb-14"
+                className="mb-10 sm:mb-12"
               >
                 {/* Service Category Visual Header */}
-                <div className="relative mb-6 min-h-40 md:min-h-48 overflow-hidden rounded-2xl border border-[#1D4ED8]/35 shadow-sm bg-[#0B1320]">
+                <div className="relative mb-5 min-h-36 md:min-h-44 overflow-hidden rounded-2xl border border-[#1D4ED8]/35 shadow-sm bg-[#0B1320]">
                   <img
                     src={heroImg}
                     alt={item.name}
@@ -245,8 +235,8 @@ export default function Services() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-[#0B1320] via-[#0B1320]/75 to-[#1D4ED8]/20" />
-                  <div className="relative flex min-h-40 md:min-h-48 flex-col justify-end p-5 sm:p-7">
-                    <div className="flex items-center gap-3 mb-2">
+                  <div className="relative flex min-h-36 md:min-h-44 flex-col justify-end p-5 sm:p-6">
+                    <div className="flex items-center gap-3 mb-1.5">
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/12 text-[#7AD93F] backdrop-blur-sm border border-white/20">
                         <ServiceIcon className="h-5 w-5" />
                       </div>
@@ -267,8 +257,8 @@ export default function Services() {
                   </div>
                 </div>
 
-                {/* Package Cards — Distinct Images per Tier, Horizontal Snap on Mobile, Grid on Desktop */}
-                <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 md:mx-0 md:grid md:grid-cols-2 xl:grid-cols-3 md:overflow-visible md:px-0 md:gap-6 no-scrollbar">
+                {/* Package Cards — Vertical Responsive Grid (No Sideways Swipe Required) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
                   {pkgs.map((pkg: any, pkgIdx: number) => {
                     const pkgId = pkg.id;
                     const pkgName = hasDb ? pkg.tier : pkg.name;
@@ -283,21 +273,10 @@ export default function Services() {
                     const pkgImg = getServicePackageImage(item, pkg, pkgIdx);
 
                     return (
-                      <motion.div
-                        key={pkgId}
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.1 }}
-                        transition={{
-                          duration: 0.34,
-                          delay: Math.min(pkgIdx * 0.05, 0.18),
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="min-w-[80vw] sm:min-w-[46vw] md:min-w-0 snap-start"
-                      >
+                      <div key={pkgId} className="h-full">
                         <Card className="relative flex flex-col h-full overflow-hidden border border-[#89ADDB] bg-[#C9DEF5] shadow-xs card-hover rounded-2xl">
                           {/* Distinct Package Tier Visual Top */}
-                          <div className="relative h-40 bg-[#0D1D36] overflow-hidden">
+                          <div className="relative h-32 sm:h-40 bg-[#0D1D36] overflow-hidden">
                             <img
                               src={pkgImg}
                               alt={`${item.name} — ${pkgTier}`}
@@ -318,10 +297,10 @@ export default function Services() {
                             </div>
                           </div>
 
-                          <div className="p-5 flex-1 flex flex-col">
-                            <div className="mb-4 pb-4 border-b border-[#89ADDB]/80 flex items-baseline justify-between gap-2">
+                          <div className="p-4 sm:p-5 flex-1 flex flex-col">
+                            <div className="mb-3.5 pb-3.5 border-b border-[#89ADDB]/80 flex items-baseline justify-between gap-2">
                               <div>
-                                <span className="text-2xl sm:text-3xl font-heading font-extrabold text-[#081224] tabular-nums">
+                                <span className="text-xl sm:text-3xl font-heading font-extrabold text-[#081224] tabular-nums">
                                   {formatKes(pkgPrice)}
                                 </span>
                                 <p className="text-[11px] text-[#223A5E] mt-0.5">
@@ -331,11 +310,11 @@ export default function Services() {
                             </div>
 
                             {pkgFeatures.length > 0 && (
-                              <div className="mb-5 flex-1 space-y-2.5 min-w-0">
+                              <div className="mb-4 flex-1 space-y-2 min-w-0">
                                 {pkgFeatures.map((feature: string, fi: number) => (
                                   <div
                                     key={fi}
-                                    className="flex items-start gap-2.5"
+                                    className="flex items-start gap-2"
                                   >
                                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6B16]" />
                                     <span className="text-xs sm:text-sm text-[#081224] leading-snug">
@@ -374,11 +353,11 @@ export default function Services() {
                             </div>
                           </div>
                         </Card>
-                      </motion.div>
+                      </div>
                     );
                   })}
                 </div>
-              </motion.section>
+              </section>
             );
           })
         )}

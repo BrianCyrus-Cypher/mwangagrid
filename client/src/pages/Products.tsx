@@ -152,11 +152,11 @@ function SpotlightCard({
   const topSpecs = extractTopSpecs(product.specifications, 2);
 
   return (
-    <article className="min-w-[82vw] sm:min-w-[380px] md:min-w-0 snap-start rounded-3xl bg-blue-midnight text-[#F0F6FF] border border-[#3B82F6]/30 overflow-hidden flex flex-col shadow-lg shadow-[#0B1320]/25 group">
+    <article className="rounded-2xl sm:rounded-3xl bg-blue-midnight text-[#F0F6FF] border border-[#3B82F6]/30 overflow-hidden flex flex-col shadow-lg shadow-[#0B1320]/25 group">
       {/* Crisp Full-Bleed Studio Visual Stage */}
       <div
         onClick={onView}
-        className="relative aspect-[16/9] w-full bg-blue-card-stage overflow-hidden cursor-pointer"
+        className="relative aspect-[2/1] sm:aspect-[16/9] w-full bg-blue-card-stage overflow-hidden cursor-pointer"
       >
         {image && !imgFailed ? (
           <img
@@ -294,17 +294,7 @@ function ProductCard({
   );
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{
-        duration: 0.3,
-        delay: Math.min((index % 3) * 0.04, 0.14),
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="h-full"
-    >
+    <div className="h-full">
       <Card className="overflow-hidden flex flex-col group border border-[#89ADDB] bg-[#C9DEF5] shadow-xs card-hover rounded-2xl sm:rounded-3xl h-full">
         {/* Crisp Dark Studio Pedestal Stage */}
         <div
@@ -449,7 +439,7 @@ function ProductCard({
           </div>
         </div>
       </Card>
-    </motion.div>
+    </div>
   );
 }
 
@@ -612,7 +602,7 @@ export default function Products() {
 
   const goToPage = (page: number) => {
     setProductPage(page);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   const handleViewDetails = (product: any) => {
@@ -942,7 +932,7 @@ export default function Products() {
                       Curated systems ready for deployment
                     </span>
                   </div>
-                  <div className="-mx-4 px-4 flex gap-3.5 overflow-x-auto snap-x no-scrollbar pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
                     {spotlightProducts.map(({ product, tag }) => (
                       <SpotlightCard
                         key={`spotlight-${product.id}`}

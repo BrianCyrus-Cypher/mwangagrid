@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { trpc } from "@/lib/trpc";
+import { getProductImage, getProductImages } from "@/lib/productImages";
 import {
   BarChart,
   Bar,
@@ -2511,17 +2512,7 @@ function ProductsTab({
   };
 
   const handleEdit = (p: any) => {
-    let imgs: string[] = [];
-    if (p.images && Array.isArray(p.images)) imgs = p.images;
-    else if (p.image) {
-      try {
-        const parsed = JSON.parse(p.image);
-        if (Array.isArray(parsed)) imgs = parsed;
-        else imgs = [p.image];
-      } catch {
-        imgs = [p.image];
-      }
-    }
+    const imgs = getProductImages(p);
     setForm({
       name: p.name,
       description: p.description || "",
@@ -2808,17 +2799,7 @@ function ProductsTab({
         {isMobile ? (
           <div className="space-y-3">
             {paginated.map((p: any) => {
-              let img = "";
-              if (p.images && Array.isArray(p.images) && p.images.length > 0)
-                img = p.images[0];
-              else if (p.image) {
-                try {
-                  const parsed = JSON.parse(p.image);
-                  img = Array.isArray(parsed) ? parsed[0] : p.image;
-                } catch {
-                  img = p.image;
-                }
-              }
+              const img = getProductImage(p);
               return (
                 <div
                   key={p.id}
@@ -2937,21 +2918,7 @@ function ProductsTab({
               </thead>
               <tbody>
                 {paginated.map((p: any) => {
-                  let img = "";
-                  if (
-                    p.images &&
-                    Array.isArray(p.images) &&
-                    p.images.length > 0
-                  )
-                    img = p.images[0];
-                  else if (p.image) {
-                    try {
-                      const parsed = JSON.parse(p.image);
-                      img = Array.isArray(parsed) ? parsed[0] : p.image;
-                    } catch {
-                      img = p.image;
-                    }
-                  }
+                  const img = getProductImage(p);
                   return (
                     <tr
                       key={p.id}

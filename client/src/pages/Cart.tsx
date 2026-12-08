@@ -10,7 +10,10 @@ import {
   ShieldCheck,
   Package,
 } from "lucide-react";
-import { getProductImage } from "@/lib/productImages";
+import {
+  getProductImage,
+  isBlockedOrLegacyImageUrl,
+} from "@/lib/productImages";
 
 function CartThumbnail({
   image,
@@ -22,7 +25,10 @@ function CartThumbnail({
   name: string;
 }) {
   const [failed, setFailed] = useState(false);
-  const src = image || getProductImage({ category });
+  const src =
+    image && !isBlockedOrLegacyImageUrl(image)
+      ? image
+      : getProductImage({ name, category, image });
 
   return (
     <div className="w-20 sm:w-24 h-20 sm:h-24 bg-blue-card-stage border border-[#1D4ED8]/30 rounded-xl flex items-center justify-center shrink-0 overflow-hidden">

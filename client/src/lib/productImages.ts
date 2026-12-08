@@ -12,6 +12,8 @@ const KNOWN_BROKEN_OR_LEGACY_HOSTS = [
   "meraki.cisco.com",
   "store.ui.com",
   "m.media-amazon.com",
+  "media-amazon.com",
+  "images-na.ssl-images-amazon.com",
   "www.netgear.com/images",
   "www.downloads.netgear.com",
   "imaxcameras.com",
@@ -24,8 +26,12 @@ const KNOWN_BROKEN_OR_LEGACY_HOSTS = [
   "images.svc.ui.com",
 ];
 
-function isBlockedOrLegacyImageUrl(url: string): boolean {
-  const lower = url.toLowerCase();
+export function isBlockedOrLegacyImageUrl(url: string): boolean {
+  const lower = (url || "").trim().toLowerCase();
+  if (!lower) return true;
+  if (lower.startsWith("/services/") || lower.startsWith("/products/")) {
+    return false;
+  }
   return KNOWN_BROKEN_OR_LEGACY_HOSTS.some(host => lower.includes(host));
 }
 
